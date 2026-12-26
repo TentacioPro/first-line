@@ -14,9 +14,8 @@ SECRET = "test-key"
 
 class EarTest(unittest.TestCase):
     def setUp(self):
-        clean = mock.patch.dict("os.environ"); clean.start(); self.addCleanup(clean.stop)
-        for name in ("SARVAM_API_KEY", "TTS_MODEL", "TTS_SPEAKER", "TTS_PREPROCESS", "MAX_CALLS"):
-            server.os.environ.pop(name, None)
+        other = mock.patch.dict("os.environ", {"SARVAM_API_KEY": SECRET, "TTS_MODEL": "from-elsewhere"})
+        other.start(); self.addCleanup(other.stop)  # a key set elsewhere on the computer must be ignored
         folder = tempfile.TemporaryDirectory(); self.addCleanup(folder.cleanup)
         self.folder = Path(folder.name)
         self.fake = self.run_server(Fake())

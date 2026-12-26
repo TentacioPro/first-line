@@ -43,7 +43,8 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 def read_env(path):
-    """KEY=value lines. Read on every call, so a new key works without a restart."""
+    """KEY=value lines, read on every call, so a new key works without a restart.
+    Only this file counts: a key set elsewhere on the computer is never used by surprise."""
     values = {}
     if path.exists():
         for line in path.read_text(encoding="utf-8-sig").splitlines():
@@ -71,7 +72,7 @@ class App:
     # settings
 
     def setting(self, name, default=""):
-        return read_env(self.env_file).get(name) or os.environ.get(name) or default
+        return read_env(self.env_file).get(name) or default
 
     def voice(self):
         return {"model": self.setting("TTS_MODEL", "bulbul:v4-flash"), "speaker": self.setting("TTS_SPEAKER", "gokul_ta_narration"),
@@ -217,7 +218,7 @@ def handler(app):
             self.send_header("Content-Length", str(len(body)))
             self.send_header("Cache-Control", "no-store")
             self.send_header("X-Content-Type-Options", "nosniff")
-            self.send_header("Content-Security-Policy", "default-src 'self'; frame-ancestors 'none'")
+            self.send_header("Content-Security-Policy", "default-src 'self'; img-src data:; frame-ancestors 'none'")
             self.end_headers()
             self.wfile.write(body)
 

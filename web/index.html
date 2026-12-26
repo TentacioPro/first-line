@@ -15,7 +15,7 @@
 
 <main>
   <section id="card" aria-label="Current line">
-    <p id="place"></p>
+    <nav aria-label="Lines"><p id="place"></p><button id="back" type="button">Back</button><button id="next" type="button">Next line</button></nav>
     <p id="line" lang="ta"></p>
     <p id="meaning"></p>
 
@@ -35,15 +35,13 @@
     </fieldset>
     <p id="tip">If a word sounds wrong, tap that word in the line.</p>
 
-    <label for="note">Note</label>
-    <input id="note" type="text" maxlength="300" placeholder="What did you hear?" autocomplete="off">
-
     <div id="computer">
       <button id="listen" type="button">What did the computer hear?</button>
       <div id="heard" aria-live="polite" hidden><p id="verdict"></p><p id="heardText" lang="ta"></p></div>
     </div>
 
-    <nav aria-label="Lines"><button id="back" type="button">Back</button><button id="next" type="button">Next line</button></nav>
+    <label for="note">Your note</label>
+    <input id="note" type="text" maxlength="300" autocomplete="off">
   </section>
 
   <aside aria-label="Score">
