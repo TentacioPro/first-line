@@ -1,6 +1,12 @@
+# The key lives here. Never commit it.
 .env
 .env.*
 !.env.example
+
+# Audio and marks stay on this computer
+audio/
+data/
+
 node_modules/
 __pycache__/
 .venv/
