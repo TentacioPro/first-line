@@ -67,7 +67,7 @@ class App:
         self.audio, self.results = store / "audio", store / "data" / "results.json"
         self.lines = {line["id"]: line for line in json.loads((ROOT / "lines.json").read_text(encoding="utf-8"))["lines"]}
         self.opener = urllib.request.build_opener(NoRedirect)
-        self.calls, self.lock, self.busy = 0, threading.Lock(), {}
+        self.calls, self.lock, self.busy = 0, threading.RLock(), {}
 
     # settings
 
@@ -166,7 +166,8 @@ class App:
     # marks
 
     def load(self):
-        return json.loads(self.results.read_text(encoding="utf-8")) if self.results.exists() else {}
+        with self.lock:  # never read while the file is being replaced
+            return json.loads(self.results.read_text(encoding="utf-8")) if self.results.exists() else {}
 
     def save(self, line, **change):
         with self.lock:
@@ -243,11 +244,12 @@ def handler(app):
 
         def do_POST(self):
             size = int(self.headers.get("Content-Length") or 0)
-            if not self.ours() or self.headers.get("Content-Type") != "application/json" or size > 10_000:
+            body = self.rfile.read(size) if 0 <= size <= 10_000 else None  # read first, or Windows drops our answer
+            if body is None or not self.ours() or self.headers.get("Content-Type") != "application/json":
                 self.close_connection = True
                 return self.send(403, {"title": "Not allowed"})
             try:
-                data = json.loads(self.rfile.read(size))
+                data = json.loads(body)
                 if self.path not in ("/api/speak", "/api/listen", "/api/mark") or not isinstance(data, dict):
                     return self.send(404, {"title": "Not found"})
                 self.send(*app.answer(self.path, data))
