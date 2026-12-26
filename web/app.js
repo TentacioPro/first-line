@@ -48,15 +48,22 @@ function hint(line) {
     : ["Your answer is saved", "உங்க பதில் சேமிச்சாச்சு"];
 }
 
-/* A Tamil word must never break in the middle, so the line shrinks until its longest word fits. */
+const wordsOf = line => (line.wrap || line.text).split(" ");
+/* "|" marks where a very long word may break on a small screen. */
+function fill(element, word) {
+  element.replaceChildren(...word.split("|").flatMap((part, i) => i ? [document.createElement("wbr"), part] : [part]));
+  return element;
+}
+
+/* A Tamil word must not break anywhere else, so the line shrinks until its longest part fits. */
 function fit() {
   const line = $("line");
   line.style.removeProperty("--size");
   if (!line.clientWidth) return;
   const words = [...line.children], widest = () => Math.max(...words.map(b => b.offsetWidth));
-  for (const b of words) { b.style.whiteSpace = "nowrap"; b.style.maxWidth = "none"; }
-  for (let size = parseFloat(getComputedStyle(line).fontSize); size > 18 && widest() > line.clientWidth; ) line.style.setProperty("--size", --size + "px");
-  for (const b of words) { b.style.whiteSpace = ""; b.style.maxWidth = ""; }
+  line.classList.add("measure");
+  for (let size = parseFloat(getComputedStyle(line).fontSize); size > 18 && widest() > line.clientWidth - 8; ) line.style.setProperty("--size", --size + "px");
+  line.classList.remove("measure");
 }
 
 function drawLine() {
@@ -67,10 +74,9 @@ function drawLine() {
     group.textContent = `, ${line.group}`;
     $("place").replaceChildren(`${at + 1} of ${lines.length}`, group);
     $("meaning").textContent = line.meaning;
-    $("line").replaceChildren(...line.text.split(" ").map((word, i) => {
-      const b = document.createElement("button");
+    $("line").replaceChildren(...wordsOf(line).map((word, i) => {
+      const b = fill(document.createElement("button"), word);
       b.type = "button";
-      b.textContent = word;
       b.onclick = () => tapWord(i);
       return b;
     }));
@@ -142,7 +148,7 @@ function drawResults() {
   $("missed").replaceChildren(...missed.map(line => {
     const li = document.createElement("li"), b = document.createElement("button"), text = document.createElement("span"), small = document.createElement("small");
     text.lang = "ta";
-    line.text.split(" ").forEach((word, i) => text.append(i ? " " : "", line.result.words.includes(i) ? Object.assign(document.createElement("em"), { textContent: word }) : word));
+    wordsOf(line).forEach((word, i) => text.append(i ? " " : "", fill(document.createElement(line.result.words.includes(i) ? "em" : "span"), word)));
     small.textContent = line.result.note || line.meaning;
     b.type = "button";
     b.append(String(line.id), text, small);

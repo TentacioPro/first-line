@@ -157,6 +157,8 @@ class EarTest(unittest.TestCase):
 
     def test_there_are_thirty_lines(self):
         self.assertEqual(sorted(self.app.lines), list(range(1, 31)))
+        for line in self.app.lines.values():
+            self.assertEqual(line.get("wrap", line["text"]).replace("|", ""), line["text"])
 
 
 if __name__ == "__main__":

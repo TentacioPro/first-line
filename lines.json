@@ -1,5 +1,5 @@
 {
-  "note": "Written for this test on 26 Dec 2026. 'check' = a Tamil speaker should confirm this wording before the results are used.",
+  "note": "Written for this test on 26 Dec 2026. 'check' = a Tamil speaker should confirm this wording before the results are used. 'wrap' = where a long word may break on a small screen; it is never sent to Sarvam.",
   "lines": [
     {"id": 1, "group": "Money", "text": "மொத்தம் ₹1,05,250 ஆகுது.", "meaning": "The total comes to ₹1,05,250."},
     {"id": 2, "group": "Money", "text": "இந்த மாச வாடகை ₹18,500 தான்.", "meaning": "This month's rent is only ₹18,500."},
@@ -16,7 +16,7 @@
     {"id": 11, "group": "Numbers", "text": "பின்கோடு 600017, தி. நகர்.", "meaning": "The PIN code is 600017, T. Nagar."},
     {"id": 12, "group": "Numbers", "text": "ரேஷன் கடைல 3½ கிலோ அரிசி வாங்கினேன்.", "meaning": "I bought 3½ kilos of rice at the ration shop."},
 
-    {"id": 13, "group": "Names and places", "text": "திருவல்லிக்கேணியில இருந்து வர்றேன்.", "meaning": "I am coming from Triplicane."},
+    {"id": 13, "group": "Names and places", "text": "திருவல்லிக்கேணியில இருந்து வர்றேன்.", "wrap": "திருவல்லிக்|கேணியில இருந்து வர்றேன்.", "meaning": "I am coming from Triplicane."},
     {"id": 14, "group": "Names and places", "text": "கோயம்புத்தூர்ல இறங்கி பொள்ளாச்சி போங்க.", "meaning": "Get down at Coimbatore and go to Pollachi."},
     {"id": 15, "group": "Names and places", "text": "அடையாறு சிக்னல்கிட்ட நிக்கிறேன்.", "meaning": "I am standing near the Adyar signal."},
     {"id": 16, "group": "Names and places", "text": "ஸ்ரீவில்லிபுத்தூர் பால்கோவா கிடைக்குமா?", "meaning": "Can I get Srivilliputhur palkova?"},
@@ -34,7 +34,7 @@
     {"id": 26, "group": "Tanglish", "text": "என் laptop charge ஆகவே இல்ல.", "meaning": "My laptop did not charge at all."},
     {"id": 27, "group": "Tanglish", "text": "Traffic-ல மாட்டிக்கிட்டேன், ten minutes ஆகும்.", "meaning": "I am stuck in traffic, it will take ten minutes."},
 
-    {"id": 28, "group": "Long words", "text": "சொல்லிக்கொண்டிருக்கும்போதே தூங்கிவிட்டான்.", "meaning": "He fell asleep while I was still telling him."},
+    {"id": 28, "group": "Long words", "text": "சொல்லிக்கொண்டிருக்கும்போதே தூங்கிவிட்டான்.", "wrap": "சொல்லிக்|கொண்டிருக்கும்|போதே தூங்கிவிட்டான்.", "meaning": "He fell asleep while I was still telling him."},
     {"id": 29, "group": "Long words", "text": "சாப்பிட்டுட்டு வர்றேன்னு சொன்னாங்க.", "meaning": "They said they would eat and then come."},
     {"id": 30, "group": "Long words", "text": "அங்க இருக்கிறதெல்லாம் எடுத்துட்டு வந்துடுங்க.", "meaning": "Bring everything that is there."}
   ]

@@ -187,7 +187,7 @@ class App:
     def state(self):
         saved = self.load().get(self.voice_id(), {}).get("lines", {})
         return {"voice": self.label(), "has_key": bool(self.setting("SARVAM_API_KEY")),
-                "lines": [{k: line[k] for k in ("id", "group", "text", "meaning")} | {
+                "lines": [{k: line[k] for k in ("id", "group", "text", "meaning", "wrap") if k in line} | {
                     "played": self.clip(line).exists(), "result": saved.get(str(line["id"]), {})} for line in self.lines.values()]}
 
     def answer(self, path, data):
