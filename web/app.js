@@ -100,7 +100,8 @@ function drawLine() {
   show("heard", heard);
   if (heard) {
     $("heardText").textContent = heard.text;
-    $("verdict").textContent = !heard.same ? "This is not the same as the printed line."
+    $("verdict").textContent = heard.same === null ? "Numbers can be written in more than one way. Compare this with the line yourself."
+      : !heard.same ? "This is not the same as the printed line."
       : r.mark === "wrong" ? "Same as the printed line, so it missed your mistake." : "Same as the printed line.";
   }
   $("back").disabled = at === 0;
@@ -128,21 +129,21 @@ function buildList() {
 }
 
 function drawResults() {
-  const wrong = marked("wrong"), checked = wrong.filter(l => l.result.heard), missed = checked.filter(l => l.result.heard.same);
+  const wrong = marked("wrong"), checked = wrong.filter(l => l.result.heard && l.result.heard.same !== null), missed = checked.filter(l => l.result.heard.same);
   const done = lines.filter(l => l.result.mark).length;
   $("headline").textContent = !done ? "No lines marked yet" : !checked.length ? "No checked mistakes yet"
     : `The computer missed ${missed.length} of the ${checked.length} ${checked.length === 1 ? "mistake" : "mistakes"} you heard`;
   $("score").textContent = `${done} of ${lines.length} lines marked: ${marked("right").length} right, ${wrong.length} wrong, ${marked("unsure").length} not sure`;
   $("start").textContent = !done ? "Start the test" : done < lines.length ? "Go on with the test" : "";
   show("start", done < lines.length);
-  $("legend").textContent = "Circle: sounded right to you, or the computer wrote the printed line. Cross: wrong, or different. Press a number to open that line.";
+  $("legend").textContent = "Circle: sounded right to you, or the computer wrote the printed line. Cross: wrong, or different. Blue question mark: a number written another way, so it is not counted. Press a number to open that line.";
   lines.forEach((line, i) => {
     const { mark, heard } = line.result, [you, pc] = line.cell.children;
     you.className = "you " + (mark || "");
     pc.className = "pc";
     you.replaceChildren(mark ? sign(mark) : document.createElement("i"));
-    pc.replaceChildren(mark && heard ? sign(heard.same ? "right" : "wrong") : document.createElement("i"));
-    line.cell.setAttribute("aria-label", `Line ${i + 1}, ${NAMES[mark] || "not marked"}${mark && heard ? `, computer heard ${heard.same ? "the printed line" : "something else"}` : ""}`);
+    pc.replaceChildren(mark && heard ? sign(heard.same === null ? "unsure" : heard.same ? "right" : "wrong") : document.createElement("i"));
+    line.cell.setAttribute("aria-label", `Line ${i + 1}, ${NAMES[mark] || "not marked"}${mark && heard ? `, computer heard ${heard.same === null ? "a number to compare yourself" : heard.same ? "the printed line" : "something else"}` : ""}`);
   });
   show("missedPart", missed.length);
   $("missed").replaceChildren(...missed.map(line => {

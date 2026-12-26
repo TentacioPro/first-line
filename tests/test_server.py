@@ -155,6 +155,12 @@ class EarTest(unittest.TestCase):
         self.assertFalse(same("அது புலி இல்ல, புளி.", "அது புளி இல்ல, புளி."))
         self.assertFalse(same("₹42.50", "₹4250"))
 
+    def test_a_number_written_in_words_is_not_called_different(self):
+        printed = "மொத்தம் ₹1,05,250 ஆகுது."
+        self.assertIs(server.compare(printed, "மொத்தம் ஒரு லட்சத்து ஐயாயிரத்து இருநூற்று ஐம்பது ரூபாய் ஆகுது."), None)
+        self.assertIs(server.compare(printed, printed), True)
+        self.assertIs(server.compare("அது புலி இல்ல, புளி.", "அது புளி இல்ல, புளி."), False)
+
     def test_there_are_thirty_lines(self):
         self.assertEqual(sorted(self.app.lines), list(range(1, 31)))
         for line in self.app.lines.values():

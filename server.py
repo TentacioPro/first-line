@@ -61,6 +61,13 @@ def words(text):
     return re.sub(r"[^\w\u0B80-\u0BFF.%:/₹½]+|\.(?!\d)", " ", text).split()
 
 
+def compare(printed, heard):
+    """True or False, or None when it cannot be told: a number can be right but written another way, such as in words."""
+    if "".join(words(printed)) == "".join(words(heard)):
+        return True
+    return None if re.search(r"\d", printed) else False
+
+
 class App:
     def __init__(self, env_file=ROOT / ".env", store=ROOT, sarvam=SARVAM, pause=1.0):
         self.env_file, self.sarvam, self.pause = env_file, sarvam, pause
@@ -161,7 +168,7 @@ class App:
         heard = str(self.post("/speech-to-text", body, f"multipart/form-data; boundary={edge}").get("transcript") or "").strip()
         if not heard:
             raise Problem("empty")
-        return {"text": heard, "same": "".join(words(heard)) == "".join(words(line["text"]))}
+        return {"text": heard, "same": compare(line["text"], heard)}
 
     # marks
 
