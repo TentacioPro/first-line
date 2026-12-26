@@ -1,0 +1,41 @@
+{
+  "note": "Written for this test on 26 Dec 2026. 'check' = a Tamil speaker should confirm this wording before the results are used.",
+  "lines": [
+    {"id": 1, "group": "Money", "text": "மொத்தம் ₹1,05,250 ஆகுது.", "meaning": "The total comes to ₹1,05,250."},
+    {"id": 2, "group": "Money", "text": "இந்த மாச வாடகை ₹18,500 தான்.", "meaning": "This month's rent is only ₹18,500."},
+    {"id": 3, "group": "Money", "text": "ஒரு கிலோ தக்காளி ₹42.50.", "meaning": "One kilo of tomatoes is ₹42.50."},
+    {"id": 4, "group": "Money", "text": "வட்டி வருஷத்துக்கு 8.75% வரும்.", "meaning": "The interest is 8.75% a year."},
+
+    {"id": 5, "group": "Dates and times", "text": "கல்யாணம் 14.04.2027 அன்னைக்கு.", "meaning": "The wedding is on 14 April 2027.", "check": "Is this how people say a date?"},
+    {"id": 6, "group": "Dates and times", "text": "காலைல 6:45 மணிக்கு ரயில்.", "meaning": "The train is at 6:45 in the morning."},
+    {"id": 7, "group": "Dates and times", "text": "அவர் 1987-ம் வருஷம் பிறந்தார்.", "meaning": "He was born in 1987.", "check": "The ending after 1987"},
+    {"id": 8, "group": "Dates and times", "text": "மாத்திரை ராத்திரி 9:30-க்கு போடுங்க.", "meaning": "Take the tablet at 9:30 at night."},
+
+    {"id": 9, "group": "Numbers", "text": "29C பஸ் பெசன்ட் நகர் போகுமா?", "meaning": "Does bus 29C go to Besant Nagar?"},
+    {"id": 10, "group": "Numbers", "text": "உங்க OTP நம்பர் 4 8 2 9 1 6.", "meaning": "Your OTP is 4 8 2 9 1 6."},
+    {"id": 11, "group": "Numbers", "text": "பின்கோடு 600017, தி. நகர்.", "meaning": "The PIN code is 600017, T. Nagar."},
+    {"id": 12, "group": "Numbers", "text": "ரேஷன் கடைல 3½ கிலோ அரிசி வாங்கினேன்.", "meaning": "I bought 3½ kilos of rice at the ration shop."},
+
+    {"id": 13, "group": "Names and places", "text": "திருவல்லிக்கேணியில இருந்து வர்றேன்.", "meaning": "I am coming from Triplicane."},
+    {"id": 14, "group": "Names and places", "text": "கோயம்புத்தூர்ல இறங்கி பொள்ளாச்சி போங்க.", "meaning": "Get down at Coimbatore and go to Pollachi."},
+    {"id": 15, "group": "Names and places", "text": "அடையாறு சிக்னல்கிட்ட நிக்கிறேன்.", "meaning": "I am standing near the Adyar signal."},
+    {"id": 16, "group": "Names and places", "text": "ஸ்ரீவில்லிபுத்தூர் பால்கோவா கிடைக்குமா?", "meaning": "Can I get Srivilliputhur palkova?"},
+    {"id": 17, "group": "Names and places", "text": "முனைவர் இளங்கோவன் இன்னைக்கு வரமாட்டார்.", "meaning": "Dr. Ilangovan will not come today."},
+
+    {"id": 18, "group": "Close sounds", "text": "வாழைப்பழம் வழுக்கி கீழ விழுந்துச்சு.", "meaning": "The banana slipped and fell down."},
+    {"id": 19, "group": "Close sounds", "text": "நான் சொன்னது பல்லி இல்ல, பள்ளி.", "meaning": "I did not say lizard, I said school."},
+    {"id": 20, "group": "Close sounds", "text": "மழைல மலை தெரியல.", "meaning": "The hill cannot be seen in the rain."},
+    {"id": 21, "group": "Close sounds", "text": "அது புலி இல்ல, புளி.", "meaning": "That is not a tiger, it is tamarind."},
+    {"id": 22, "group": "Close sounds", "text": "கரி வேற, கறி வேற.", "meaning": "Charcoal is one thing, curry is another.", "check": "Do you say ர and ற differently here?"},
+    {"id": 23, "group": "Close sounds", "text": "பனில பணி செய்யறாங்க.", "meaning": "They are working in the mist.", "check": "Does this sound natural?"},
+
+    {"id": 24, "group": "Tanglish", "text": "Meeting-ஐ postpone பண்ணிடலாமா?", "meaning": "Shall we postpone the meeting?"},
+    {"id": 25, "group": "Tanglish", "text": "WhatsApp-ல location அனுப்புங்க.", "meaning": "Send the location on WhatsApp."},
+    {"id": 26, "group": "Tanglish", "text": "என் laptop charge ஆகவே இல்ல.", "meaning": "My laptop did not charge at all."},
+    {"id": 27, "group": "Tanglish", "text": "Traffic-ல மாட்டிக்கிட்டேன், ten minutes ஆகும்.", "meaning": "I am stuck in traffic, it will take ten minutes."},
+
+    {"id": 28, "group": "Long words", "text": "சொல்லிக்கொண்டிருக்கும்போதே தூங்கிவிட்டான்.", "meaning": "He fell asleep while I was still telling him."},
+    {"id": 29, "group": "Long words", "text": "சாப்பிட்டுட்டு வர்றேன்னு சொன்னாங்க.", "meaning": "They said they would eat and then come."},
+    {"id": 30, "group": "Long words", "text": "அங்க இருக்கிறதெல்லாம் எடுத்துட்டு வந்துடுங்க.", "meaning": "Bring everything that is there."}
+  ]
+}

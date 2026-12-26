@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tamil Ear Test</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>Tamil Ear Test</h1>
+  <p id="voice"></p>
+</header>
+
+<main>
+  <section id="card" aria-label="Current line">
+    <p id="place"></p>
+    <p id="line" lang="ta"></p>
+    <p id="meaning"></p>
+
+    <div id="player">
+      <button id="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="icon" d="M7 4l13 8-13 8z"/></svg><span id="playText">Play</span></button>
+      <div id="track"><div id="bar"></div></div>
+      <p id="source" aria-live="polite"></p>
+    </div>
+
+    <div id="problem" role="alert" hidden><strong id="problemTitle"></strong><span id="problemHelp"></span></div>
+
+    <fieldset id="marks">
+      <legend>How did it sound?</legend>
+      <button type="button" data-mark="right" aria-pressed="false">Right</button>
+      <button type="button" data-mark="wrong" aria-pressed="false">Wrong</button>
+      <button type="button" data-mark="unsure" aria-pressed="false">Not sure</button>
+    </fieldset>
+    <p id="tip">If a word sounds wrong, tap that word in the line.</p>
+
+    <label for="note">Note</label>
+    <input id="note" type="text" maxlength="300" placeholder="What did you hear?" autocomplete="off">
+
+    <div id="computer">
+      <button id="listen" type="button">What did the computer hear?</button>
+      <div id="heard" aria-live="polite" hidden><p id="verdict"></p><p id="heardText" lang="ta"></p></div>
+    </div>
+
+    <nav aria-label="Lines"><button id="back" type="button">Back</button><button id="next" type="button">Next line</button></nav>
+  </section>
+
+  <aside aria-label="Score">
+    <dl id="score">
+      <div><dt>Right</dt><dd id="nRight">0</dd></div>
+      <div><dt>Wrong</dt><dd id="nWrong">0</dd></div>
+      <div><dt>Not sure</dt><dd id="nUnsure">0</dd></div>
+    </dl>
+    <p id="missed"></p>
+    <ol id="list"></ol>
+  </aside>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
