@@ -19,8 +19,8 @@ PUBLIC_NAMES = {"bulbul:v4-flash": "Bulbul v4 Flash", "bulbul:v3": "Bulbul v3"}
 OTHER_NAME = "Sarvam's latest TTS model"
 
 PROBLEMS = {
-    "no_key": (400, "No Sarvam key yet", "Put your key in the .env file next to server.py, save it, then press Play again."),
-    "bad_key": (400, "Sarvam did not accept the key", "Copy the key again into .env, save it, then press Play again."),
+    "no_key": (400, "No Sarvam key yet", "Put your key in the .env file next to server.py, save it, then try again."),
+    "bad_key": (400, "Sarvam did not accept the key", "Copy the key again into .env, save it, then try again."),
     "no_credits": (400, "The Sarvam credits are used up", "Add credits in Sarvam's billing page. Lines you already played still work."),
     "busy": (503, "Sarvam is busy", "Wait a minute, then try again."),
     "network": (503, "Could not reach Sarvam", "Check the internet connection, then try again."),

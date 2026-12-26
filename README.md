@@ -26,8 +26,15 @@ You need Python 3.9 or newer and a [Sarvam API key](https://dashboard.sarvam.ai)
 
 - Your key stays in `.env` on your computer. The server sends it only to Sarvam. The page never gets it.
 - Audio is saved after the first play, so playing a line again uses no credits. One run makes at most 120 Sarvam calls.
-- You mark a line before you see the computer's answer, so it cannot sway you.
+- The computer check runs by itself, but only after you mark the line, so its answer cannot sway your first mark.
 - Marks are saved in `data/results.json`. A different voice or model starts a new score.
+
+## Made for Tamil listeners
+
+- The page looks like a Tamil railway station board: big black Tamil on yellow, with English under it.
+- Each line takes two taps: mark it, then press Next, which plays the next line.
+- Main buttons and instructions are in Tamil and English. It works with a keyboard and on a phone-size screen.
+- Marks use shapes as well as color: a circle, a cross and a question mark.
 
 ## The 30 lines
 

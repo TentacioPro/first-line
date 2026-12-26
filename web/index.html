@@ -8,51 +8,57 @@
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<header>
-  <h1>Tamil Ear Test</h1>
-  <p id="voice"></p>
-</header>
-
-<main>
-  <section id="card" aria-label="Current line">
-    <nav aria-label="Lines"><p id="place"></p><button id="back" type="button">Back</button><button id="next" type="button">Next line</button></nav>
+<section id="board" aria-label="Current line">
+  <header>
+    <h1>Tamil Ear Test</h1>
+    <p id="place"></p>
+    <p id="voice"></p>
+  </header>
+  <div id="sign">
     <p id="line" lang="ta"></p>
     <p id="meaning"></p>
+  </div>
+</section>
 
-    <div id="player">
-      <button id="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="icon" d="M7 4l13 8-13 8z"/></svg><span id="playText">Play</span></button>
-      <div id="track"><div id="bar"></div></div>
-      <p id="source" aria-live="polite"></p>
+<main>
+  <div id="player">
+    <button id="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="icon" d="M6 3l15 9-15 9z"/></svg><span class="two"><span lang="ta" id="playTextTa">கேளுங்க</span><span id="playText">Play</span></span></button>
+    <canvas id="wave" aria-hidden="true"></canvas>
+  </div>
+
+  <p id="hint" aria-live="polite"><span id="hintEn"></span><span id="hintTa" lang="ta"></span></p>
+
+  <div id="problem" role="alert" hidden><strong id="problemTitle"></strong> <span id="problemHelp"></span></div>
+
+  <div id="judges">
+    <section aria-labelledby="youTitle">
+      <h2 id="youTitle">You</h2>
+      <div id="marks" role="group" aria-labelledby="youTitle">
+        <button type="button" data-mark="right" aria-pressed="false"><span class="two"><span lang="ta">சரி</span><span>Right</span></span></button>
+        <button type="button" data-mark="wrong" aria-pressed="false"><span class="two"><span lang="ta">தப்பு</span><span>Wrong</span></span></button>
+        <button type="button" data-mark="unsure" aria-pressed="false"><span class="two"><span lang="ta">தெரியல</span><span>Not sure</span></span></button>
+      </div>
+      <div id="noteRow"><label for="note">Note</label><input id="note" type="text" maxlength="300" autocomplete="off"></div>
+    </section>
+    <section aria-labelledby="pcTitle">
+      <h2 id="pcTitle">Computer</h2>
+      <p id="wait"></p>
+      <button id="listen" type="button" hidden>Try the computer check again</button>
+      <div id="heard" aria-live="polite" hidden><p id="heardText" lang="ta"></p><p id="verdict"></p></div>
+    </section>
+  </div>
+
+  <section id="sheet" aria-label="Score">
+    <div id="sums">
+      <p id="score"></p>
+      <p id="missed"></p>
+      <nav aria-label="Lines"><button id="back" type="button"><span class="two"><span lang="ta">முந்தையது</span><span>Back</span></span></button><button id="next" type="button"><span class="two"><span lang="ta">அடுத்தது</span><span>Next line</span></span></button></nav>
     </div>
-
-    <div id="problem" role="alert" hidden><strong id="problemTitle"></strong><span id="problemHelp"></span></div>
-
-    <fieldset id="marks">
-      <legend>How did it sound?</legend>
-      <button type="button" data-mark="right" aria-pressed="false">Right</button>
-      <button type="button" data-mark="wrong" aria-pressed="false">Wrong</button>
-      <button type="button" data-mark="unsure" aria-pressed="false">Not sure</button>
-    </fieldset>
-    <p id="tip">If a word sounds wrong, tap that word in the line.</p>
-
-    <div id="computer">
-      <button id="listen" type="button">What did the computer hear?</button>
-      <div id="heard" aria-live="polite" hidden><p id="verdict"></p><p id="heardText" lang="ta"></p></div>
+    <div id="rows">
+      <div id="keys" aria-hidden="true"><span></span><span>You</span><span>Computer</span></div>
+      <div id="list"></div>
     </div>
-
-    <label for="note">Your note</label>
-    <input id="note" type="text" maxlength="300" autocomplete="off">
   </section>
-
-  <aside aria-label="Score">
-    <dl id="score">
-      <div><dt>Right</dt><dd id="nRight">0</dd></div>
-      <div><dt>Wrong</dt><dd id="nWrong">0</dd></div>
-      <div><dt>Not sure</dt><dd id="nUnsure">0</dd></div>
-    </dl>
-    <p id="missed"></p>
-    <ol id="list"></ol>
-  </aside>
 </main>
 <script src="/app.js"></script>
 </body>
