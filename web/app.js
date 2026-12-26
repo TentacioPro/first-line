@@ -4,7 +4,7 @@ const PLAY = "M6 3l15 9-15 9z", STOP = "M4 4h16v16H4z";
 const SIGNS = { right: "M12 4a8 8 0 1 0 .01 0z", wrong: "M5 5l14 14M19 5L5 19", unsure: "M8 8.5a4 4 0 1 1 6 3.4c-1.4.8-2 1.5-2 3.1M12 20v.01" };
 const NAMES = { right: "right", wrong: "wrong", unsure: "not sure" };
 const sound = new Audio();
-let lines = [], at = 0, turn = 0, shape = null, shown = null;
+let lines = [], at = 0, turn = 0, shape = null, shown = null, noting = false;
 
 const now = () => lines[at];
 function sign(kind) {
@@ -37,21 +37,35 @@ function problem(error) {
   $("problemHelp").textContent = error?.help || "";
 }
 
+const show = (id, on) => { $(id).hidden = !on; };
+
 /* One short instruction at a time, in English and Tamil. */
 function hint(line) {
   const r = line.result;
-  return !line.played ? ["Press Play and listen", "Play அழுத்தி கேளுங்க"]
-    : !r.mark ? ["Tap the word that sounded wrong, or press Right", "தப்பா கேட்ட வார்த்தையைத் தொடுங்க, இல்லன்னா சரி அழுத்துங்க"]
+  return !line.played ? ["Listen to this line", "இந்த வரியைக் கேளுங்க"]
+    : !r.mark ? ["Did it sound right? If not, tap the wrong word", "சரியா கேட்டுச்சா? இல்லன்னா தப்பான வார்த்தையைத் தொடுங்க"]
     : r.mark === "wrong" && !r.words.length ? ["Which word? Tap it on the board", "எந்த வார்த்தை? அதைத் தொடுங்க"]
-    : lines.every(l => l.result.mark) ? ["All lines are marked", "எல்லா வரியும் முடிஞ்சுது"]
-    : ["Saved", "சேமிச்சாச்சு"];
+    : ["Your answer is saved", "உங்க பதில் சேமிச்சாச்சு"];
+}
+
+/* A Tamil word must never break in the middle, so the line shrinks until its longest word fits. */
+function fit() {
+  const line = $("line");
+  line.style.removeProperty("--size");
+  if (!line.clientWidth) return;
+  const words = [...line.children], widest = () => Math.max(...words.map(b => b.offsetWidth));
+  for (const b of words) { b.style.whiteSpace = "nowrap"; b.style.maxWidth = "none"; }
+  for (let size = parseFloat(getComputedStyle(line).fontSize); size > 18 && widest() > line.clientWidth; ) line.style.setProperty("--size", --size + "px");
+  for (const b of words) { b.style.whiteSpace = ""; b.style.maxWidth = ""; }
 }
 
 function drawLine() {
   const line = now(), r = line.result;
   if (shown !== line) {  // built once per line, so keyboard focus stays put after a tap
     shown = line;
-    $("place").textContent = `${line.group}, ${at + 1} of ${lines.length}`;
+    const group = document.createElement("span");
+    group.textContent = `, ${line.group}`;
+    $("place").replaceChildren(`${at + 1} of ${lines.length}`, group);
     $("meaning").textContent = line.meaning;
     $("line").replaceChildren(...line.text.split(" ").map((word, i) => {
       const b = document.createElement("button");
@@ -60,27 +74,36 @@ function drawLine() {
       b.onclick = () => tapWord(i);
       return b;
     }));
+    fit();
   }
+  const heard = r.mark && r.heard, finished = lines.every(l => l.result.mark);
+  $("test").classList.toggle("first", !line.played);
   $("line").classList.toggle("ready", Boolean(line.played));
   [...$("line").children].forEach((b, i) => b.setAttribute("aria-pressed", Boolean(r.words?.includes(i))));
-  for (const b of $("marks").querySelectorAll("button")) {
-    b.disabled = !line.played;
-    b.setAttribute("aria-pressed", b.dataset.mark === r.mark);
-  }
-  const [en, ta] = hint(line), heard = r.mark && r.heard;
+  for (const b of $("marks").querySelectorAll("button")) b.setAttribute("aria-pressed", b.dataset.mark === r.mark);
+  const [en, ta] = hint(line);
   if ($("hintEn").textContent !== en) { $("hintEn").textContent = en; $("hintTa").textContent = ta; }
-  $("listen").hidden = Boolean(heard) || !r.mark || Boolean(line.checking);
-  $("wait").hidden = Boolean(heard) || !$("listen").hidden;
-  $("wait").textContent = line.checking ? "Listening to the same audio" : "Listens after you mark the line";
-  $("heard").hidden = !heard;
+
+  // each step appears only when it can be used
+  show("marks", line.played);
+  show("noteRow", r.mark && (r.note || noting));
+  show("addNote", r.mark && !r.note && !noting);
+  show("computer", r.mark);
+  show("wait", line.checking && !heard);
+  show("listen", !line.checking && !heard);
+  show("heard", heard);
   if (heard) {
     $("heardText").textContent = heard.text;
-    $("verdict").textContent = !heard.same ? "Not the same as the printed line"
-      : r.mark === "wrong" ? "Same as the printed line. It missed what you heard." : "Same as the printed line";
+    $("verdict").textContent = !heard.same ? "This is not the same as the printed line."
+      : r.mark === "wrong" ? "Same as the printed line, so it missed your mistake." : "Same as the printed line.";
   }
   $("back").disabled = at === 0;
-  $("next").disabled = at === lines.length - 1;
+  const last = at === lines.length - 1 || finished;
+  const [nextTa, nextEn] = last ? ["முடிவுகள்", "See results"] : r.mark ? ["அடுத்தது", "Next line"] : ["தாண்டு", "Skip"];
+  $("nextTa").textContent = nextTa;
+  $("nextEn").textContent = nextEn;
   $("next").classList.toggle("lead", Boolean(r.mark));
+  $("ticks").replaceChildren(...lines.map((l, i) => Object.assign(document.createElement("i"), { className: i === at ? "now" : l.result.mark ? "done" : "" })));
 }
 
 function buildList() {
@@ -98,11 +121,15 @@ function buildList() {
   $("list").replaceChildren(...groups.values());
 }
 
-function drawScore() {
-  const figure = n => Object.assign(document.createElement("b"), { textContent: n });
-  $("score").replaceChildren(figure(marked("right").length), " right, ", figure(marked("wrong").length), " wrong, ", figure(marked("unsure").length), " not sure");
-  const checked = marked("wrong").filter(l => l.result.heard), missed = checked.filter(l => l.result.heard.same);
-  $("missed").textContent = checked.length ? `Computer missed ${missed.length} of ${checked.length}` : "";
+function drawResults() {
+  const wrong = marked("wrong"), checked = wrong.filter(l => l.result.heard), missed = checked.filter(l => l.result.heard.same);
+  const done = lines.filter(l => l.result.mark).length;
+  $("headline").textContent = !done ? "No lines marked yet" : !checked.length ? "No checked mistakes yet"
+    : `The computer missed ${missed.length} of the ${checked.length} ${checked.length === 1 ? "mistake" : "mistakes"} you heard`;
+  $("score").textContent = `${done} of ${lines.length} lines marked: ${marked("right").length} right, ${wrong.length} wrong, ${marked("unsure").length} not sure`;
+  $("start").textContent = !done ? "Start the test" : done < lines.length ? "Go on with the test" : "";
+  show("start", done < lines.length);
+  $("legend").textContent = "Circle: sounded right to you, or the computer wrote the printed line. Cross: wrong, or different. Press a number to open that line.";
   lines.forEach((line, i) => {
     const { mark, heard } = line.result, [you, pc] = line.cell.children;
     you.className = "you " + (mark || "");
@@ -110,8 +137,19 @@ function drawScore() {
     you.replaceChildren(mark ? sign(mark) : document.createElement("i"));
     pc.replaceChildren(mark && heard ? sign(heard.same ? "right" : "wrong") : document.createElement("i"));
     line.cell.setAttribute("aria-label", `Line ${i + 1}, ${NAMES[mark] || "not marked"}${mark && heard ? `, computer heard ${heard.same ? "the printed line" : "something else"}` : ""}`);
-    if (i === at) line.cell.setAttribute("aria-current", "true"); else line.cell.removeAttribute("aria-current");
   });
+  show("missedPart", missed.length);
+  $("missed").replaceChildren(...missed.map(line => {
+    const li = document.createElement("li"), b = document.createElement("button"), text = document.createElement("span"), small = document.createElement("small");
+    text.lang = "ta";
+    line.text.split(" ").forEach((word, i) => text.append(i ? " " : "", line.result.words.includes(i) ? Object.assign(document.createElement("em"), { textContent: word }) : word));
+    small.textContent = line.result.note || line.meaning;
+    b.type = "button";
+    b.append(String(line.id), text, small);
+    b.onclick = () => go(lines.indexOf(line));
+    li.append(b);
+    return li;
+  }));
 }
 
 /* The sound wave is measured from the audio that plays, not drawn for show. */
@@ -152,11 +190,29 @@ function drawWave() {
   pen.fillRect(done, 0, 4, h);
 }
 
-function draw() { drawLine(); drawScore(); }
+/* The address says where you are (#14 or #results), so the browser's Back button works. */
+function open(place, remember = true) {
+  const results = place === "results";
+  turn++;
+  if (!results) { at = Math.min(Math.max(Number(place) || 1, 1), lines.length) - 1; noting = false; }
+  shape = null;
+  stop();
+  problem();
+  if (remember && location.hash !== "#" + (results ? "results" : at + 1)) history.pushState(null, "", "#" + (results ? "results" : at + 1));
+  show("test", !results);
+  show("results", results);
+  $("toTest").href = "#" + (at + 1);
+  $(results ? "toResults" : "toTest").setAttribute("aria-current", "page");
+  $(results ? "toTest" : "toResults").removeAttribute("aria-current");
+  if (results) { drawResults(); $("headline").focus({ preventScroll: true }); }
+  else { $("note").value = now().result.note || ""; drawLine(); fit(); }
+  scrollTo(0, 0);
+}
+const go = i => open(i + 1);
 
 function button(state) {
   const again = now().played;
-  const [ta, en] = { idle: again ? ["மறுபடி", "Play again"] : ["கேளுங்க", "Play"], wait: ["இருங்க", "Loading"], on: ["நிறுத்து", "Stop"] }[state];
+  const [ta, en] = { idle: again ? ["மறுபடி", "Play again"] : ["கேளுங்க", "Play"], wait: ["இருங்க", "Loading…"], on: ["நிறுத்து", "Stop"] }[state];
   $("playTextTa").textContent = ta;
   $("playText").textContent = en;
   $("icon").setAttribute("d", state === "on" ? STOP : PLAY);
@@ -166,17 +222,6 @@ function button(state) {
 function stop() {
   sound.pause();
   button("idle");
-}
-
-function go(i) {
-  turn++;
-  at = i;
-  shape = null;
-  stop();
-  problem();
-  $("note").value = now().result.note || "";
-  draw();
-  scrollTo(0, 0);  // on a phone the board must be back in view
 }
 
 async function play() {
@@ -201,14 +246,19 @@ async function play() {
   }
 }
 
+/* On a phone the computer's answer is below the fold. Stay on the board while a word still has to be tapped. */
+function reveal() {
+  const r = now().result;
+  if (r.heard && (r.mark !== "wrong" || r.words.length === 1)) $("computer").scrollIntoView({ block: "nearest" });
+}
+
 async function mark(kind, words = []) {
   const line = now();
   try {
     line.result = await call("/api/mark", { id: line.id, mark: kind, words, note: $("note").value });
     problem();
   } catch (error) { return problem(error); }
-  drawLine();
-  drawScore();
+  if (line === now()) { drawLine(); reveal(); }
   if (!line.result.heard && !line.checking) listen(line);  // the ear has decided, so the computer may answer
 }
 
@@ -221,23 +271,35 @@ function tapWord(i) {
 
 async function listen(line) {
   line.checking = true;
-  drawLine();
+  if (line === now()) drawLine();
   try {
     line.result = await call("/api/listen", { id: line.id });
   } catch (error) { if (line === now()) problem(error); }
   line.checking = false;
-  draw();
+  if (!$("results").hidden) return drawResults();
+  if (line !== now()) return;
+  drawLine();
+  reveal();
 }
 
 function progress() {
-  drawWave();
+  if (!$("test").hidden) drawWave();
   requestAnimationFrame(progress);
 }
 
 $("play").onclick = play;
 $("listen").onclick = () => { problem(); listen(now()); };
 $("back").onclick = () => go(at - 1);
-$("next").onclick = () => { go(at + 1); play(); };
+$("next").onclick = () => {
+  if (at === lines.length - 1 || lines.every(l => l.result.mark)) return open("results");
+  go(at + 1);
+  play();
+};
+$("addNote").onclick = () => { noting = true; drawLine(); $("note").focus(); };
+$("start").onclick = () => go(Math.max(0, lines.findIndex(l => !l.result.mark)));
+for (const id of ["toTest", "toResults"]) $(id).onclick = event => { event.preventDefault(); open($(id).hash.slice(1)); };
+addEventListener("popstate", () => open(location.hash.slice(1), false));
+addEventListener("resize", fit);
 $("note").onchange = () => { const r = now().result; if (r.mark) mark(r.mark, r.words); };
 for (const b of $("marks").querySelectorAll("button")) b.prepend(sign(b.dataset.mark));
 for (const b of $("marks").querySelectorAll("button")) b.onclick = () => mark(b.dataset.mark, b.dataset.mark === "wrong" ? now().result.words : []);
@@ -247,8 +309,9 @@ call("/api/state").then(state => {
   lines = state.lines;
   buildList();
   $("voice").textContent = "Voice: " + state.voice;
-  const first = lines.findIndex(l => !l.result.mark);
-  go(first < 0 ? 0 : first);
+  const first = lines.findIndex(l => !l.result.mark), place = location.hash.slice(1) || (first < 0 ? "results" : String(first + 1));
+  history.replaceState(null, "", "#" + place);
+  open(place);
   if (!state.has_key) problem({ title: "No Sarvam key yet", help: "Put your key in the .env file next to server.py, save it, then press Play." });
   progress();
 }).catch(problem);

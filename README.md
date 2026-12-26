@@ -34,6 +34,7 @@ You need Python 3.9 or newer and a [Sarvam API key](https://dashboard.sarvam.ai)
 - The page looks like a Tamil railway station board: big black Tamil on yellow, with English under it.
 - Each line takes two taps: mark it, then press Next, which plays the next line.
 - Main buttons and instructions are in Tamil and English. It works with a keyboard and on a phone-size screen.
+- The Test page shows one step at a time. The Results page shows where you and the computer disagreed.
 - Marks use shapes as well as color: a circle, a cross and a question mark.
 
 ## The 30 lines
