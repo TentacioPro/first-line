@@ -44,7 +44,7 @@ They cover money, dates and times, numbers, names and places, close sounds such 
 ## What it cannot tell you yet
 
 - One listener is one opinion. More listeners come next.
-- Numbers can be written in more than one way. If a line has a number and Saaras writes it differently, for example in words, the page asks you to compare the two and leaves the line out of the count.
+- Numbers can be written in more than one way. If a line has a number and Saaras writes it differently, for example in words, the page asks you if the two say the same, and counts your answer. Until you answer, the line stays out of the count.
 - Other lines are compared letter by letter, so a different spelling of the same sound counts as different.
 
 ## Tests

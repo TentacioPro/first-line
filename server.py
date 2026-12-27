@@ -65,7 +65,7 @@ def compare(printed, heard):
     """True or False, or None when it cannot be told: a number can be right but written another way, such as in words."""
     if "".join(words(printed)) == "".join(words(heard)):
         return True
-    return None if re.search(r"\d", printed) else False
+    return None if re.search(r"\d", printed + heard) else False
 
 
 class App:
@@ -188,6 +188,9 @@ class App:
             part.replace(self.results)
             return entry
 
+    def saved(self, line):
+        return self.load().get(self.voice_id(), {}).get("lines", {}).get(str(line["id"]), {})
+
     def label(self):
         return PUBLIC_NAMES.get(self.voice()["model"], OTHER_NAME)
 
@@ -205,9 +208,14 @@ class App:
             clip, saved = self.speak(line)
             return 200, {"audio": f"/audio/{clip.name}", "saved": saved}
         if path == "/api/listen":
-            if not self.load().get(self.voice_id(), {}).get("lines", {}).get(str(line["id"]), {}).get("mark"):
+            if not self.saved(line).get("mark"):
                 return 409, {"title": "Mark the line first", "help": "Your ear decides before you see the computer's answer."}
             return 200, self.save(line, heard=self.listen(line))
+        if path == "/api/same":  # the listener settles only what compare() could not tell, and may change their mind
+            heard, same = self.saved(line).get("heard"), data.get("same")
+            if type(same) is not bool or not heard or not (heard["same"] is None or heard.get("answered")):
+                return 400, {"title": "That answer was not saved", "help": "Reload the page and try again."}
+            return 200, self.save(line, heard={**heard, "same": same, "answered": True})
         mark, note, tapped = data.get("mark"), data.get("note", ""), data.get("words", [])
         count = len(line["text"].split())
         if mark not in MARKS or not isinstance(note, str) or not isinstance(tapped, list) or any(
@@ -257,7 +265,7 @@ def handler(app):
                 return self.send(403, {"title": "Not allowed"})
             try:
                 data = json.loads(body)
-                if self.path not in ("/api/speak", "/api/listen", "/api/mark") or not isinstance(data, dict):
+                if self.path not in ("/api/speak", "/api/listen", "/api/mark", "/api/same") or not isinstance(data, dict):
                     return self.send(404, {"title": "Not found"})
                 self.send(*app.answer(self.path, data))
             except Problem as problem:

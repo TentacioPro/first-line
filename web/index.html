@@ -45,6 +45,10 @@
         <p id="wait">Listening to the same audio…</p>
         <button id="listen" type="button">Try the computer check again</button>
         <div id="heard" aria-live="polite"><p id="heardText" lang="ta"></p><p id="verdict"></p></div>
+        <div id="same" role="group" aria-label="Does the computer's text say the same as the line?">
+          <button type="button" data-same="true" aria-pressed="false"><span class="two"><span lang="ta">ஒண்ணுதான்</span><span>Same</span></span></button>
+          <button type="button" data-same="false" aria-pressed="false"><span class="two"><span lang="ta">வேற</span><span>Different</span></span></button>
+        </div>
       </section>
     </div>
   </main>

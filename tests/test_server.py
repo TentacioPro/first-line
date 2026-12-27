@@ -161,6 +161,33 @@ class EarTest(unittest.TestCase):
         self.assertIs(server.compare(printed, printed), True)
         self.assertIs(server.compare("அது புலி இல்ல, புளி.", "அது புளி இல்ல, புளி."), False)
 
+    def test_a_number_written_as_digits_for_a_word_is_not_called_different(self):
+        self.assertIs(server.compare("Traffic-ல மாட்டிக்கிட்டேன், ten minutes ஆகும்.", "Traffic-ல மாட்டிக்கிட்டேன், 10 minutes ஆகும்."), None)
+
+    def test_the_listener_settles_a_number_written_another_way(self):
+        same = lambda value, line=1: self.ask("/api/same", {"id": line, "same": value})
+        self.assertEqual(same(True)[0], 400)  # the computer has not listened yet
+        self.ask("/api/speak", {"id": 1})
+        self.ask("/api/mark", {"id": 1, "mark": "wrong", "words": [1]})
+        self.fake.heard = "மொத்தம் ஒரு லட்சத்து ஐயாயிரத்து இருநூற்று ஐம்பது ரூபாய் ஆகுது."
+        self.assertIsNone(self.ask("/api/listen", {"id": 1})[1]["heard"]["same"])
+        for bad in (None, 1, "true"):
+            self.assertEqual(same(bad)[0], 400)
+        for value in (True, False):  # both answers count, and it can be changed
+            status, result = same(value)
+            self.assertEqual((status, result["heard"]["same"], result["heard"]["text"], result["mark"], result["words"]),
+                             (200, value, self.fake.heard, "wrong", [1]))
+            self.assertIs(server.App(self.folder / ".env", self.folder).state()["lines"][0]["result"]["heard"]["same"], value)
+
+    def test_the_listener_cannot_overrule_the_computer(self):
+        for line, heard in ((21, "அது புளி இல்ல, புளி."), (1, None)):  # one it got wrong, one it wrote exactly
+            self.fake.heard = heard
+            self.ask("/api/speak", {"id": line})
+            self.ask("/api/mark", {"id": line, "mark": "wrong"})
+            before = self.ask("/api/listen", {"id": line})[1]["heard"]["same"]
+            self.assertIsInstance(before, bool)
+            self.assertEqual(self.ask("/api/same", {"id": line, "same": not before})[0], 400)
+
     def test_there_are_thirty_lines(self):
         self.assertEqual(sorted(self.app.lines), list(range(1, 31)))
         for line in self.app.lines.values():
