@@ -18,6 +18,7 @@ function sign(kind) {
 }
 
 const marked = kind => lines.filter(l => l.result.mark === kind);
+const waiting = () => lines.filter(l => l.result.mark && l.result.heard?.same === null);
 
 async function call(path, data) {
   let reply;
@@ -98,9 +99,11 @@ function drawLine() {
   show("wait", line.checking && !heard);
   show("listen", !line.checking && !heard);
   show("heard", heard);
+  show("same", heard && (heard.same === null || heard.answered));
   if (heard) {
+    for (const b of $("same").children) b.setAttribute("aria-pressed", b.dataset.same === String(heard.same));
     $("heardText").textContent = heard.text;
-    $("verdict").textContent = heard.same === null ? "Numbers can be written in more than one way. Compare this with the line yourself."
+    $("verdict").textContent = heard.same === null ? "A number can be written in more than one way. Does this say the same as the line?"
       : !heard.same ? "This is not the same as the printed line."
       : r.mark === "wrong" ? "Same as the printed line, so it missed your mistake." : "Same as the printed line.";
   }
@@ -130,13 +133,15 @@ function buildList() {
 
 function drawResults() {
   const wrong = marked("wrong"), checked = wrong.filter(l => l.result.heard && l.result.heard.same !== null), missed = checked.filter(l => l.result.heard.same);
-  const done = lines.filter(l => l.result.mark).length;
-  $("headline").textContent = !done ? "No lines marked yet" : !checked.length ? "No checked mistakes yet"
-    : `The computer missed ${missed.length} of the ${checked.length} ${checked.length === 1 ? "mistake" : "mistakes"} you heard`;
-  $("score").textContent = `${done} of ${lines.length} lines marked: ${marked("right").length} right, ${wrong.length} wrong, ${marked("unsure").length} not sure`;
-  $("start").textContent = !done ? "Start the test" : done < lines.length ? "Go on with the test" : "";
-  show("start", done < lines.length);
-  $("legend").textContent = "Circle: sounded right to you, or the computer wrote the printed line. Cross: wrong, or different. Blue question mark: a number written another way, so it is not counted. Press a number to open that line.";
+  const done = lines.filter(l => l.result.mark).length, asks = waiting().length;
+  const mistakes = list => `${list.length} ${list.length === 1 ? "mistake" : "mistakes"}`;
+  $("headline").textContent = !done ? "No lines marked yet" : !wrong.length ? "You have not marked a mistake yet"
+    : !checked.length ? `You heard ${mistakes(wrong)}, not compared yet`
+    : `The computer missed ${missed.length} of the ${mistakes(checked)} ${checked.length < wrong.length ? "compared so far" : "you heard"}`;
+  $("score").textContent = `${done} of ${lines.length} lines marked: ${marked("right").length} right, ${wrong.length} wrong, ${marked("unsure").length} not sure${asks ? `. ${asks} with a number for you to compare` : ""}`;
+  $("start").textContent = !done ? "Start the test" : done < lines.length ? "Go on with the test" : "Compare the numbers";
+  show("start", done < lines.length || asks);
+  $("legend").textContent = "Circle: sounded right to you, or the computer wrote the printed line. Cross: wrong, or different. Blue question mark: a number written another way. Open that line and say if it is the same, so it can be counted. Press a number to open that line.";
   lines.forEach((line, i) => {
     const { mark, heard } = line.result, [you, pc] = line.cell.children;
     you.className = "you " + (mark || "");
@@ -289,6 +294,15 @@ async function listen(line) {
   reveal();
 }
 
+async function answer(same) {
+  const line = now();
+  try {
+    line.result = await call("/api/same", { id: line.id, same });
+    problem();
+  } catch (error) { return problem(error); }
+  if (line === now()) drawLine();
+}
+
 function progress() {
   if (!$("test").hidden) drawWave();
   requestAnimationFrame(progress);
@@ -303,13 +317,14 @@ $("next").onclick = () => {
   play();
 };
 $("addNote").onclick = () => { noting = true; drawLine(); $("note").focus(); };
-$("start").onclick = () => go(Math.max(0, lines.findIndex(l => !l.result.mark)));
+$("start").onclick = () => go(Math.max(0, lines.indexOf(lines.find(l => !l.result.mark) || waiting()[0])));
 for (const id of ["toTest", "toResults"]) $(id).onclick = event => { event.preventDefault(); open($(id).hash.slice(1)); };
 addEventListener("popstate", () => open(location.hash.slice(1), false));
 addEventListener("resize", fit);
 $("note").onchange = () => { const r = now().result; if (r.mark) mark(r.mark, r.words); };
 for (const b of $("marks").querySelectorAll("button")) b.prepend(sign(b.dataset.mark));
 for (const b of $("marks").querySelectorAll("button")) b.onclick = () => mark(b.dataset.mark, b.dataset.mark === "wrong" ? now().result.words : []);
+for (const b of $("same").children) b.onclick = () => answer(b.dataset.same === "true");
 sound.onended = stop;
 
 call("/api/state").then(state => {
