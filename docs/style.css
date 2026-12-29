@@ -149,7 +149,7 @@ progress { width: 100%; max-width: 760px; height: 8px; accent-color: var(--ink);
 #same { font-size: 19px; font-weight: 600; border-top: 1px solid #4a483f; padding-top: 16px; }
 #same:empty { display: none; }
 #limits { color: #d9d6ca; font-size: 16px; }
-#limits .link { color: #fff; margin: -10px 0 -10px 8px; }
+#limits .link { display: inline-block; color: #fff; margin: -10px 0 -10px 12px; }
 
 /* The other languages: rows are languages, columns are the tricky bits */
 table { width: 100%; border-collapse: collapse; margin: 24px 0 12px; table-layout: fixed; }
@@ -233,6 +233,11 @@ blockquote::before { content: "\201C"; }
 blockquote::after { content: "\201D"; }
 figcaption a { font-weight: 600; }
 
+#sourcesPart { margin-top: 40px; scroll-margin-top: 16px; }
+#sources { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; margin-top: 12px; }
+#sources li { background: var(--page); border: 1px solid #b9b6aa; border-left: 6px solid var(--yellow); border-radius: 4px; padding: 14px 18px 16px; font-size: 16px; line-height: 24px; }
+#sources a { display: inline-block; font: 700 18px/26px var(--sign); margin: 2px 0 4px; }
+
 /* The emotion tags */
 #tags { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 16px; margin-top: 24px; }
 #tags li { display: flex; flex-direction: column; gap: 8px; border: 1px solid #b9b6aa; border-top: 6px solid var(--yellow); border-radius: 4px; padding: 16px; }
@@ -279,7 +284,7 @@ dd { font-size: 18px; line-height: 30px; }
   h2 { font-size: 28px; line-height: 36px; }
   .wrap { padding-block: 40px; }
   .wrap + .wrap { padding-top: 0; }
-  #limits .link { margin-left: 0; }
+  #limits .link { margin: -10px 16px -10px 0; }
   .board { padding-block: 16px 24px; }
   .lead { font-size: 17px; line-height: 25px; margin-top: 8px; }
   .big { font-size: 40px; margin-top: 16px; }

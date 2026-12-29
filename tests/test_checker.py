@@ -38,6 +38,7 @@ class Checker(unittest.TestCase):
 
     def test_a_mistake_is_found_fixed_and_reported(self):
         page = self.all_steps()
+        self.assertTrue(all(s["url"].startswith("https://") and s["about"] for s in page["sources"]))
         self.assertEqual(page["summary"]["beta"], {"pass": 1, "fail": 1, "unclear": 0})
         self.assertEqual(page["summary"]["fixed"], {"tried": 1, "pass": 1})
         row = next(t for t in page["tasks"] if t["focus"] == "3½")

@@ -92,7 +92,7 @@ def build(work=WORK, out=ROOT / "docs", lines=None):
                     "fixed": {"tried": sum(bool(r["fix"]) for r in wrong), "pass": sum(bool(r["fix"]) and r["fix"]["verdict"] == "pass" for r in wrong)},
                     "ear": ear(all_lines), "confirmed": confirmed(rows)},
         "groups": list(dict.fromkeys(t["group"] for t in all_lines)), "severities": SEVERITIES,
-        "rules": json.loads((HERE / "rules.json").read_text(encoding="utf-8")), "tasks": rows,
+        "rules": load(HERE, "rules.json"), "sources": load(HERE, "sources.json"), "tasks": rows,
         "sounds": [{**pair, "audio": audio.add(f"sound-{n}")} for n, pair in enumerate(tasks("sounds")) if f"sound-{n}" in data],
         "languages": [{**row, "lines": [{**line, "audio": audio.add(line["audio"])} for line in row["lines"]]} for row in languages],
         "tags": [{**row, "plain": audio.add(row["plain"]), "tagged": audio.add(row["tagged"])} for row in summary(tag_data)],

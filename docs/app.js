@@ -368,6 +368,15 @@ function drawRules() {
   open(0);
 }
 
+/* Everything we lean on, always in view. The rules above only show their own proof. */
+function drawSources() {
+  const sources = data.sources || [];
+  $("sourcesPart").hidden = $("toSources").hidden = !sources.length;
+  $("sources").replaceChildren(...sources.map(({ title, by, kind, about, url }) => el("li", {},
+    el("p", { className: "soft" }, `${kind} · ${by}`),
+    el("a", { href: /^https:/.test(url) ? url : "#", rel: "noopener", target: "_blank" }, title), el("p", {}, about))));
+}
+
 function drawTags() {
   const tags = data.tags || [];
   $("tagsPart").hidden = !tags.length;
@@ -417,6 +426,7 @@ async function report() {
   drawLanguages(rows);
   drawLines();
   drawRules();
+  drawSources();
   drawTags();
   drawHow();
   fit();

@@ -91,7 +91,8 @@ After the first run, some mistakes came out as "unclear". We read those by hand 
 checker/
   tasks.json       the Tamil lines, every correct way to say them, and known mistakes
   languages.json   the lines in the other five languages
-  rules.json       the hidden rules shown in the report, with their sources
+  rules.json       the hidden rules shown in the report
+  sources.json     the references shown in the report
   ear_marks.json   what a native Tamil speaker heard, used to check the code
   run.py  fix.py  languages.py  tags.py  report.py    the five steps above
   judge.py         decides right, wrong or unclear for one recording
@@ -132,6 +133,15 @@ Copy one language in `checker/languages.json` and change it. One line of it look
 ## Tests
 
 `python -m unittest discover tests` needs no key and no internet.
+
+## References
+
+- [Numeral System in Tamil: Generation](https://books.openedition.org/ifp/7756), S. Agesthialingom. Tamil number words join by fixed rules.
+- [Tamil numerals](https://en.wikipedia.org/wiki/Tamil_numerals), Wikipedia. Fraction names, and the ending -ஆம்.
+- [Tamil phonology](https://en.wikipedia.org/wiki/Tamil_phonology), Wikipedia. One Tamil letter can have two sounds.
+- [PSP](https://arxiv.org/abs/2604.25476), arXiv, 2026. A benchmark that measures how AI voices say sounds like ழ.
+- [g2p](https://github.com/bhashini-ai/g2p), Bhashini. An open source tool that turns Tamil spelling into sounds.
+- [Speech to text modes](https://docs.sarvam.ai/api-reference-docs/speech-to-text/transcribe), Sarvam docs. What the word for word mode and the default mode do.
 
 ## Good to know
 
