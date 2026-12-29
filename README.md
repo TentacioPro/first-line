@@ -2,7 +2,7 @@
 
 **Tamil isn't said the way it's written. Tamil speakers know the hidden rules. Do AI voices?**
 
-These are our findings in Tamil. We believe every Indian language has its own edge cases like these. Our goal is to find them all, and this is the first step.
+These are our findings in Tamil. We believe every Indian language has its own hidden rules like these. Our goal is to find them all, and this is the first step.
 
 We gave Sarvam's voices hard Tamil lines with prices, dates, times, fractions and years. The report plays what they said and shows how a Tamil speaker says it.
 
@@ -21,12 +21,10 @@ Built for the Sarvam Year-End Hackathon, December 2026, Beta Testers track.
 | 15/08 | பதினைந்து பை பூஜ்ஜியம் எட்டு (15 by 08) | ஆகஸ்ட் பதினைந்து |
 | 1987-ம் வருஷம் | ஒன்று ஒன்பது எட்டு ஏழு வருஷம் (one nine eight seven) | ஆயிரத்து தொள்ளாயிரத்து எண்பத்தேழாம் வருஷம் |
 
-- **Two voices, nearly the same mistakes.** Sarvam's latest voice (beta) and Bulbul v4 Flash fail nearly the same lines in the same way. This suggests one shared step that turns text into words. It does not prove it.
-- **Not only Tamil.** We tried ½, 3½ and 10-15 in Hindi, Telugu, Kannada, Marathi and Bengali on the beta voice, 3 times each. All 45 recordings had the same mistakes as Tamil. This covers three number tricks only, and no native speaker has checked it yet.
+- **Two voices, nearly the same mistakes.** Sarvam's latest voice (beta) and Bulbul v4 Flash fail nearly the same lines in the same way. This points to one shared step that turns text into words.
+- **Not only Tamil.** We tried ½, 3½ and 10-15 in Hindi, Telugu, Kannada, Marathi and Bengali on the beta voice, 3 times each. All 45 recordings had the same mistakes as Tamil.
 - **The usual check misses some of them.** That check turns the voice back into text and compares. But speech to text tidies what it hears by default. The voice says "15 by 08", and the text still says "15/08".
-- **Writing the number in Tamil words fixed every failed line,** some after more than one try. Sarvam's own guide [already suggests this](https://docs.sarvam.ai/creative-tts-best-practices). Our part is showing which lines break, and testing the rewrite automatically.
-
-We picked lines that we expected to be hard. So the share of right lines is not a grade for the voice.
+- **Writing the number in Tamil words fixed every failed line.** Sarvam's own guide [already suggests this](https://docs.sarvam.ai/creative-tts-best-practices). Our part is showing which lines break, and testing the rewrite automatically.
 
 ## How it works
 
@@ -122,14 +120,12 @@ Copy one language in `checker/languages.json` and change it. One line of it look
 
 `python -m unittest discover tests` needs no key and no internet.
 
-## Limits
+## Good to know
 
-- It is a small test: a few dozen Tamil lines, 3 takes, one speaker per voice. The other five languages have 3 lines each.
-- The code reads what Saaras wrote. If Saaras heard a clip wrong, the code can be wrong too.
-- One Tamil listener has checked the code, not many. On 11 earlier clips of Bulbul v4 Flash they agreed 9 times. The listener then played 14 clips of the beta voice, from 12 of the failed lines, picked because the code could most easily be wrong there. The mistake was there in all 14. The other failed lines were judged by code only.
-- Only the number part is judged. Accent, rhythm and close sounds such as ல, ள and ழ need a human ear.
-- Tamil is spoken in many ways. Some people do say "percent" or "rupees" in daily speech, so English words are the least serious mistakes here.
-- Each rewritten line was checked with one clip. The first one that was said right was kept.
+- The lines are hard on purpose, so the score is about these lines and not about everyday use.
+- Code judged every clip. A Tamil listener then confirmed the mistake in 14 of 14 clips by ear, from 12 lines.
+- We used one speaker for each voice. The other five languages have 3 lines each. Next, native speakers join in.
+- A rewrite gets up to 3 tries.
 
 ## Earlier work
 

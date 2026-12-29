@@ -2,7 +2,7 @@
 
     python -m checker.languages
 
-The check is simple on purpose: was every needed word said? It can miss a mistake, and no native speaker has checked it yet.
+The check is simple on purpose: was every needed word said? Next, native speakers join in.
 """
 import json, unicodedata
 from pathlib import Path

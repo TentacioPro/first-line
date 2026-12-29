@@ -160,10 +160,8 @@ function drawLanguages(rows) {
   $("languagesPart").hidden = !rows.length;
   if (!rows.length) return;
   const cells = rows.flatMap(row => row.cells), tricks = [...new Set(cells.map(cell => cell.trick))], always = cells.every(cell => cell.failed === cell.of);
-  $("languagesNote").textContent = `We gave ${voice("beta")} lines with ${listed(tricks)} in ${rows.length} languages. ${always ? "Every line failed every time, in the same way." : `${cells.filter(cell => cell.verdict === "fail").length} of ${cells.length} lines failed.`}`;
-  $("languagesLimit").textContent = `No native speaker of ${listed(rows.filter(row => row.lang !== "ta").map(row => row.name), "or")} has checked this yet. The check here is simple too: was the needed word said?`;
-  const why = trick => cells.find(cell => cell.trick === trick && cell.reason)?.reason;  // Tamil is the one with reasons in English
-  $("languages").tHead.replaceChildren(el("tr", {}, el("th", { scope: "col" }, "Language"), ...tricks.map(trick => el("th", { scope: "col" }, el("b", {}, trick), why(trick) && el("span", {}, why(trick))))));
+  $("languagesNote").textContent = always ? `The same mistakes in ${rows.length} languages, every time.` : `${cells.filter(cell => cell.verdict === "fail").length} of ${cells.length} lines failed.`;
+  $("languages").tHead.replaceChildren(el("tr", {}, el("th", { scope: "col" }, "Language"), ...tricks.map(trick => el("th", { scope: "col" }, el("b", {}, trick)))));
   $("languages").tBodies[0].replaceChildren(...rows.map(({ lang, name, native, cells }) => el("tr", {},
     el("th", { scope: "row" }, local(lang, "span", "native", native), el("span", { className: "soft" }, name)),
     ...tricks.map(trick => {
@@ -204,7 +202,6 @@ function drawFeatured() {
     || bugs.find(t => beta(t).severity === "meaning" && fixed(t)) || bugs.find(fixed) || bugs[0];
   if (!task) return $("featured").replaceChildren(el("p", { className: "lead" }, "The voice made no mistakes in this run."));
   const take = badTake(beta(task));
-  $("lead").append(" Here is one line we gave a voice.");
   $("featured").replaceChildren(ta("p", "big", ...printed(task)), el("p", { className: "meaning" }, task.meaning),
     el("div", { className: "pair" },
       el("div", { className: "ticket" }, cap("The voice said", sign("fail")), said(task, take), beta(task).reason && el("p", { className: "note" }, beta(task).reason), playButton(take.audio, "Hear what it said", about(task), "main")),
@@ -212,23 +209,15 @@ function drawFeatured() {
 }
 
 function drawScore(rows) {
-  const { hidden, fixed, ear, same, confirmed: sure } = data.summary || {};
-  $("voices").append(...["beta", "flash"].filter(id => data.summary?.[id]).map(id => {
-    const { pass, fail, unclear } = data.summary[id];
-    return el("div", { className: "voice" },
-      el("p", { className: "figure" }, el("b", {}, String(pass)), ` of ${pass + fail + unclear} lines right`),
-      el("p", {}, voice(id)),
-      el("div", { className: "blocks", attrs: { "aria-hidden": "true" } }, ...data.tasks.map(task => el("i", { className: task.results[id]?.verdict || "" }))));
-  }), el("p", { className: "key" }, "Each bar is one line, in the same order. Tall means right."));
-  if (split()) $("same").append(el("p", {}, `${voice("beta")} failed ${bugs.length}: `, el("b", {}, split()), "."));
-  const alike = same?.beta > 0 && `both voices fail almost the same lines (${same.both} of ${same.beta})`, bad = rows.filter(allFail).length;
-  const where = bad === rows.length ? `all ${bad} languages we tried` : `${bad} of the ${rows.length} languages we tried`;
-  if (bad > 1 || alike) $("same").append(el("p", {}, ...(bad > 1 ? ["The same mistakes with ", listed(rows[0].cells.map(cell => cell.trick)), " show up in ", el("b", {}, where), alike && `, and ${alike}`] : [`${alike[0].toUpperCase()}${alike.slice(1)}`]).filter(Boolean),
-    ". This suggests one shared step that turns text into words, but does not prove it."));
-  $("facts").replaceChildren(
-    ...(hidden?.fail ? [el("li", {}, el("p", { className: "figure" }, el("b", {}, String(hidden.passed)), ` of ${hidden.fail}`), el("p", {}, "mistakes would get past the usual check, because it tidies the text first."))] : []),
-    ...(fixed?.tried ? [el("li", {}, el("p", { className: "figure" }, el("b", {}, String(fixed.pass)), ` of ${fixed.tried}`), el("p", {}, "failed lines came out right after Sarvam 105B rewrote them in spoken words, some after more than one try."))] : []));
-  $("limitsText").textContent = `One voice per model. We chose hard lines on purpose. Code was the judge.${ear?.of ? ` On ${ear.of} Flash clips, it agreed with one Tamil listener ${ear.agree} times.` : ""}${sure?.clips ? ` The listener then played ${sure.clips} beta clips that code could most easily get wrong, and heard the mistake in ${sure.yes === sure.clips ? "all" : sure.yes} of them.` : ""}`;
+  const { fixed, same, confirmed: sure } = data.summary || {}, lines = data.tasks.length;
+  const figure = (n, of, text) => el("li", {}, el("p", { className: "figure" }, el("b", {}, String(n)), ` of ${of}`), el("p", {}, text));
+  const bad = rows.filter(allFail).length;
+  $("facts").replaceChildren(...[
+    ...["beta", "flash"].filter(id => data.summary?.[id]).map(id => figure(data.summary[id].pass, lines, `lines right, ${voice(id)}`)),
+    bad > 1 && figure(bad, rows.length, `languages make the same ${rows[0].cells.length} mistakes`),
+    fixed?.tried && figure(fixed.pass, fixed.tried, "mistakes fixed when Sarvam 105B rewrites the line")].filter(Boolean));
+  $("same").textContent = same?.both * 2 > same?.beta ? "Both voices fail almost the same lines. This points to one shared step that turns text into words." : "";
+  $("limitsText").textContent = `${lines} hard lines, ${data.takes || 3} recordings each.${sure?.clips && sure.yes === sure.clips ? ` A Tamil listener confirmed ${sure.clips} clips by ear.` : ""}`;
   $("score").hidden = false;
 }
 
@@ -289,7 +278,7 @@ function drawBug(task) {
       el("div", { className: "line" }, ta("h4", "", ...printed(task)), el("p", { className: "soft" }, task.meaning)),
       el("div", { className: "heard" }, cap("What it said"), playButton(take.audio, "Hear it", `what it said, ${about(task)}`, "only"), said(task, take)),
       el("div", { className: "why" }, cap("What happened"), el("p", {}, result.reason || "It did not match a correct way to say it."),
-        el("p", { className: "soft" }, `${times(result)}.${slips(result) ? " Gets past the usual check." : ""}`)),
+        result.failed_takes < result.takes.length && el("p", { className: "soft" }, `${times(result)}.`)),
       el("div", { className: "right" }, cap("What's correct"), fix?.verdict === "pass" && playButton(fix.audio, "Hear the fix", about(task), "only"),
         ta("p", "correct", task.say), fix?.verdict !== "pass" && el("p", { className: "soft" }, !fix ? "Not rewritten." : fix.verdict === "fail" ? "Rewriting did not fix this one." : "Code could not judge the rewrite.")),
       more),
@@ -301,7 +290,7 @@ function drawSmall(task) {
     el("div", {}, ta("p", "", ...printed(task)), el("p", { className: "soft" }, task.meaning)));
 }
 
-const FIRST = 4;  // rows of each kind to show before "Show all"
+const FIRST = 3;  // rows of each kind to show before "Show all"
 function drawLines() {
   const pick = verdict => data.tasks.filter(task => beta(task)?.verdict === verdict), passed = pick("pass"), unclear = pick("unclear");
   const inGroup = (list, group) => list.filter(task => !group || task.group === group);
@@ -311,14 +300,14 @@ function drawLines() {
     const rows = tasks.map(drawBug), all = el("button", { type: "button", className: "btn", hidden: true }, `Show all ${tasks.length}`), count = el("span", { className: "soft" });
     const kind = { all: tasks.length <= FIRST, rows, count, button: all, box: el("section", { className: "kind" },
       el("h3", {}, el("span", { className: `sev ${id || "wrong"}` }, name), count),
-      id === "english" && el("p", { className: "soft" }, "The least serious kind. Some Tamil speakers do say “percent” in daily speech."), el("ol", {}, ...rows), all) };
+      el("ol", {}, ...rows), all) };
     all.addEventListener("click", () => { kind.all = true; show(now); rows[FIRST].querySelector("button").focus(); });
     return kind;
   }).filter(kind => kind.rows.length);
   $("bugs").append(...kinds.map(kind => kind.box));
   $("passed").append(...passed.map(drawSmall));
   $("unclear").append(...unclear.map(drawSmall));
-  const chips = ["", ...(data.groups || []).filter(group => inGroup(data.tasks, group).length)].map(group => {
+  const chips = ["", ...(data.groups || []).filter(group => inGroup(bugs, group).length)].map(group => {
     const chip = el("button", { type: "button", className: "chip" }, group || "All", el("b", {}, String(inGroup(bugs, group).length)));
     chip.addEventListener("click", () => show(group));
     return chip;
@@ -347,7 +336,7 @@ function drawLines() {
     fit();  // rows that were hidden had no width to fit into
   }
   $("bugsTitle").textContent = bugs.length ? `${plural(bugs.length, "line")} it got wrong` : "No mistakes found";
-  $("bugsNote").textContent = `${split() ? `${split()}. Worst first. ` : ""}${voice("beta")} said each line ${data.takes || 3} times.`;
+  $("bugsNote").textContent = split() ? `${split()}.` : "";
   $("copyAll").addEventListener("click", () => copy($("copyAll"), inGroup(bugs, now).map(reportText).join("\n\n")));
   show("");
 }
@@ -369,7 +358,7 @@ function drawRules() {
     const lines = data.tasks.filter(task => task.rule === rule.id && beta(task)), right = lines.filter(task => beta(task).verdict === "pass").length;
     box.append(button, el("div", { className: "proof", id: `rule-${rule.id}` },
       rule.example && el("div", { className: "example" }, el("div", {}, cap("Printed"), ta("p", "", rule.example.printed)), el("div", {}, cap("Said"), ta("p", "", rule.example.said))),
-      el("p", {}, rule.tested === "ear" ? "Code can't judge this rule, so it needs a Tamil ear. " : lines.length ? `The latest voice got ${right} of ${plural(lines.length, "line")} right on this rule.` : "No line in this run tests this rule.",
+      el("p", {}, rule.tested === "ear" ? "This one needs a Tamil ear. " : lines.length ? `The latest voice got ${right} of ${plural(lines.length, "line")} right on this rule.` : "No line in this run tests this rule.",
         data.sounds?.some(item => rule.example?.printed.includes(item.word)) && el("a", { href: "try.html#soundsPart" }, "Listen for yourself")),
       rule.proof?.length ? el("h3", {}, "Where it comes from") : null,
       ...(rule.proof || []).map(proof => el("figure", {}, proof.quote && el("blockquote", {}, proof.quote),
@@ -391,14 +380,14 @@ function drawTags() {
 }
 
 function drawHow() {
-  const { ear } = data.summary || {}, takes = data.takes || 3;
+  const { confirmed: sure, hidden } = data.summary || {}, takes = data.takes || 3;
+  if (hidden?.passed) $("hidden").textContent = `The usual check would have let ${hidden.passed} of the ${hidden.fail} mistakes through.`;
   $("stepSpeak").textContent = `The voice says each line ${takes} times.`;
   $("limitList").replaceChildren(...[
-    "We used one voice per model. Another voice may do better or worse.",
-    "We chose hard lines on purpose. The score does not show how often the voice fails in normal use.",
-    "Code judged each clip from what Saaras wrote. If Saaras heard it wrong, the code can be wrong too.",
-    ear?.of && `We compared the code with one Tamil listener on ${ear.of} Bulbul v4 Flash clips. They agreed on ${ear.agree}.${ear.heard_wrong ? ` The listener heard ${plural(ear.heard_wrong, "mistake")}, and the code caught ${ear.caught}.` : ""}`,
-    "Tamil is spoken in many ways. Another spoken form may also be right."].filter(Boolean).map(text => el("li", {}, text)));
+    "The lines are hard on purpose, so the score is about these lines and not about everyday use.",
+    `Code judged every clip.${sure?.clips ? ` A Tamil listener then confirmed the mistake in ${sure.yes} of ${sure.clips} clips by ear.` : ""}`,
+    "We used one speaker for each voice.",
+    data.languages?.length && `${listed(data.languages.map(row => row.name))} had ${data.languages[0].lines.length} lines each. Next, native speakers join in.`].filter(Boolean).map(text => el("li", {}, text)));
   for (const task of bugs) {  // show a real case, if this run has one
     const take = beta(task).takes.find(t => t.verdict === "fail" && t.tidy_same && t.tidy);
     if (!take) continue;

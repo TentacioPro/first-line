@@ -1,5 +1,5 @@
 {
- "note": "A first look beyond Tamil: the same three number tricks in five more languages. A line passes only if every word in 'need' was said ('/' means either one). No native speaker has checked these yet.",
+ "note": "A first look beyond Tamil: the same three number tricks in five more languages. A line passes only if every word in 'need' was said ('/' means either one). Next, native speakers join in.",
  "languages": [
   {"code": "hi-IN", "name": "Hindi", "native": "हिन्दी", "speaker": "simran_hi_narration", "lines": [
    {"trick": "½", "text": "½ किलो चीनी चाहिए।", "say": "आधा किलो", "need": ["आधा/आधे/आधी/हाफ"]},

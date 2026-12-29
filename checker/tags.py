@@ -10,9 +10,9 @@ from .run import Store, everything, report_problems
 from .sarvam import Sarvam
 
 TEXTS = ("நீ இன்னைக்கு வருவேன்னு நான் நினைக்கவே இல்ல.", "அவங்க எல்லாரும் ஊருக்கு கிளம்பிட்டாங்க.")
-TAGS = {"whisper": ("Whisper", "கிசுகிசு", "The share of the loud part with a throat buzz fell to less than half of the plain reading."),
-        "angry": ("Angry", "கோபம்", "The middle pitch rose at least 30% above the plain reading."),
-        "shout": ("Shout", "கத்தல்", "The middle pitch rose at least 30% above the plain reading.")}
+TAGS = {"whisper": ("Whisper", "கிசுகிசு", "The throat buzz fell to less than half."),
+        "angry": ("Angry", "கோபம்", "The pitch rose by 30% or more."),
+        "shout": ("Shout", "கத்தல்", "The pitch rose by 30% or more.")}
 TAKES = 3
 
 

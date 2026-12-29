@@ -131,25 +131,15 @@ progress { width: 100%; max-width: 760px; height: 8px; accent-color: var(--ink);
 #ownProblem b { display: block; color: var(--red); }
 
 /* The black display with the numbers */
-#score { background: var(--ink); color: #fff; padding: 16px var(--side) 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 64px; }
-#voices, #facts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 40px; align-content: start; }
-.voice { display: flex; flex-direction: column; }
-.voice .blocks { margin-top: auto; }
-.voice p:last-of-type { margin-bottom: 12px; }
+#score { background: var(--ink); color: #fff; padding: 20px var(--side); display: grid; gap: 16px; }
+#facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 40px; }
 .figure { font-family: var(--sign); font-size: 20px; font-variant-numeric: tabular-nums; }
 .figure b { font-size: 48px; line-height: 52px; }
 #score b { color: var(--yellow); }
 #score p { line-height: 24px; }
-/* one bar for each line: tall is right, short is wrong */
-.blocks { display: flex; align-items: flex-end; gap: 2px; height: 24px; }
-.blocks i { flex: 1; max-width: 12px; height: 8px; background: #8d8a80; }
-.blocks .pass { height: 24px; background: var(--yellow); }
-.blocks .fail { background: #ff7468; }
-.key { grid-column: 1 / -1; font-size: 15px; color: #b9b6aa; }
-#same { grid-column: 1 / -1; font-size: 18px; border-top: 1px solid #4a483f; padding-top: 12px; }
+#same { font-size: 19px; font-weight: 600; border-top: 1px solid #4a483f; padding-top: 16px; }
 #same:empty { display: none; }
-#same p + p { margin-top: 4px; }
-#limits { grid-column: 1 / -1; color: #d9d6ca; font-size: 16px; }
+#limits { color: #d9d6ca; font-size: 16px; }
 #limits .link { color: #fff; margin: -10px 0 -10px 8px; }
 
 /* The other languages: rows are languages, columns are the tricky bits */
@@ -261,7 +251,7 @@ dd { font-size: 18px; line-height: 30px; }
 #limitList li::before { content: ""; position: absolute; left: 2px; top: 10px; width: 7px; height: 7px; background: var(--ink); }
 
 @media (max-width: 1100px) {
-  #score { grid-template-columns: 1fr; }
+  #facts { grid-template-columns: 1fr 1fr; }
   .cells { grid-template-columns: 1fr 1fr; gap: 12px 24px; padding: 16px 0; }
   .cells .cap { display: flex; }
   #bugHead { display: none; }
@@ -289,11 +279,8 @@ dd { font-size: 18px; line-height: 30px; }
   #rules { grid-template-columns: minmax(0, 1fr); grid-template-rows: none !important; }
   .rule, .proof { grid-column: 1; grid-row: auto; }
   /* each language becomes a card, and the column heads become a short key above them */
-  table, thead, tbody, tr, tbody th, tbody td { display: block; }
-  thead tr { background: var(--ink); padding: 12px 16px; border-radius: 6px; }
-  thead th { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; padding: 4px 0; }
-  thead th:first-child { display: none; }
-  thead b { font-size: 19px; line-height: 22px; }
+  thead { display: none; }  /* each card names its own line */
+  table, tbody, tr, tbody th, tbody td { display: block; }
   tbody tr { border: 2px solid var(--ink); border-radius: 6px; padding: 8px 16px; }
   tbody { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 12px; margin-top: 12px; }
   tbody th { display: flex; align-items: baseline; gap: 12px; }
@@ -327,10 +314,9 @@ dd { font-size: 18px; line-height: 30px; }
   .ticket .said, .ticket .correct { font-size: 28px; line-height: 40px; }
   .cells { grid-template-columns: minmax(0, 1fr) auto; }
   .heard, .right { grid-column: 1 / -1; }
-  #voices, #facts { gap: 16px 20px; }
+  #facts { gap: 16px 20px; }
   .figure { font-size: 17px; }
   .figure b { font-size: 40px; line-height: 44px; }
-  .blocks { gap: 1px; }
   .example [lang=ta] { font-size: 26px; line-height: 40px; }
   #clip:not(:empty) { min-height: 0; }
   .answers .answer { flex: 1; min-width: 0; }

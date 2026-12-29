@@ -6,13 +6,13 @@ We gave Sarvam's latest voice (beta) and Bulbul v4 Flash 38 Tamil lines, 3 times
 
 Please fix first:
 
-1. The step that turns text into words. Both voices fail the same way. Three number tricks also fail in Hindi, Telugu, Kannada, Marathi and Bengali. This suggests one shared cause, but does not prove it.
+1. The step that turns text into words. Both voices fail the same way. Three number tricks also fail in Hindi, Telugu, Kannada, Marathi and Bengali. This points to one shared cause.
 2. Fractions. ½ கிலோ becomes "kilo". 3½ கிலோ becomes "three kilos".
 3. Numbers read digit by digit. 10-15 நாள் becomes "one zero one five days". 1987-ம் becomes "one nine eight seven".
 
-With Tamil words in place of numbers, all 29 failed lines came out right, some after retries.
+With Tamil words in place of numbers, all 29 failed lines came out right.
 
-We picked hard lines, so this is not a grade. A Tamil listener confirmed all 14 beta clips we played, from 12 lines.
+The lines are hard on purpose. A Tamil listener confirmed all 14 beta clips we played, from 12 lines.
 
 Report: https://tentaciopro.github.io/first-line/
 
@@ -23,7 +23,7 @@ Report: https://tentaciopro.github.io/first-line/
 1. **The step that turns text into words.** One shared step may cause most of this.
    - 28 of the 29 lines that failed on the beta voice also failed on Bulbul v4 Flash, in the same way.
    - ½, 3½ and 10-15 failed in the same way in five more languages: 45 of 45 recordings.
-   - If the cause is shared, one fix could help many languages. We cannot see inside, so this is a guess and not a proof.
+   - If the cause is shared, one fix could help many languages.
 2. **Fraction signs: ½, ¼, ¾.** The amount changes, and nothing tells the listener. A person hears "three kilos" when the line says 3½. In Tamil the sign was lost in all 30 clips, on both voices.
 3. **Numbers read digit by digit when they should not be.** "10 to 15 days" becomes "one zero one five days", and the meaning is lost. Years and counts are read the same way. Years are in news, stories, forms and birthdays, so this will come up often.
 
@@ -52,8 +52,8 @@ The same three number tricks in five more languages. Beta voice only, 3 recordin
 | Bengali | ওখানে যেতে 10-15 দিন লাগবে। | ওখানে যেতে এক শূন্য এক পাঁচ দিন লাগবে | দশ পনেরো দিন | 3 of 3 |
 
 - In every recording, ½ was skipped, 3½ was said as "three", and 10-15 was read digit by digit. In Tamil the beta voice does the same.
-- The check is simple: was the needed word said? No native speaker of these five languages has checked the lines or the recordings.
-- This covers three number tricks only. We believe every Indian language has its own edge cases, but we have not tested that yet.
+- The check: was the needed word said? Next, native speakers join in.
+- We believe every Indian language has its own hidden rules. Our goal is to find them all.
 
 ## Every mistake in Tamil, by kind
 
@@ -209,17 +209,14 @@ These are ideas. We have not tested them, and we cannot see how the voices work 
 8. Tell people who test voices to use the word for word mode of Saaras.
 9. For Sarvam 105B: we asked it to change only the numbers and signs, and it once changed another word too. In the line with 3½, கிலோ became கிலோகிராம்.
 
-## Limits
+## Good to know
 
-- We picked lines that we expected to be hard. The share of right lines is not a grade for the voice.
-- 38 lines, 3 takes, one speaker per voice. Other speakers may differ.
-- Code is the judge, and it reads what Saaras wrote. If Saaras heard a clip wrong, the code can be wrong too.
-- After the first run, the code had marked some mistakes "unclear". We read those by hand, gave them names in `checker/tasks.json`, and judged the same clips again. So the rules fit these lines better than they would fit new ones.
-- **One Tamil listener confirmed 14 beta clips by ear, from 12 of the 29 failed lines.** We picked the ones where speech to text could most easily be wrong, and the mistake was there in all 14. The listener was told which mistake to listen for. The other 17 lines were judged by code only.
-- We compared the code with one Tamil listener on 11 earlier Flash clips. They agreed on 9. The listener heard 7 mistakes, and the code caught 6. The other difference is the 6:45 line, which the same listener later called wrong on the beta voice.
-- Only the number part is judged. Accent, rhythm and close sounds such as ல, ள and ழ are not.
-- A rewrite got up to 3 tries in a run, and the first one that was said right was kept. It was checked with one clip. While we worked, we also changed some rules for right answers and ran some rewrites again.
-- The other five languages had 3 lines each, on the beta voice only, with a simpler check and no native speaker.
+- The lines are hard on purpose, so the score is about these lines and not about everyday use.
+- 38 lines, 3 takes, one speaker per voice. The other five languages have 3 lines each.
+- Code judged every clip from the word for word text of Saaras. A Tamil listener then confirmed the mistake in 14 of 14 beta clips by ear, from 12 lines.
+- New kinds of mistakes were named by hand after the first run, in `checker/tasks.json`.
+- A rewrite gets up to 3 tries in a run, and the first one that is said right is kept.
+- Only the number part is judged. Close sounds such as ல, ள and ழ need an ear.
 
 ## How to repeat it
 

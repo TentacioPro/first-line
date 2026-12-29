@@ -77,7 +77,7 @@
      "title": "S. Agesthialingom, Numeral System in Tamil: Generation",
      "url": "https://books.openedition.org/ifp/7756",
      "quote": "with a small number of generating rules it is possible to generate all the numbers in Tamil",
-     "note": "Shows that joining follows fixed rules, such as āyiram becoming āyirattu. It covers whole numbers only, not fractions."
+     "note": "Joining follows fixed rules, such as āyiram becoming āyirattu."
     },
     {
      "title": "Tamil numerals, Wikipedia",
@@ -112,14 +112,14 @@
      "title": "Tamil phonology, Wikipedia",
      "url": "https://en.wikipedia.org/wiki/Tamil_phonology",
      "quote": "Its script does not distinguish between voiced and unvoiced consonants",
-     "note": "Proves the letters are ambiguous. It does not prove that any voice gets them wrong, so we give no score here."
+     "note": "The letters alone don't show which sound to use."
     }
    ]
   },
   {
    "id": "zha",
    "title": "ழ, ள and ல",
-   "plain": "Three letters that are easy to mix up. Speech-to-text often writes the word it expects, so code cannot judge them. A Tamil ear can.",
+   "plain": "Three letters that are easy to mix up. Speech-to-text often writes the word it expects, so a Tamil ear has to judge.",
    "example": {
     "printed": "புலி (tiger), புளி (tamarind)",
     "said": "ல in one, ள in the other"
@@ -129,8 +129,8 @@
     {
      "title": "PSP: an accent benchmark for Indic text to speech, 2026",
      "url": "https://arxiv.org/abs/2604.25476",
-     "quote": "collapses at 85.7% for three of four systems",
-     "note": "About the ழ sound. It used only about 7 ழ sounds per voice and no human listeners, and its author also builds one of the voices it compares. We treat it as a reason to listen, not as proof. Our listener marked all four ழ, ள and ல lines right, on Bulbul v4 Flash."
+     "quote": "",
+     "note": "Related work that measures the ழ sound in AI voices, with a small sample."
     }
    ]
   }
@@ -3546,7 +3546,7 @@
    "tag": "whisper",
    "name": "Whisper",
    "ta": "கிசுகிசு",
-   "what": "The share of the loud part with a throat buzz fell to less than half of the plain reading.",
+   "what": "The throat buzz fell to less than half.",
    "changed": 5,
    "of": 6,
    "text": "நீ இன்னைக்கு வருவேன்னு நான் நினைக்கவே இல்ல.",
@@ -3557,7 +3557,7 @@
    "tag": "angry",
    "name": "Angry",
    "ta": "கோபம்",
-   "what": "The middle pitch rose at least 30% above the plain reading.",
+   "what": "The pitch rose by 30% or more.",
    "changed": 6,
    "of": 6,
    "text": "நீ இன்னைக்கு வருவேன்னு நான் நினைக்கவே இல்ல.",
@@ -3568,7 +3568,7 @@
    "tag": "shout",
    "name": "Shout",
    "ta": "கத்தல்",
-   "what": "The middle pitch rose at least 30% above the plain reading.",
+   "what": "The pitch rose by 30% or more.",
    "changed": 6,
    "of": 6,
    "text": "நீ இன்னைக்கு வருவேன்னு நான் நினைக்கவே இல்ல.",

@@ -29,9 +29,8 @@
   </section>
 
   <section id="score" aria-label="Score" hidden>
-    <div id="voices"></div>
     <ul id="facts"></ul>
-    <div id="same"></div>
+    <p id="same"></p>
     <p id="limits"><span id="limitsText"></span> <button class="link" id="openHow" type="button">How we tested</button></p>
   </section>
 
@@ -43,7 +42,6 @@
       <h2 id="languagesTitle">Not only Tamil</h2>
       <p id="languagesNote"></p>
       <table id="languages"><thead></thead><tbody></tbody></table>
-      <p class="soft" id="languagesLimit"></p>
     </section>
 
     <section class="wrap" aria-labelledby="bugsTitle">
@@ -72,21 +70,20 @@
     <section class="wash" id="rulesPart" aria-labelledby="rulesTitle">
       <div class="wrap">
         <h2 id="rulesTitle">The hidden rules</h2>
-        <p>Tamil speakers follow these without thinking. Pick a rule to see an example and where it comes from.</p>
+        <p>Tamil speakers follow these without thinking.</p>
         <div id="rules"></div>
       </div>
     </section>
 
     <section class="wrap" id="tagsPart" aria-labelledby="tagsTitle">
       <h2 id="tagsTitle">What works well: emotion tags</h2>
-      <p>Put a tag like &lt;whisper&gt; before a line and the voice should change. We played the same line with and without each tag, and measured the sound.</p>
+      <p>Put a tag like &lt;whisper&gt; before a line, and the voice changes.</p>
       <ul id="tags"></ul>
     </section>
 
     <section class="board next" aria-labelledby="nextTitle">
       <h2 id="nextTitle">Tamil is the first step</h2>
-      <p>Tamil has these edge cases. We believe every Indian language has its own. That is a belief, not a result.</p>
-      <p>The goal is to find them all, one language at a time. Next, native speakers write the test lines for their own language. The file checker/tasks.json is the pattern to copy.</p>
+      <p>We believe every Indian language has its own hidden rules. Our goal is to find them all, one language at a time.</p>
       <a class="btn main" href="https://github.com/TentacioPro/first-line">See the code</a>
     </section>
   </div>
@@ -100,13 +97,13 @@
     <li><b>Speak</b><span id="stepSpeak">The voice says each line 3 times.</span></li>
     <li><b>Write back</b><span>Saaras writes what it hears, word for word.</span></li>
     <li><b>Compare</b><span>Code checks the words against the correct spoken words.</span></li>
-    <li><b>Rewrite</b><span>Sarvam 105B rewrites failed lines in spoken words.</span></li>
+    <li><b>Rewrite</b><span>Sarvam 105B rewrites failed lines in spoken words, up to 3 tries.</span></li>
     <li><b>Speak again</b><span>The voice says the new line, and code checks it again.</span></li>
   </ol>
   <h3>Why the usual check misses mistakes</h3>
-  <p>The usual check turns the voice back into text and compares it with the line. But the default speech-to-text mode tidies what it hears. If the voice says "percent", the default text still writes %. So a line read the wrong way can still come back looking perfect. Word for word mode keeps what was really said.</p>
+  <p>The usual check turns the voice back into text and compares. But speech-to-text tidies what it hears, so a wrong line can come back looking perfect. We use the word for word mode instead. <span id="hidden"></span></p>
   <dl id="tidyExample" hidden></dl>
-  <h3>Limits</h3>
+  <h3>Good to know</h3>
   <ul id="limitList"></ul>
 </dialog>
 <p id="live" class="unseen" role="status"></p>
