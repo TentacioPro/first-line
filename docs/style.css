@@ -63,12 +63,16 @@ h4 { font-size: 18px; line-height: 26px; }
 .cap { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; line-height: 24px; color: var(--soft); }
 mark { color: inherit; background: none; }
 
-header { background: var(--yellow); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 24px; padding: 4px var(--side) 0; font-family: var(--sign); }
-.name { font-size: 20px; font-weight: 700; text-decoration: none; line-height: 44px; }
-nav { display: flex; gap: 24px; }
-nav a { text-decoration: none; line-height: 41px; border-bottom: 3px solid transparent; }
-nav a:hover { border-color: rgb(21 20 15 / .4); }
-nav a[aria-current] { font-weight: 700; border-color: var(--ink); }
+/* The bar at the top is the black frame of the board, with our sign on it */
+header { background: var(--ink); color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; min-height: 72px; padding: 0 var(--side); font-family: var(--sign); }
+.name { display: flex; align-items: center; gap: 14px; font-size: 23px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.logo { width: 46px; height: 46px; flex: none; }
+.glyph { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+nav { display: flex; gap: 8px; }
+nav a { display: flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 16px; border-radius: 6px; font-size: 17px; text-decoration: none; white-space: nowrap; }
+nav a:hover { background: #38362d; }
+nav a[aria-current] { background: var(--yellow); color: var(--ink); font-weight: 700; }
+header :focus-visible { outline-color: var(--yellow); box-shadow: none; }
 
 /* The station board */
 .board { background: var(--yellow); padding: 14px var(--side) 24px; }
@@ -83,6 +87,11 @@ nav a[aria-current] { font-weight: 700; border-color: var(--ink); }
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 16px; }
 .ticket { background: var(--page); border: 2px solid var(--ink); border-radius: 6px; padding: 10px 20px 16px; display: flex; flex-direction: column; align-items: flex-start; }
 .ticket .cap { font-size: 17px; color: var(--ink); }
+/* a colored strip on top says at once which side is wrong and which is right */
+.ticket:is(.bad, .good) { padding-top: 0; overflow: hidden; }
+.ticket:is(.bad, .good) > .cap { align-self: stretch; margin: 0 -20px 12px; padding: 9px 20px; font: 700 18px/26px var(--sign); color: #fff; background: var(--red); }
+.ticket.good > .cap { background: var(--green); }
+.ticket > .cap .sign { color: inherit; }
 .said, .correct { font-weight: 700; font-size: 26px; line-height: 38px; }
 .said, .some mark { color: var(--red); }
 .said.some { color: var(--ink); }
@@ -170,7 +179,8 @@ tbody tr:last-child :is(th, td) { border-bottom: 2px solid var(--ink); }
 .chip[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: #fff; }
 .chip[aria-pressed=true] b { color: var(--yellow); }
 .cells, #bugHead { display: grid; grid-template-columns: 1.1fr 1.3fr 1fr 1.2fr 56px; column-gap: 24px; }
-#bugHead { background: var(--ink); color: var(--yellow); font: 600 17px/24px var(--sign); padding: 8px 16px; position: sticky; top: 0; z-index: 1; }
+#bugHead span { display: flex; align-items: center; gap: 9px; }
+#bugHead { background: var(--ink); color: var(--yellow); font: 600 17px/24px var(--sign); padding: 12px 16px; border-radius: 6px 6px 0 0; position: sticky; top: 0; z-index: 1; }
 .kind { margin-bottom: 24px; }
 .kind h3 { display: flex; align-items: center; gap: 12px; padding: 16px 16px 10px; }
 .kind > .btn { margin: 16px 0 0 16px; }
@@ -276,6 +286,12 @@ dd { font-size: 18px; line-height: 30px; }
   .big mark::after { border-width: 4px; }
   .pair { gap: 16px; }
   .ticket { padding: 8px 14px 14px; }
+  .ticket:is(.bad, .good) > .cap { margin-inline: -14px; padding-inline: 14px; }
+  header { min-height: 60px; }
+  .name { font-size: 20px; }
+  .logo { width: 40px; height: 40px; }
+  nav { gap: 2px; }
+  nav a { padding: 0 12px; }
   #rules { grid-template-columns: minmax(0, 1fr); grid-template-rows: none !important; }
   .rule, .proof { grid-column: 1; grid-row: auto; }
   /* each language becomes a card, and the column heads become a short key above them */
@@ -299,9 +315,11 @@ dd { font-size: 18px; line-height: 30px; }
 }
 @media (max-width: 560px) {
   .head > div { flex-basis: 100%; }
-  header { column-gap: 8px; }
-  .name { font-size: 18px; }
-  nav { gap: 12px; font-size: 16px; }
+  header { gap: 4px; }
+  .name { font-size: 16px; gap: 8px; }
+  .logo { width: 36px; height: 36px; }
+  nav a { padding: 0 9px; font-size: 15px; }
+  nav .glyph, nav a:last-child { display: none; }  /* the last section has the code link too */
   #sounds .btn { padding-inline: 10px; gap: 8px; }
   #sounds > li > div { padding: 12px; }
   .example { grid-template-columns: auto minmax(0, 1fr); }
@@ -327,4 +345,5 @@ dd { font-size: 18px; line-height: 30px; }
   dl { grid-template-columns: 1fr; gap: 0; }
   dd { margin-bottom: 8px; }
 }
+@media (max-width: 350px) { .name span { display: none; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

@@ -5,7 +5,7 @@
 Judging happens here, from the saved word for word text, so a changed rule in tasks.json needs no new recordings.
 With ffmpeg installed the audio is saved as small mp3 files, otherwise as wav.
 """
-import hashlib, json, shutil, subprocess, time
+import hashlib, json, shutil, subprocess, sys, time
 from pathlib import Path
 
 from .fix import failed
@@ -62,6 +62,8 @@ def build(work=WORK, out=ROOT / "docs", lines=None):
     all_lines = lines or tasks()
     data, fixes, tag_data = load(work, "takes.json"), load(work, "fixes.json"), load(work, "tags.json")
     languages = language_summary(load(work, "languages.json"))
+    if not data:  # without this, a new copy of the repo would replace the published results with an empty page
+        sys.exit("There are no recordings in work/ yet, so docs/ was left as it is. Start with: python -m checker.run")
     fresh = Path(out) / "audio.new"
     shutil.rmtree(fresh, ignore_errors=True)
     fresh.mkdir(parents=True)
@@ -105,5 +107,8 @@ if __name__ == "__main__":
     made = build()
     left = [t["id"] for t in failed(load(WORK, "takes.json"), tasks()) if f"fix-{t['id']}" not in load(WORK, "fixes.json")]
     print(json.dumps(made["summary"], indent=1))
+    for part, step in (("languages", "checker.languages"), ("tags", "checker.tags")):
+        if not made[part]:
+            print(f"The report has no {part} part. To add it, run: python -m {step}, then this again.")
     if left:
         print("No rewrite yet for lines", left, "so run: python -m checker.fix")

@@ -77,6 +77,13 @@ class Checker(unittest.TestCase):
         sent = [json.loads(body) for path, body in self.fake.seen if path == "/text-to-speech"]
         self.assertEqual({(s["language_code"], s["speaker"]) for s in sent}, {("hi-IN", hindi["speaker"])})
 
+    def test_no_recordings_leaves_the_published_report_alone(self):
+        self.all_steps()
+        before = (self.docs / "data.json").read_bytes()
+        with self.assertRaises(SystemExit):
+            report.build(self.folder / "empty", self.docs, LINES)
+        self.assertEqual((self.docs / "data.json").read_bytes(), before)
+
     def test_nothing_private_is_published_or_printed(self):
         self.all_steps()
         public = b"".join(p.read_bytes() for p in self.docs.rglob("*") if p.is_file()) + self.printed.getvalue().encode()

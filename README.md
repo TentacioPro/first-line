@@ -58,17 +58,21 @@ Then open http://127.0.0.1:8765. The report and the small listening test work wi
 
 ## Run the whole test again
 
-```
-python -m checker.run        # both voices say every line, Saaras writes it down
-python -m checker.fix        # Sarvam 105B rewrites the failed lines, the voice tries again
-python -m checker.languages  # three number tricks in five more languages
-python -m checker.report     # puts the results into docs/
-```
+You need the key and `BETA_MODEL` in `.env`. Run the steps in this order:
 
-- This uses Sarvam credits. `MAX_CALLS` in `.env` is the most calls one command may make.
-- Recordings are kept in `work/`. If a run stops, start it again and it does only what is missing.
+| Step | Command | What it does | Saves in `work/` |
+|---|---|---|---|
+| 1 | `python -m checker.run` | Both voices say the 38 lines in `tasks.json`, 3 times each. Saaras writes each one down twice: word for word, and in its default mode | `takes.json` |
+| 2 | `python -m checker.fix` | Sarvam 105B rewrites the lines the beta voice got wrong. The voice says them again, up to 3 tries | `fixes.json` |
+| 3 | `python -m checker.languages` | ½, 3½ and 10-15 in the five languages in `languages.json` | `languages.json` |
+| 4 | `python -m checker.tags` | Optional. Measures if whisper, angry and shout change the voice. Needs `pip install praat-parselmouth` | `tags.json` |
+| 5 | `python -m checker.report` | Judges everything and makes `docs/data.json` and `docs/audio/`, which the report page shows | |
+
+- Steps 1 to 4 use Sarvam credits, about 900 calls in all. `MAX_CALLS` in `.env` is the most one command may make.
+- If a step stops, start it again. It does only what is missing.
+- Step 5 is free. After you change a rule in `tasks.json`, run only step 5 to judge the same recordings again.
+- Step 5 makes the report fresh from `work/`, so run the other steps first.
 - With `ffmpeg` installed, the clips are saved as small mp3 files.
-- The emotion tag test is optional. Run it before `checker.report`: `pip install praat-parselmouth`, then `python -m checker.tags`.
 
 ## How a line is judged
 
@@ -84,11 +88,20 @@ After the first run, some mistakes came out as "unclear". We read those by hand 
 ## What is where
 
 ```
-checker/   the test: Tamil lines (tasks.json), other languages (languages.json), judge, rewrites, report maker
-docs/      the report and the small listening test, with the results (data.json) and the clips
-server.py  shows docs/ on your computer and adds "Try your own line"
-tests/     tests with a made-up Sarvam
-work/      recordings from your own run, not in git
+checker/
+  tasks.json       the Tamil lines, every correct way to say them, and known mistakes
+  languages.json   the lines in the other five languages
+  rules.json       the hidden rules shown in the report, with their sources
+  ear_marks.json   what a native Tamil speaker heard, used to check the code
+  run.py  fix.py  languages.py  tags.py  report.py    the five steps above
+  judge.py         decides right, wrong or unclear for one recording
+  verdicts.py      turns 3 recordings of a line into one result
+  sarvam.py        every call to Sarvam, and the prompt for Sarvam 105B
+docs/              the report, the small listening test, the results (data.json) and the clips
+server.py          shows docs/ on your computer and adds "Try your own line"
+tests/             tests with a made-up Sarvam
+FEEDBACK.md        the bug list for Sarvam's speech team
+work/              recordings from your own run, not in git
 ```
 
 ## Add a line
@@ -123,8 +136,8 @@ Copy one language in `checker/languages.json` and change it. One line of it look
 ## Good to know
 
 - The lines are hard on purpose, so the score is about these lines and not about everyday use.
-- Code judged every clip. A Tamil listener then confirmed the mistake in 14 of 14 clips by ear, from 12 lines.
-- We used one speaker for each voice. The other five languages have 3 lines each. Next, native speakers join in.
+- Code judged every clip. A native Tamil speaker then confirmed the mistake in 14 of 14 clips by ear, from 12 lines.
+- The other five languages have 3 lines each. Next, native speakers join in.
 - A rewrite gets up to 3 tries.
 
 ## Earlier work

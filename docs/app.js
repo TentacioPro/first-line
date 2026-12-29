@@ -204,8 +204,8 @@ function drawFeatured() {
   const take = badTake(beta(task));
   $("featured").replaceChildren(ta("p", "big", ...printed(task)), el("p", { className: "meaning" }, task.meaning),
     el("div", { className: "pair" },
-      el("div", { className: "ticket" }, cap("The voice said", sign("fail")), said(task, take), beta(task).reason && el("p", { className: "note" }, beta(task).reason), playButton(take.audio, "Hear what it said", about(task), "main")),
-      el("div", { className: "ticket" }, cap("A Tamil speaker says", sign("pass")), ta("p", "correct", task.say), fixed(task) && playButton(task.fix.audio, "Hear it fixed", about(task), "main"))));
+      el("div", { className: "ticket bad" }, cap("The voice said", sign("fail")), said(task, take), beta(task).reason && el("p", { className: "note" }, beta(task).reason), playButton(take.audio, "Hear what it said", about(task), "main")),
+      el("div", { className: "ticket good" }, cap("A Tamil speaker says", sign("pass")), ta("p", "correct", task.say), fixed(task) && playButton(task.fix.audio, "Hear it fixed", about(task), "main"))));
 }
 
 function drawScore(rows) {
@@ -217,7 +217,7 @@ function drawScore(rows) {
     bad > 1 && figure(bad, rows.length, `languages make the same ${rows[0].cells.length} mistakes`),
     fixed?.tried && figure(fixed.pass, fixed.tried, "mistakes fixed when Sarvam 105B rewrites the line")].filter(Boolean));
   $("same").textContent = same?.both * 2 > same?.beta ? "Both voices fail almost the same lines. This points to one shared step that turns text into words." : "";
-  $("limitsText").textContent = `${lines} hard lines, ${data.takes || 3} recordings each.${sure?.clips && sure.yes === sure.clips ? ` A Tamil listener confirmed ${sure.clips} clips by ear.` : ""}`;
+  $("limitsText").textContent = `${lines} hard lines, ${data.takes || 3} recordings each.${sure?.clips && sure.yes === sure.clips ? ` A native Tamil speaker confirmed ${sure.clips} clips by ear.` : ""}`;
   $("score").hidden = false;
 }
 
@@ -385,8 +385,7 @@ function drawHow() {
   $("stepSpeak").textContent = `The voice says each line ${takes} times.`;
   $("limitList").replaceChildren(...[
     "The lines are hard on purpose, so the score is about these lines and not about everyday use.",
-    `Code judged every clip.${sure?.clips ? ` A Tamil listener then confirmed the mistake in ${sure.yes} of ${sure.clips} clips by ear.` : ""}`,
-    "We used one speaker for each voice.",
+    `Code judged every clip.${sure?.clips ? ` A native Tamil speaker then confirmed the mistake in ${sure.yes} of ${sure.clips} clips by ear.` : ""}`,
     data.languages?.length && `${listed(data.languages.map(row => row.name))} had ${data.languages[0].lines.length} lines each. Next, native speakers join in.`].filter(Boolean).map(text => el("li", {}, text)));
   for (const task of bugs) {  // show a real case, if this run has one
     const take = beta(task).takes.find(t => t.verdict === "fail" && t.tidy_same && t.tidy);

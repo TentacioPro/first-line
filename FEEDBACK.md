@@ -12,7 +12,7 @@ Please fix first:
 
 With Tamil words in place of numbers, all 29 failed lines came out right.
 
-The lines are hard on purpose. A Tamil listener confirmed all 14 beta clips we played, from 12 lines.
+The lines are hard on purpose. A native Tamil speaker confirmed all 14 beta clips we played, from 12 lines.
 
 Report: https://tentaciopro.github.io/first-line/
 
@@ -212,8 +212,8 @@ These are ideas. We have not tested them, and we cannot see how the voices work 
 ## Good to know
 
 - The lines are hard on purpose, so the score is about these lines and not about everyday use.
-- 38 lines, 3 takes, one speaker per voice. The other five languages have 3 lines each.
-- Code judged every clip from the word for word text of Saaras. A Tamil listener then confirmed the mistake in 14 of 14 beta clips by ear, from 12 lines.
+- 38 lines, 3 takes, the same speaker name on both voices. The other five languages have 3 lines each.
+- Code judged every clip from the word for word text of Saaras. A native Tamil speaker then confirmed the mistake in 14 of 14 beta clips by ear, from 12 lines.
 - New kinds of mistakes were named by hand after the first run, in `checker/tasks.json`.
 - A rewrite gets up to 3 tries in a run, and the first one that is said right is kept.
 - Only the number part is judged. Close sounds such as ல, ள and ழ need an ear.

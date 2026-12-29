@@ -62,8 +62,8 @@ function answer(mark) {
   $("clip").querySelector(".answers").replaceWith(
     el("div", { className: "result" }, el("div", {}, outcome, reason && verdict === "fail" && el("p", {}, reason)), next),
     el("div", { className: "pair" },
-      el("div", { className: "ticket" }, cap("The voice said", verdict), said(task, take, verdict === "pass" ? "correct" : "said"), playButton(take.audio, "Hear it again", "what the voice said", "main")),
-      el("div", { className: "ticket" }, cap("A Tamil speaker says", "pass"), ta("p", "correct", task.say), fixed && playButton(task.fix.audio, "Hear it fixed", "the rewritten line", "main"))));
+      el("div", { className: `ticket ${verdict === "pass" ? "good" : "bad"}` }, cap("The voice said", verdict), said(task, take, verdict === "pass" ? "correct" : "said"), playButton(take.audio, "Hear it again", "what the voice said", "main")),
+      el("div", { className: "ticket good" }, cap("A Tamil speaker says", "pass"), ta("p", "correct", task.say), fixed && playButton(task.fix.audio, "Hear it fixed", "the rewritten line", "main"))));
   fit();
   outcome.focus({ preventScroll: true });
 }
