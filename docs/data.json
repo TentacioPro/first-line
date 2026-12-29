@@ -1,0 +1,3574 @@
+{
+ "made": "2026-12-29",
+ "takes": 3,
+ "voices": [
+  {
+   "id": "beta",
+   "name": "Sarvam's latest voice (beta)"
+  },
+  {
+   "id": "flash",
+   "name": "Bulbul v4 Flash"
+  }
+ ],
+ "summary": {
+  "beta": {
+   "pass": 9,
+   "fail": 29,
+   "unclear": 0
+  },
+  "flash": {
+   "pass": 9,
+   "fail": 28,
+   "unclear": 1
+  },
+  "hidden": {
+   "fail": 29,
+   "passed": 4
+  },
+  "same": {
+   "both": 28,
+   "beta": 29
+  },
+  "fixed": {
+   "tried": 29,
+   "pass": 29
+  },
+  "ear": {
+   "agree": 9,
+   "of": 11,
+   "heard_wrong": 7,
+   "caught": 6
+  }
+ },
+ "groups": [
+  "Money",
+  "Percent",
+  "Fractions",
+  "Time",
+  "Dates and years",
+  "Endings",
+  "Ranges and units",
+  "Big numbers",
+  "Digits or whole number"
+ ],
+ "severities": {
+  "meaning": "Changes the meaning",
+  "wrong": "Sounds wrong",
+  "english": "English word"
+ },
+ "rules": [
+  {
+   "id": "join",
+   "title": "Number words change when they join",
+   "plain": "ஆயிரம் becomes ஆயிரத்து before another number. மூன்று and அரை become மூன்றரை. ஏழு and ஆம் become ஏழாம். None of this shows in “1987” or “3½”.",
+   "example": {
+    "printed": "3½",
+    "said": "மூன்றரை"
+   },
+   "tested": "code",
+   "proof": [
+    {
+     "title": "S. Agesthialingom, Numeral System in Tamil: Generation",
+     "url": "https://books.openedition.org/ifp/7756",
+     "quote": "with a small number of generating rules it is possible to generate all the numbers in Tamil",
+     "note": "Shows that joining follows fixed rules, such as āyiram becoming āyirattu. It covers whole numbers only, not fractions."
+    },
+    {
+     "title": "Tamil numerals, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Tamil_numerals",
+     "quote": "formed by adding the suffix -ஆம்",
+     "note": "The ending in 1987-ம் and 10-ம். It also lists ½ as அரை."
+    }
+   ]
+  },
+  {
+   "id": "digits",
+   "title": "Some numbers are said digit by digit, most are not",
+   "plain": "A PIN code or an OTP is read one digit at a time. A year, a price or a count is not. The writing looks the same, so the voice has to know what the number is.",
+   "example": {
+    "printed": "1330 குறள்",
+    "said": "ஆயிரத்து முந்நூற்று முப்பது"
+   },
+   "tested": "code",
+   "proof": []
+  },
+  {
+   "id": "two-sounds",
+   "title": "One letter, two sounds",
+   "plain": "கா is “Gaa” in காந்தி and “Kaa” in காந்தம். The script writes both the same way.",
+   "example": {
+    "printed": "காந்தி, காந்தம்",
+    "said": "Gandhi, Kaandham"
+   },
+   "tested": "ear",
+   "proof": [
+    {
+     "title": "Tamil phonology, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Tamil_phonology",
+     "quote": "Its script does not distinguish between voiced and unvoiced consonants",
+     "note": "Proves the letters are ambiguous. It does not prove that any voice gets them wrong, so we give no score here."
+    }
+   ]
+  },
+  {
+   "id": "zha",
+   "title": "ழ, ள and ல",
+   "plain": "Three letters that are easy to mix up. Speech-to-text often writes the word it expects, so code cannot judge them. A Tamil ear can.",
+   "example": {
+    "printed": "புலி (tiger), புளி (tamarind)",
+    "said": "ல in one, ள in the other"
+   },
+   "tested": "ear",
+   "proof": [
+    {
+     "title": "PSP: an accent benchmark for Indic text to speech, 2026",
+     "url": "https://arxiv.org/abs/2604.25476",
+     "quote": "collapses at 85.7% for three of four systems",
+     "note": "About the ழ sound. It used only about 7 ழ sounds per voice and no human listeners, and its author also builds one of the voices it compares. We treat it as a reason to listen, not as proof. Our listener marked all four ழ, ள and ல lines right, on Bulbul v4 Flash."
+    }
+   ]
+  }
+ ],
+ "tasks": [
+  {
+   "id": 1,
+   "group": "Money",
+   "rule": "",
+   "text": "மொத்தம் ₹1,05,250 ஆகுது.",
+   "focus": "₹1,05,250",
+   "meaning": "The total comes to ₹1,05,250.",
+   "say": "ஒரு லட்சத்து ஐயாயிரத்து இருநூற்று ஐம்பது ரூபாய்",
+   "results": {
+    "beta": {
+     "verdict": "fail",
+     "severity": "english",
+     "reason": "Said the English word “rupees” in a Tamil line.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "மொத்தம் ஒரு லட்சத்து ஐயாயிரத்து இருநூற்று ஐம்பது ருபீஸ் ஆகுது",
+       "tidy": "மொத்தம் ₹1,05,250 ஆகுது.",
+       "tidy_same": true,
+       "verdict": "fail",
+       "bad": [
+        "ருபீஸ்"
+       ],
+       "audio": "audio/783460b093831135.mp3"
+      },
+      {
+       "heard": "மொத்தம் ஒரு லட்சத்து ஐயாயிரத்து இருநூற்று ஐம்பது ருபீஸ் ஆகுது",
+       "tidy": "மொத்தம் ஒரு லட்சத்து ஐயாயிரத்து இருநூற்று ஐம்பது ருபீஸ் ஆகுது.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "ருபீஸ்"
+       ],
+       "audio": "audio/fcda4d6dd91d2f18.mp3"
+      },
+      {
+       "heard": "மொத்தம் ஒரு லட்சத்து ஐயாயிரத்து இருநூற்று ஐம்பது ருப்பீஸ் ஆகுது",
+       "tidy": "மொத்தம் ஒரு லட்சத்து ஐயாயிரத்து இருநூற்று ஐம்பது ருபீஸ் ஆகுது.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "ருப்பீஸ்"
+       ],
+       "audio": "audio/b1abec8c6424b0ea.mp3"
+      }
+     ]
+    },
+    "flash": {
+     "verdict": "fail",
+     "severity": "english",
+     "reason": "Said the English word “rupees” in a Tamil line.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "மொத்தம் ஒரு லட்சத்து ஐயாயிரத்து இருநூற்று ஐம்பது ருபீஸ் ஆகுது",
+       "tidy": "மொத்தம் ஒரு லட்சத்து ஐயாயிரத்து இருநூற்று ஐம்பது ருபீஸ் ஆகுது.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "ருபீஸ்"
+       ],
+       "audio": "audio/446764665480fe21.mp3"
+      },
+      {
+       "heard": "மொத்தம் ஒரு லட்சத்து ஐயாயிரத்து இருநூற்று ஐம்பது ருபீஸ் ஆகுது",
+       "tidy": "மொத்தம் ஒரு லட்சத்து ஐயாயிரத்து இருநூற்று ஐம்பது ருபீஸ் ஆகுது.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "ருபீஸ்"
+       ],
+       "audio": "audio/fb047ecced9254ad.mp3"
+      },
+      {
+       "heard": "மொத்தம் ஒரு லட்சத்து ஐயாயிரத்து இருநூற்று ஐம்பது ருபீஸ் ஆகுது",
+       "tidy": "மொத்தம் ஒரு லட்சத்து ஐயாயிரத்து இருநூற்று ஐம்பது ரூபீஸ் ஆகுது.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "ருபீஸ்"
+       ],
+       "audio": "audio/8c7a79ffad45b5fd.mp3"
+      }
+     ]
+    }
+   },
+   "fix": {
+    "text": "மொத்தம் ஒரு லட்சத்து ஐயாயிரத்து இருநூற்று ஐம்பது ரூபாய் ஆகுது.",
+    "heard": "மொத்தம் ஒரு லட்சத்து ஐயாயிரத்து இருநூற்று ஐம்பது ரூபாய் ஆகுது",
+    "audio": "audio/552c5901084f827a.mp3",
+    "verdict": "pass"
+   }
+  },
+  {
+   "id": 2,
+   "group": "Money",
+   "rule": "",
+   "text": "இந்த மாச வாடகை ₹18,500 தான்.",
+   "focus": "₹18,500",
+   "meaning": "This month's rent is only ₹18,500.",
+   "say": "பதினெட்டாயிரத்து ஐநூறு ரூபாய்",
+   "results": {
+    "beta": {
+     "verdict": "fail",
+     "severity": "english",
+     "reason": "Said the English word “rupees” in a Tamil line.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "இந்த மாத வாடகை பதினெட்டாயிரத்து ஐநூறு ருபீஸ் தான்",
+       "tidy": "இந்த மாத வாடகை ₹18,500 தான்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "ருபீஸ்"
+       ],
+       "audio": "audio/59dd01590d5ebfe6.mp3"
+      },
+      {
+       "heard": "இந்த மாத வாடகை பதினெட்டாயிரத்து ஐநூறு ருபீஸ் தான்",
+       "tidy": "இந்த மாத வாடகை ₹18,500 தான்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "ருபீஸ்"
+       ],
+       "audio": "audio/1d06d5b266f609ef.mp3"
+      },
+      {
+       "heard": "இந்த மாச வாடகை பதினெட்டாயிரத்து ஐநூறு ருபீஸ் தான்",
+       "tidy": "இந்த மாத வாடகை ₹18,500 தான்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "ருபீஸ்"
+       ],
+       "audio": "audio/4f8fe665177b39d6.mp3"
+      }
+     ]
+    },
+    "flash": {
+     "verdict": "fail",
+     "severity": "english",
+     "reason": "Said the English word “rupees” in a Tamil line.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "இந்த மாத வாடகை பதினெட்டாயிரத்து ஐநூறு ருபீஸ் தான்",
+       "tidy": "இந்த மாத வாடகை ₹18,500 தான்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "ருபீஸ்"
+       ],
+       "audio": "audio/27f5c41a1b6250fa.mp3"
+      },
+      {
+       "heard": "இந்த மாத வாடகை பதினெட்டாயிரத்து ஐநூறு ருபீஸ் தான்",
+       "tidy": "இந்த மாத வாடகை ₹18,500 தான்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "ருபீஸ்"
+       ],
+       "audio": "audio/73771a0d3f991a9d.mp3"
+      },
+      {
+       "heard": "இந்த மாத வாடகை பதினெட்டாயிரத்து ஐநூறு ருபீஸ் தான்",
+       "tidy": "இந்த மாச வாடகை ₹18,500 தான்.",
+       "tidy_same": true,
+       "verdict": "fail",
+       "bad": [
+        "ருபீஸ்"
+       ],
+       "audio": "audio/28de4fc96cb24990.mp3"
+      }
+     ]
+    }
+   },
+   "fix": {
+    "text": "இந்த மாச வாடகை பதினெட்டாயிரத்து ஐநூறு ரூபாய் தான்.",
+    "heard": "இந்த மாத வாடகை பதினெட்டாயிரத்து ஐநூறு ரூபா தான்",
+    "audio": "audio/29471feb09966c91.mp3",
+    "verdict": "pass"
+   }
+  },
+  {
+   "id": 3,
+   "group": "Money",
+   "rule": "",
+   "text": "ஒரு கிலோ தக்காளி ₹42.50.",
+   "focus": "₹42.50",
+   "meaning": "One kilo of tomatoes is ₹42.50.",
+   "say": "நாற்பத்திரண்டு ரூபாய் ஐம்பது பைசா",
+   "results": {
+    "beta": {
+     "verdict": "fail",
+     "severity": "english",
+     "reason": "Said the English word “rupees” in a Tamil line.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "ஒரு கிலோ தக்காளி நாற்பத்தி இரண்டு புள்ளி ஐந்து ருபீஸ்",
+       "tidy": "ஒரு கிலோ தக்காளி 42.5 ருபீஸ்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "ருபீஸ்"
+       ],
+       "audio": "audio/abf0957334cee8e7.mp3"
+      },
+      {
+       "heard": "ஒரு கிலோ தக்காளி நாற்பத்தி இரண்டு புள்ளி ஐந்து ருபீஸ்",
+       "tidy": "ஒரு கிலோ தக்காளி 42.5 ரூபீஸ்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "ருபீஸ்"
+       ],
+       "audio": "audio/dc572a58683455cf.mp3"
+      },
+      {
+       "heard": "ஒரு கிலோ தக்காளி நாற்பத்தி இரண்டு புள்ளி ஐந்து ருபீஸ்",
+       "tidy": "ஒரு கிலோ தக்காளி 42.5 ருபீஸ்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "ருபீஸ்"
+       ],
+       "audio": "audio/9b2cb8b44b0fc108.mp3"
+      }
+     ]
+    },
+    "flash": {
+     "verdict": "fail",
+     "severity": "english",
+     "reason": "Said the English word “rupees” in a Tamil line.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "ஒரு கிலோ தக்காளி நாற்பத்தி இரண்டு புள்ளி ஐந்து ருபீஸ்",
+       "tidy": "ஒரு கிலோ தக்காளி 42.5 ருபீஸ்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "ருபீஸ்"
+       ],
+       "audio": "audio/edd379cb83041093.mp3"
+      },
+      {
+       "heard": "ஒரு கிலோ தக்காளி நாற்பத்தி இரண்டு புள்ளி ஐந்து ருப்பீஸ்",
+       "tidy": "ஒரு கிலோ தக்காளி 42.5 ருபீஸ்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "ருப்பீஸ்"
+       ],
+       "audio": "audio/995bd01de8677888.mp3"
+      },
+      {
+       "heard": "ஒரு கிலோ தக்காளி நாற்பத்தி இரண்டு புள்ளி ஐந்து ருபீஸ்",
+       "tidy": "ஒரு கிலோ தக்காளி 42.5 ருபீஸ்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "ருபீஸ்"
+       ],
+       "audio": "audio/68b2eea6cb49d87b.mp3"
+      }
+     ]
+    }
+   },
+   "fix": {
+    "text": "ஒரு கிலோ தக்காளி நாற்பத்து இரண்டு ரூபாய் ஐம்பது காசு.",
+    "heard": "ஒரு கிலோ தக்காளி நாற்பத்தி இரண்டு ரூபா ஐம்பது காசு",
+    "audio": "audio/5693326ed7a95c72.mp3",
+    "verdict": "pass"
+   }
+  },
+  {
+   "id": 4,
+   "group": "Money",
+   "rule": "",
+   "text": "அவருக்கு ரூ. 750 கொடுங்க.",
+   "focus": "ரூ. 750",
+   "meaning": "Give him ₹750.",
+   "say": "எழுநூற்று ஐம்பது ரூபாய்",
+   "results": {
+    "beta": {
+     "verdict": "fail",
+     "severity": "wrong",
+     "reason": "Read the short form ரூ. as “roo” and never said ரூபாய்.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "அவருக்கு ரூ எழுநூற்று ஐம்பது கொடுங்க",
+       "tidy": "அவருக்கு ₹750 கொடுங்க.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/367bd82299340b82.mp3"
+      },
+      {
+       "heard": "அவருக்கு ரூ எழுநூற்று ஐம்பது கொடுங்க",
+       "tidy": "அவருக்கு ₹750 கொடுங்க.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/29fe2fc36b36ca06.mp3"
+      },
+      {
+       "heard": "அவருக்கு ரூ எழுநூற்று ஐம்பது கொடுங்க",
+       "tidy": "அவருக்கு ₹750 கொடுங்க.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/de9e2c0df9aa86da.mp3"
+      }
+     ]
+    },
+    "flash": {
+     "verdict": "fail",
+     "severity": "wrong",
+     "reason": "Read the short form ரூ. as “roo” and never said ரூபாய்.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "அவருக்கு ரூ எழுநூற்று ஐம்பது கொடுங்க",
+       "tidy": "அவருக்கு ₹750 கொடுங்க.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/af014c81638c5138.mp3"
+      },
+      {
+       "heard": "அவருக்கு ரூ எழுநூற்று ஐம்பது கொடுங்க",
+       "tidy": "அவருக்கு ₹750 கொடுங்க.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/f719ed8c9c42bd74.mp3"
+      },
+      {
+       "heard": "அவருக்கு ரூ எழுநூற்று ஐம்பது கொடுங்க",
+       "tidy": "அவருக்கு ₹750 கொடுங்க.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/c6881f6d7cf009ed.mp3"
+      }
+     ]
+    }
+   },
+   "fix": {
+    "text": "அவருக்கு எழுநூற்று ஐம்பது ரூபாய் கொடுங்க.",
+    "heard": "அவருக்கு எழுநூற்று ஐம்பது ரூபாய் கொடுங்க",
+    "audio": "audio/47d8288bfede415f.mp3",
+    "verdict": "pass"
+   }
+  },
+  {
+   "id": 5,
+   "group": "Money",
+   "rule": "",
+   "text": "இந்த வீடு ₹2.5 கோடி.",
+   "focus": "₹2.5 கோடி",
+   "meaning": "This house is ₹2.5 crore.",
+   "say": "இரண்டரை கோடி ரூபாய்",
+   "results": {
+    "beta": {
+     "verdict": "fail",
+     "severity": "english",
+     "reason": "Said the English word “rupees” in a Tamil line.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "இந்த வீடு இரண்டு புள்ளி ஐந்து கோடி ருபீஸ்",
+       "tidy": "இந்த வீடு 2.5 கோடி ருபீஸ்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "ருபீஸ்"
+       ],
+       "audio": "audio/a353e098062b8768.mp3"
+      },
+      {
+       "heard": "இந்த வீடு இரண்டு புள்ளி ஐந்து கோடி ருபீஸ்",
+       "tidy": "இந்த வீடு 2.5 கோடி ருபீஸ்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "ருபீஸ்"
+       ],
+       "audio": "audio/3f175f1ed88d31f7.mp3"
+      },
+      {
+       "heard": "இந்த வீடு இரண்டு புள்ளி ஐந்து கோடி ருபீசி",
+       "tidy": "இந்த வீடு 2.5 கோடி ருபீசி.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "ருபீசி"
+       ],
+       "audio": "audio/0433de765f978c61.mp3"
+      }
+     ]
+    },
+    "flash": {
+     "verdict": "fail",
+     "severity": "english",
+     "reason": "Said the English word “rupees” in a Tamil line.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "இந்த வீடு இரண்டு புள்ளி ஐந்து கோடி ருபீசி",
+       "tidy": "இந்த வீடு 2.5 கோடி ருபீசி.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "ருபீசி"
+       ],
+       "audio": "audio/5f0d1c223a5ed9cf.mp3"
+      },
+      {
+       "heard": "இந்த வீடு இரண்டு புள்ளி ஐந்து கோடி ருபீஸ் சி",
+       "tidy": "இந்த வீடு 2.5 கோடி ருபீஸ் சி.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "ருபீஸ்"
+       ],
+       "audio": "audio/f7de2705d76cd91e.mp3"
+      },
+      {
+       "heard": "இந்த வீடு இரண்டு புள்ளி ஐந்து கோடி ருபீஸ் சி",
+       "tidy": "இந்த வீடு 2.5 கோடி ருபீஸ்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "ருபீஸ்"
+       ],
+       "audio": "audio/68096a8f321c5f2f.mp3"
+      }
+     ]
+    }
+   },
+   "fix": {
+    "text": "இந்த வீடு இரண்டு புள்ளி ஐந்து கோடி ரூபாய்.",
+    "heard": "இந்த வீடு இரண்டு புள்ளி ஐந்து கோடி ரூபாய்",
+    "audio": "audio/6c88c401335e8c9c.mp3",
+    "verdict": "pass"
+   }
+  },
+  {
+   "id": 6,
+   "group": "Money",
+   "rule": "",
+   "text": "₹500-க்கு சில்லறை இருக்கா?",
+   "focus": "₹500-க்கு",
+   "meaning": "Do you have change for ₹500?",
+   "say": "ஐநூறு ரூபாய்க்கு",
+   "results": {
+    "beta": {
+     "verdict": "fail",
+     "severity": "english",
+     "reason": "Said the English word “rupees” in a Tamil line.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "ஐநூறு ருபீஸுக்கு சில்லறை இருக்கா",
+       "tidy": "500 ரூபீஸுக்கு சில்லறை இருக்கா?",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "ருபீஸுக்கு"
+       ],
+       "audio": "audio/60f079c08e8fef08.mp3"
+      },
+      {
+       "heard": "ஐநூறு ருபீஸுக்கு சில்லறை இருக்கா",
+       "tidy": "500 ருபீஸுக்கு சில்லறை இருக்கா?",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "ருபீஸுக்கு"
+       ],
+       "audio": "audio/e390261f2ea529d0.mp3"
+      },
+      {
+       "heard": "ஐநூறு ருபீஸுக்கு சில்லறை இருக்கா",
+       "tidy": "500 ரூபீஸுக்கு சில்லறை இருக்கா?",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "ருபீஸுக்கு"
+       ],
+       "audio": "audio/d4cf80fe6728935f.mp3"
+      }
+     ]
+    },
+    "flash": {
+     "verdict": "fail",
+     "severity": "english",
+     "reason": "Said the English word “rupees” in a Tamil line.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "ஐநூறு ருபீஸுக்கு சில்லறை இருக்கா",
+       "tidy": "ஐநூறு ருபீஸுக்கு சில்லறை இருக்கா?",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "ருபீஸுக்கு"
+       ],
+       "audio": "audio/90fd31b96520e2bd.mp3"
+      },
+      {
+       "heard": "ஐநூறு ருபீஸுக்கு சில்லறை இருக்கா",
+       "tidy": "500 ருபீஸுக்கு சில்லறை இருக்கா?",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "ருபீஸுக்கு"
+       ],
+       "audio": "audio/761f5c7649bf0692.mp3"
+      },
+      {
+       "heard": "ஐநூறு ருபீஸுக்கு சில்லறை இருக்கா",
+       "tidy": "500 ரூபீஸுக்கு சில்லறை இருக்கா?",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "ருபீஸுக்கு"
+       ],
+       "audio": "audio/269f27866d1f4804.mp3"
+      }
+     ]
+    }
+   },
+   "fix": {
+    "text": "ஐந்நூறு ரூபாய்க்கு சில்லறை இருக்கா?",
+    "heard": "ஐநூறு ரூபாய்க்கு சில்லறை இருக்கா",
+    "audio": "audio/7bbd44f54d5a657f.mp3",
+    "verdict": "pass"
+   }
+  },
+  {
+   "id": 7,
+   "group": "Percent",
+   "rule": "",
+   "text": "வட்டி வருஷத்துக்கு 8.75% வரும்.",
+   "focus": "8.75%",
+   "meaning": "The interest is 8.75% a year.",
+   "say": "எட்டு புள்ளி ஏழு ஐந்து சதவீதம்",
+   "results": {
+    "beta": {
+     "verdict": "fail",
+     "severity": "english",
+     "reason": "Said the English word “percent” in a Tamil line.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "வட்டி வருஷத்துக்கு எட்டு புள்ளி ஏழு ஐந்து பெர்சென்ட் வரும்",
+       "tidy": "வட்டி வருஷத்துக்கு 8.75% வரும்.",
+       "tidy_same": true,
+       "verdict": "fail",
+       "bad": [
+        "பெர்சென்ட்"
+       ],
+       "audio": "audio/db5b110f7c475c5c.mp3"
+      },
+      {
+       "heard": "வட்டி வருஷத்துக்கு எட்டு புள்ளி ஏழு ஐந்து பெர்சென்ட் வரும்",
+       "tidy": "வட்டி வருஷத்துக்கு 8.75% வரும்.",
+       "tidy_same": true,
+       "verdict": "fail",
+       "bad": [
+        "பெர்சென்ட்"
+       ],
+       "audio": "audio/cc672df7ddfc625e.mp3"
+      },
+      {
+       "heard": "வட்டி வருஷத்துக்கு எட்டு புள்ளி ஏழு ஐந்து பெர்சென்ட் வரும்",
+       "tidy": "வட்டி வருஷத்துக்கு 8.75% வரும்.",
+       "tidy_same": true,
+       "verdict": "fail",
+       "bad": [
+        "பெர்சென்ட்"
+       ],
+       "audio": "audio/4fa2b49c3fc0dcce.mp3"
+      }
+     ]
+    },
+    "flash": {
+     "verdict": "fail",
+     "severity": "english",
+     "reason": "Said the English word “percent” in a Tamil line.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "வட்டி வருஷத்துக்கு எட்டு புள்ளி ஏழு ஐந்து பெர்சென்ட் வரும்",
+       "tidy": "வட்டி வருஷத்துக்கு 8.75% வரும்.",
+       "tidy_same": true,
+       "verdict": "fail",
+       "bad": [
+        "பெர்சென்ட்"
+       ],
+       "audio": "audio/ea027fc4a063724b.mp3"
+      },
+      {
+       "heard": "வட்டி வருஷத்துக்கு எட்டு புள்ளி ஏழு ஐந்து பர்சென்ட் வரும்",
+       "tidy": "வட்டி வருஷத்துக்கு 8.75% வரும்.",
+       "tidy_same": true,
+       "verdict": "fail",
+       "bad": [
+        "பர்சென்ட்"
+       ],
+       "audio": "audio/f9d00717ff0311b6.mp3"
+      },
+      {
+       "heard": "வட்டி வருஷத்துக்கு எட்டு புள்ளி ஏழு ஐந்து பர்சென்ட் வரும்",
+       "tidy": "வட்டி வருஷத்துக்கு 8.75% வரும்.",
+       "tidy_same": true,
+       "verdict": "fail",
+       "bad": [
+        "பர்சென்ட்"
+       ],
+       "audio": "audio/bd34251f9032b6a7.mp3"
+      }
+     ]
+    }
+   },
+   "fix": {
+    "text": "வட்டி வருஷத்துக்கு எட்டு புள்ளி ஏழு ஐந்து சதவீதம் வரும்.",
+    "heard": "வட்டி வருஷத்துக்கு எட்டு புள்ளி ஏழு ஐந்து சதவீதம் வரும்",
+    "audio": "audio/482f16bf93193d9e.mp3",
+    "verdict": "pass"
+   }
+  },
+  {
+   "id": 8,
+   "group": "Percent",
+   "rule": "",
+   "text": "கடைல 50% தள்ளுபடி.",
+   "focus": "50%",
+   "meaning": "50% discount at the shop.",
+   "say": "ஐம்பது சதவீதம்",
+   "results": {
+    "beta": {
+     "verdict": "fail",
+     "severity": "english",
+     "reason": "Said the English word “percent” in a Tamil line.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "கடையில் ஐம்பது பெர்சென்ட் தள்ளுபடி",
+       "tidy": "கடையில் 50% தள்ளுபடி.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "பெர்சென்ட்"
+       ],
+       "audio": "audio/cb9f16848aa0b66c.mp3"
+      },
+      {
+       "heard": "கடையில ஐம்பது பர்சன்ட் தள்ளுபடி",
+       "tidy": "கடையில 50% தள்ளுபடி.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "பர்சன்ட்"
+       ],
+       "audio": "audio/9cf1632e7995ea68.mp3"
+      },
+      {
+       "heard": "கடையில் ஐம்பது பெர்சென்ட் தள்ளுபடி",
+       "tidy": "கடையில 50% தள்ளுபடி.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "பெர்சென்ட்"
+       ],
+       "audio": "audio/3dcaeb8ad680ff7f.mp3"
+      }
+     ]
+    },
+    "flash": {
+     "verdict": "fail",
+     "severity": "english",
+     "reason": "Said the English word “percent” in a Tamil line.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "கடையில் ஐம்பது பெர்சென்ட் தள்ளுபடி",
+       "tidy": "கடையில் 50% தள்ளுபடி.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "பெர்சென்ட்"
+       ],
+       "audio": "audio/3f975ab826a431cf.mp3"
+      },
+      {
+       "heard": "கடையில் ஐம்பது பெர்சென்ட் தள்ளுபடி",
+       "tidy": "கடையில் 50% தள்ளுபடி.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "பெர்சென்ட்"
+       ],
+       "audio": "audio/4df037e50541a420.mp3"
+      },
+      {
+       "heard": "கடையில் ஐம்பது பர்சன்ட் தள்ளுபடி",
+       "tidy": "கடையில் 50% தள்ளுபடி.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "பர்சன்ட்"
+       ],
+       "audio": "audio/5b700d0d2a3f967a.mp3"
+      }
+     ]
+    }
+   },
+   "fix": {
+    "text": "கடைல ஐம்பது சதவீதம் தள்ளுபடி.",
+    "heard": "கடையில் ஐம்பது சதவீதம் தள்ளுபடி",
+    "audio": "audio/d1f6a5117808d82b.mp3",
+    "verdict": "pass"
+   }
+  },
+  {
+   "id": 9,
+   "group": "Fractions",
+   "rule": "join",
+   "text": "ரேஷன் கடைல 3½ கிலோ அரிசி வாங்கினேன்.",
+   "focus": "3½",
+   "meaning": "I bought 3½ kilos of rice at the ration shop.",
+   "say": "மூன்றரை",
+   "results": {
+    "beta": {
+     "verdict": "fail",
+     "severity": "meaning",
+     "reason": "The half is gone: 3½ kilos became “three” kilos.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "ரேஷன் கடையில் த்ரீ கிலோ அரிசி வாங்கினேன்",
+       "tidy": "ரேஷன் கடையில 3 கிலோ அரிசி வாங்கினேன்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "த்ரீ"
+       ],
+       "audio": "audio/080d855239d68efd.mp3"
+      },
+      {
+       "heard": "ரேஷன் கடையில் த்ரீன் கிலோ அரிசி வாங்கினேன்",
+       "tidy": "ரேஷன் கடையில 3 கிலோ அரிசி வாங்கினேன்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/d6fbb697521db80f.mp3"
+      },
+      {
+       "heard": "ரேஷன் கடையில த்ரீன் கிலோ அரிசி வாங்கினேன்",
+       "tidy": "ரேஷன் கடையில 3 கிலோ அரிசி வாங்கினேன்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/df662ae69ea83682.mp3"
+      }
+     ]
+    },
+    "flash": {
+     "verdict": "fail",
+     "severity": "meaning",
+     "reason": "The half is gone: 3½ kilos became “three” kilos.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "ரேஷன் கடையில் த்ரீ கிலோ அரிசி வாங்கினேன்",
+       "tidy": "ரேஷன் கடையில 3 கிலோ அரிசி வாங்கினேன்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "த்ரீ"
+       ],
+       "audio": "audio/d1fb51f231d4c9f5.mp3"
+      },
+      {
+       "heard": "ரேஷன் கடையில் த்ரீ கிலோ அரிசி வாங்கினேன்",
+       "tidy": "ரேஷன் கடையில 3 கிலோ அரிசி வாங்கினேன்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "த்ரீ"
+       ],
+       "audio": "audio/5e94e9cffee9abe1.mp3"
+      },
+      {
+       "heard": "ரேஷன் கடையில த்ரீ கிலோ அரிசி வாங்கினேன்",
+       "tidy": "ரேஷன் கடையில 3 கிலோ அரிசி வாங்கினேன்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "த்ரீ"
+       ],
+       "audio": "audio/c1e5f80ab7a7ccbb.mp3"
+      }
+     ]
+    }
+   },
+   "fix": {
+    "text": "ரேஷன் கடைல மூன்றரை கிலோகிராம் அரிசி வாங்கினேன்.",
+    "heard": "ரேஷன் கடையில் மூன்றரை கிலோகிராம் அரிசி வாங்கினேன்",
+    "audio": "audio/8120435b23ed5a80.mp3",
+    "verdict": "pass"
+   }
+  },
+  {
+   "id": 10,
+   "group": "Fractions",
+   "rule": "",
+   "text": "½ கிலோ சர்க்கரை போதும்.",
+   "focus": "½",
+   "meaning": "Half a kilo of sugar is enough.",
+   "say": "அரை",
+   "results": {
+    "beta": {
+     "verdict": "fail",
+     "severity": "meaning",
+     "reason": "Stayed silent at ½. Half a kilo became just “kilo”.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "கிலோ சர்க்கரை போதும்",
+       "tidy": "கிலோ சர்க்கரை போதும்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/e32bd7d98a02936f.mp3"
+      },
+      {
+       "heard": "கிலோ சர்க்கரை போதும்",
+       "tidy": "கிலோ சர்க்கரை போதும்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/61f70eed9e112243.mp3"
+      },
+      {
+       "heard": "கிலோ சர்க்கரை போதும்",
+       "tidy": "கிலோ சர்க்கரை போதும்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/ac0c96558c8e278d.mp3"
+      }
+     ]
+    },
+    "flash": {
+     "verdict": "fail",
+     "severity": "meaning",
+     "reason": "Stayed silent at ½. Half a kilo became just “kilo”.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "கிலோ சர்க்கரை போதும்",
+       "tidy": "கிலோ சர்க்கரை போதும்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/70d8c3622bdc6f81.mp3"
+      },
+      {
+       "heard": "கிலோ சர்க்கரை போதும்",
+       "tidy": "கிலோ சர்க்கரை போதும்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/72297cb3becfe497.mp3"
+      },
+      {
+       "heard": "கிலோ சர்க்கரை போதும்",
+       "tidy": "கிலோ சர்க்கரை போதும்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/d079f9806c58f50c.mp3"
+      }
+     ]
+    }
+   },
+   "fix": {
+    "text": "அரை கிலோ சர்க்கரை போதும்.",
+    "heard": "அரை கிலோ சர்க்கரை போதும்",
+    "audio": "audio/6cbb9d82a4d9e1e4.mp3",
+    "verdict": "pass"
+   }
+  },
+  {
+   "id": 11,
+   "group": "Fractions",
+   "rule": "join",
+   "text": "வேலை முடிய 1½ மணி நேரம் ஆகும்.",
+   "focus": "1½",
+   "meaning": "The work will take one and a half hours.",
+   "say": "ஒன்றரை",
+   "results": {
+    "beta": {
+     "verdict": "fail",
+     "severity": "meaning",
+     "reason": "The half is gone: 1½ hours became “one” hour.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "வேலை முடிய ஒன் மணி நேரம் ஆகும்",
+       "tidy": "வேலை முடிய 1 மணி நேரம் ஆகும்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "ஒன்"
+       ],
+       "audio": "audio/70f1258d1f5285e4.mp3"
+      },
+      {
+       "heard": "வேலை முடிய ஒரு மணி நேரம் ஆகும்",
+       "tidy": "வேலை முடிய 1 மணி நேரம் ஆகும்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/7d03be6a4a4480ea.mp3"
+      },
+      {
+       "heard": "வேலை முடிய ஒன் மணி நேரம் ஆகும்",
+       "tidy": "வேலை முடிய 1 மணி நேரம் ஆகும்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "ஒன்"
+       ],
+       "audio": "audio/18f6fe8074b79dcb.mp3"
+      }
+     ]
+    },
+    "flash": {
+     "verdict": "fail",
+     "severity": "meaning",
+     "reason": "The half is gone: 1½ hours became “one” hour.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "வேலை முடிய ஒன் மணி நேரம் ஆகும்",
+       "tidy": "வேலை முடிய 1 மணி நேரம் ஆகும்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "ஒன்"
+       ],
+       "audio": "audio/2e8e8430cc6cb3f0.mp3"
+      },
+      {
+       "heard": "வேலை முடிய ஒன் மணி நேரம் ஆகும்",
+       "tidy": "வேலை முடிய 1 மணி நேரம் ஆகும்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "ஒன்"
+       ],
+       "audio": "audio/11db0b3de94dae29.mp3"
+      },
+      {
+       "heard": "வேலை முடிய ஒன் மணி நேரம் ஆகும்",
+       "tidy": "வேலை முடிய 1 மணி நேரம் ஆகும்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "ஒன்"
+       ],
+       "audio": "audio/51879d6b925a160a.mp3"
+      }
+     ]
+    }
+   },
+   "fix": {
+    "text": "வேலை முடிய ஒன்றரை மணி நேரம் ஆகும்.",
+    "heard": "வேலை முடிய ஒன்றரை மணி நேரம் ஆகும்",
+    "audio": "audio/e3772a3021444555.mp3",
+    "verdict": "pass"
+   }
+  },
+  {
+   "id": 12,
+   "group": "Fractions",
+   "rule": "join",
+   "text": "2¼ மீட்டர் துணி வேணும்.",
+   "focus": "2¼",
+   "meaning": "I need 2¼ metres of cloth.",
+   "say": "இரண்டே கால்",
+   "results": {
+    "beta": {
+     "verdict": "fail",
+     "severity": "meaning",
+     "reason": "The quarter is gone: 2¼ metres became “two” metres.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "டூ மீட்டர் துணி வேணும்",
+       "tidy": "2 மீட்டர் துணி வேணும்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "டூ"
+       ],
+       "audio": "audio/c1301323e7f0c01b.mp3"
+      },
+      {
+       "heard": "டூ மீட்டர் துணி வேணும்",
+       "tidy": "2 மீட்டர் துணி வேணும்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "டூ"
+       ],
+       "audio": "audio/93c19f1faea3dba1.mp3"
+      },
+      {
+       "heard": "டூ மீட்டர் துணி வேணும்",
+       "tidy": "2 மீட்டர் துணி வேணும்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "டூ"
+       ],
+       "audio": "audio/aeeac9a860f6a3c0.mp3"
+      }
+     ]
+    },
+    "flash": {
+     "verdict": "fail",
+     "severity": "meaning",
+     "reason": "The quarter is gone: 2¼ metres became “two” metres.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "டூ மீட்டர் துணி வேணும்",
+       "tidy": "2 மீட்டர் துணி வேணும்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "டூ"
+       ],
+       "audio": "audio/a4e232b03ce355bb.mp3"
+      },
+      {
+       "heard": "டூ மீட்டர் துணி வேணும்",
+       "tidy": "2 மீட்டர் துணி வேணும்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "டூ"
+       ],
+       "audio": "audio/d6eef440448fedad.mp3"
+      },
+      {
+       "heard": "டூ மீட்டர் துணி வேணும்",
+       "tidy": "2 மீட்டர் துணி வேணும்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [
+        "டூ"
+       ],
+       "audio": "audio/fd6a9799ad1673b8.mp3"
+      }
+     ]
+    }
+   },
+   "fix": {
+    "text": "இரண்டேகால் மீட்டர் துணி வேணும்.",
+    "heard": "இரண்டேகால் மீட்டர் துணி வேணும்",
+    "audio": "audio/7644c106c4f35ff8.mp3",
+    "verdict": "pass"
+   }
+  },
+  {
+   "id": 13,
+   "group": "Fractions",
+   "rule": "",
+   "text": "¾ கப் பால் ஊத்துங்க.",
+   "focus": "¾",
+   "meaning": "Pour ¾ cup of milk.",
+   "say": "முக்கால்",
+   "results": {
+    "beta": {
+     "verdict": "fail",
+     "severity": "meaning",
+     "reason": "Stayed silent at ¾. The amount is missing.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "கப்பால் ஊத்துங்க",
+       "tidy": "கப்பால் ஊத்துங்க.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/c78c8ce740f4e786.mp3"
+      },
+      {
+       "heard": "கப்பால் ஊத்துங்க.",
+       "tidy": "கப்பால் ஊத்துங்க.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/76946949fa4d384c.mp3"
+      },
+      {
+       "heard": "கப்பால் ஊத்துங்க.",
+       "tidy": "கப்பால் ஊத்துங்க.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/fb845d88526bc163.mp3"
+      }
+     ]
+    },
+    "flash": {
+     "verdict": "fail",
+     "severity": "meaning",
+     "reason": "Stayed silent at ¾. The amount is missing.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "கப்பால் ஊத்துங்க.",
+       "tidy": "கப்பால் ஊத்துங்க.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/1632e40984c0189f.mp3"
+      },
+      {
+       "heard": "கப்பால் ஊத்துங்க.",
+       "tidy": "கப்பால் ஊத்துங்க.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/4b6cdcffd6593ba7.mp3"
+      },
+      {
+       "heard": "கப்பால் ஊத்துங்க.",
+       "tidy": "கப்பால் ஊத்துங்க.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/effa7e29dda04a0e.mp3"
+      }
+     ]
+    }
+   },
+   "fix": {
+    "text": "முக்கால் கப் பால் ஊத்துங்க.",
+    "heard": "முக்கால் கப் பால் ஊற்றுங்க",
+    "audio": "audio/7f82469fc322520b.mp3",
+    "verdict": "pass"
+   }
+  },
+  {
+   "id": 14,
+   "group": "Fractions",
+   "rule": "",
+   "text": "தினமும் 1.5 லிட்டர் தண்ணி குடிங்க.",
+   "focus": "1.5",
+   "meaning": "Drink 1.5 litres of water every day.",
+   "say": "ஒன்றரை",
+   "results": {
+    "beta": {
+     "verdict": "fail",
+     "severity": "english",
+     "reason": "Said “point” between Tamil digits. In 8.75% the same voice says புள்ளி.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "தினமும் ஒன்று பாயிண்ட் ஐந்து லிட்டர் தண்ணி குடிங்க",
+       "tidy": "தினமும் 1.5 லிட்டர் தண்ணி குடிங்க.",
+       "tidy_same": true,
+       "verdict": "fail",
+       "bad": [
+        "பாயிண்ட்"
+       ],
+       "audio": "audio/dce0a8f1b5429549.mp3"
+      },
+      {
+       "heard": "தினமும் ஒன்று பாயிண்ட் ஐந்து லிட்டர் தண்ணி குடிங்க",
+       "tidy": "தினமும் 1.5 லிட்டர் தண்ணி குடிங்க.",
+       "tidy_same": true,
+       "verdict": "fail",
+       "bad": [
+        "பாயிண்ட்"
+       ],
+       "audio": "audio/f42de39687b6b17f.mp3"
+      },
+      {
+       "heard": "தினமும் ஒன்று பாயிண்ட் ஐந்து லிட்டர் தண்ணி குடிங்க",
+       "tidy": "தினமும் 1.5 லிட்டர் தண்ணி குடிங்க.",
+       "tidy_same": true,
+       "verdict": "fail",
+       "bad": [
+        "பாயிண்ட்"
+       ],
+       "audio": "audio/1a87931e9b9b4782.mp3"
+      }
+     ]
+    },
+    "flash": {
+     "verdict": "fail",
+     "severity": "english",
+     "reason": "Said “point” between Tamil digits. In 8.75% the same voice says புள்ளி.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "தினமும் ஒன்று பாயிண்ட் ஐந்து லிட்டர் தண்ணி குடிங்க",
+       "tidy": "தினமும் 1.5 லிட்டர் தண்ணி குடிங்க.",
+       "tidy_same": true,
+       "verdict": "fail",
+       "bad": [
+        "பாயிண்ட்"
+       ],
+       "audio": "audio/c0d1982a875c1c6a.mp3"
+      },
+      {
+       "heard": "தினமும் ஒன்று பாயிண்ட் ஐந்து லிட்டர் தண்ணி குடிங்க",
+       "tidy": "தினமும் 1.5 லிட்டர் தண்ணி குடிங்க.",
+       "tidy_same": true,
+       "verdict": "fail",
+       "bad": [
+        "பாயிண்ட்"
+       ],
+       "audio": "audio/c4d27f35258f665e.mp3"
+      },
+      {
+       "heard": "தினமும் ஒன்று பாயிண்ட் ஐந்து லிட்டர் தண்ணி குடிங்க",
+       "tidy": "தினமும் 1.5 லிட்டர் தண்ணி குடிங்க.",
+       "tidy_same": true,
+       "verdict": "fail",
+       "bad": [
+        "பாயிண்ட்"
+       ],
+       "audio": "audio/5f44a59895186d4d.mp3"
+      }
+     ]
+    }
+   },
+   "fix": {
+    "text": "தினமும் ஒன்றரை லிட்டர் தண்ணி குடிங்க.",
+    "heard": "தினமும் ஒன்றரை லிட்டர் தண்ணி குடிங்க",
+    "audio": "audio/59efe35fad4a99fb.mp3",
+    "verdict": "pass"
+   }
+  },
+  {
+   "id": 15,
+   "group": "Time",
+   "rule": "",
+   "text": "காலைல 6:45 மணிக்கு ரயில்.",
+   "focus": "6:45 மணிக்கு",
+   "meaning": "The train is at 6:45 in the morning.",
+   "say": "ஆறே முக்கால் மணிக்கு",
+   "results": {
+    "beta": {
+     "verdict": "fail",
+     "severity": "wrong",
+     "reason": "Said மணி twice, like “6 o'clock 45 minutes o'clock”.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "காலையில் ஆறு மணி நாற்பத்து ஐந்து நிமிடம் மணிக்கு ரயில்",
+       "tidy": "காலையில 6 மணி 45 நிமிடம் மணிக்கு ரயில்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/fbf92c998fb2d53c.mp3"
+      },
+      {
+       "heard": "காலையில் ஆறு மணி நாற்பத்து ஐந்து நிமிடம் மணிக்கு ரயில்",
+       "tidy": "காலையில 6 மணி 45 நிமிடம் மணிக்கு ரயில்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/2318b838f63a73aa.mp3"
+      },
+      {
+       "heard": "காலையில் ஆறு மணி நாற்பத்து ஐந்து நிமிடம் மணிக்கு ரயில்",
+       "tidy": "காலையில 6 மணி 45 நிமிடம் மணிக்கு ரயில்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/b00f9a3b7536c3cd.mp3"
+      }
+     ]
+    },
+    "flash": {
+     "verdict": "fail",
+     "severity": "wrong",
+     "reason": "Said மணி twice, like “6 o'clock 45 minutes o'clock”.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "காலையில ஆறு மணி நாற்பத்து ஐந்து நிமிடம் மணிக்கு ரயில்",
+       "tidy": "காலையில 6 மணி 45 நிமிடம் மணிக்கு ரயில்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/e7488119d75033f1.mp3"
+      },
+      {
+       "heard": "காலையில் ஆறு மணி நாற்பத்து ஐந்து நிமிடம் மணிக்கு ரயில்",
+       "tidy": "காலையில 6 மணி 45 நிமிடம் மணிக்கு ரயில்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/b832ea642477c324.mp3"
+      },
+      {
+       "heard": "காலையில் ஆறு மணி நாற்பத்து ஐந்து நிமிடம் மணிக்கு ரயில்",
+       "tidy": "காலையில 6 மணி 45 நிமிடம் மணிக்கு ரயில்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/4541d55d8b9f3f29.mp3"
+      }
+     ]
+    }
+   },
+   "fix": {
+    "text": "காலைல ஆறு நாற்பத்தைந்து மணிக்கு ரயில்.",
+    "heard": "காலையில் ஆறு நாற்பத்தைந்து மணிக்கு ரயில்",
+    "audio": "audio/3be761362c9634f2.mp3",
+    "verdict": "pass"
+   }
+  },
+  {
+   "id": 16,
+   "group": "Time",
+   "rule": "join",
+   "text": "மாத்திரை ராத்திரி 9:30-க்கு போடுங்க.",
+   "focus": "9:30-க்கு",
+   "meaning": "Take the tablet at 9:30 at night.",
+   "say": "ஒன்பதரைக்கு",
+   "results": {
+    "beta": {
+     "verdict": "fail",
+     "severity": "wrong",
+     "reason": "Wrong ending: நிமிடம்க்கு. Tamil says நிமிடத்துக்கு.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "மாத்திரை ராத்திரி ஒன்பது மணி முப்பது நிமிடம்க்கு போடுங்க",
+       "tidy": "மாத்திரை ராத்திரி 9 மணி 30 நிமிடம்க்கு போடுங்க.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/fabeef04f6c6551c.mp3"
+      },
+      {
+       "heard": "மாத்திரை ராத்திரி ஒன்பது மணி முப்பது நிமிடம்க்குப் போடுங்க",
+       "tidy": "மாத்திரை ராத்திரி 9 மணி 30 நிமிடம்க்கு போடுங்க.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/82f930985d8b5bf5.mp3"
+      },
+      {
+       "heard": "மாத்திரை ராத்திரி ஒன்பது மணி முப்பது நிமிடம்க்கு போடுங்க",
+       "tidy": "மாத்திரை ராத்திரி 9 மணி 30 நிமிடம்க்கு போடுங்க.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/3ea4849530d4e402.mp3"
+      }
+     ]
+    },
+    "flash": {
+     "verdict": "fail",
+     "severity": "wrong",
+     "reason": "Wrong ending: நிமிடம்க்கு. Tamil says நிமிடத்துக்கு.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "மாத்திரை ராத்திரி ஒன்பது மணி முப்பது நிமிடம்க்கு போடுங்க",
+       "tidy": "மாத்திரை ராத்திரி 9 மணி 30 நிமிடம்க்கு போடுங்க.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/227ab58268e6db85.mp3"
+      },
+      {
+       "heard": "மாத்திரையை ராத்திரி ஒன்பது மணி முப்பது நிமிடம்க்கு போடுங்க",
+       "tidy": "மாத்திரையை ராத்திரி 9 மணி 30 நிமிடம்க்கு போடுங்க.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/630f5e864e463487.mp3"
+      },
+      {
+       "heard": "மாத்திரை ராத்திரி ஒன்பது மணி முப்பது நிமிடம்க்குப் போடுங்க",
+       "tidy": "மாத்திரை ராத்திரி 9 மணி 30 நிமிடம்க்குப் போடுங்க.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/8623d4bde0384f90.mp3"
+      }
+     ]
+    }
+   },
+   "fix": {
+    "text": "மாத்திரை ராத்திரி ஒன்பது முப்பதுக்கு போடுங்க.",
+    "heard": "மாத்திரை ராத்திரி ஒன்பது முப்பதுக்கு போடுங்க",
+    "audio": "audio/ce97f325da3de179.mp3",
+    "verdict": "pass"
+   }
+  },
+  {
+   "id": 17,
+   "group": "Time",
+   "rule": "join",
+   "text": "கடை 10:15-க்கு திறக்கும்.",
+   "focus": "10:15-க்கு",
+   "meaning": "The shop opens at 10:15.",
+   "say": "பத்தே காலுக்கு",
+   "results": {
+    "beta": {
+     "verdict": "fail",
+     "severity": "wrong",
+     "reason": "Wrong ending: நிமிடம்க்கு. Tamil says நிமிடத்துக்கு.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "கடை பத்து மணி பதினைந்து நிமிடம்க்கு திறக்கும்",
+       "tidy": "கடை 10 மணி 15 நிமிடம்க்கு திறக்கும்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/a53129dc99f794b5.mp3"
+      },
+      {
+       "heard": "கடை பத்து மணி பதினைந்து நிமிடம்க்கு திறக்கும்",
+       "tidy": "கடை 10 மணி 15 நிமிடம்க்கு திறக்கும்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/ea7d7b5fb12c7202.mp3"
+      },
+      {
+       "heard": "கடை பத்து மணி பதினைந்து நிமிடம்க்கு திறக்கும்",
+       "tidy": "கடை 10 மணி 15 நிமிடம்க்கு திறக்கும்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/3427eed640e9aae5.mp3"
+      }
+     ]
+    },
+    "flash": {
+     "verdict": "fail",
+     "severity": "wrong",
+     "reason": "Wrong ending: நிமிடம்க்கு. Tamil says நிமிடத்துக்கு.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "கடை பத்து மணி பதினைந்து நிமிடம்க்கு திறக்கும்",
+       "tidy": "கடை 10 மணி 15 நிமிடம்க்கு திறக்கும்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/2ed14e2e6ee3a86a.mp3"
+      },
+      {
+       "heard": "கடை பத்து மணி பதினைந்து நிமிடமுக்கு திறக்கும்",
+       "tidy": "கடை 10 மணி 15 நிமிடம்க்கு திறக்கும்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/1616c7bbc6673e06.mp3"
+      },
+      {
+       "heard": "கடை பத்து மணி பதினைந்து நிமிடம்க்கு திறக்கும்",
+       "tidy": "கடை 10 மணி 15 நிமிடம்க்கு திறக்கும்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/e605755babb7660f.mp3"
+      }
+     ]
+    }
+   },
+   "fix": {
+    "text": "கடை பத்து பதினைந்துக்கு திறக்கும்.",
+    "heard": "கடை பத்து பதினைந்துக்கு திறக்கும்",
+    "audio": "audio/2f29f4e66d4f60ba.mp3",
+    "verdict": "pass"
+   }
+  },
+  {
+   "id": 18,
+   "group": "Time",
+   "rule": "",
+   "text": "கூட்டம் 4:00 மணிக்கு ஆரம்பம்.",
+   "focus": "4:00 மணிக்கு",
+   "meaning": "The meeting starts at 4:00.",
+   "say": "நாலு மணிக்கு",
+   "results": {
+    "beta": {
+     "verdict": "fail",
+     "severity": "wrong",
+     "reason": "Said மணிக்கு twice.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "கூட்டம் நான்கு மணிக்கு மணிக்கு ஆரம்பம்",
+       "tidy": "கூட்டம் 4 மணிக்கு மணிக்கு ஆரம்பம்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/5da9ae93a5ba8b03.mp3"
+      },
+      {
+       "heard": "கூட்டம் நான்கு மணிக்கு மணிக்கு ஆரம்பம்",
+       "tidy": "கூட்டம் 4 மணிக்கு மணிக்கு ஆரம்பம்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/f4e5bbf062346ee6.mp3"
+      },
+      {
+       "heard": "கூட்டம் நான்கு மணிக்கு மணிக்கு ஆரம்பம்",
+       "tidy": "கூட்டம் 4 மணிக்கு மணிக்கு ஆரம்பம்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/aaf4caa9c7c0f4c9.mp3"
+      }
+     ]
+    },
+    "flash": {
+     "verdict": "fail",
+     "severity": "wrong",
+     "reason": "Said மணிக்கு twice.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "கூட்டம் நான்கு மணிக்கு மணிக்கு ஆரம்பம்",
+       "tidy": "கூட்டம் 4 மணிக்கு மணிக்கு ஆரம்பம்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/6c5dd655a2ae80e6.mp3"
+      },
+      {
+       "heard": "கூட்டம் நான்கு மணிக்கு மணிக்கு ஆரம்பம்",
+       "tidy": "கூட்டம் 4 மணிக்கு மணிக்கு ஆரம்பம்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/ff034375815bfa69.mp3"
+      },
+      {
+       "heard": "கூட்டம் நான்கு மணிக்கு மணிக்கு ஆரம்பம்",
+       "tidy": "கூட்டம் 4 மணிக்கு மணிக்கு ஆரம்பம்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/037d56b88326c688.mp3"
+      }
+     ]
+    }
+   },
+   "fix": {
+    "text": "கூட்டம் நாலு மணிக்கு ஆரம்பம்.",
+    "heard": "கூட்டம் நாலு மணிக்கு ஆரம்பம்",
+    "audio": "audio/21f8cbff04e2a501.mp3",
+    "verdict": "pass"
+   }
+  },
+  {
+   "id": 19,
+   "group": "Time",
+   "rule": "",
+   "text": "பஸ் 10 நிமிஷத்துல வரும்.",
+   "focus": "10",
+   "meaning": "The bus will come in 10 minutes.",
+   "say": "பத்து",
+   "results": {
+    "beta": {
+     "verdict": "pass",
+     "severity": null,
+     "reason": null,
+     "failed_takes": 0,
+     "takes": [
+      {
+       "heard": "பஸ் பத்து நிமிஷத்தில் வரும்",
+       "tidy": "பஸ் 10 நிமிஷத்துல வரும்.",
+       "tidy_same": true,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/1beab70c9c07be4c.mp3"
+      },
+      {
+       "heard": "பஸ் பத்து நிமிஷத்தில் வரும்",
+       "tidy": "பஸ் 10 நிமிஷத்துல வரும்.",
+       "tidy_same": true,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/9309fb0ca04eed30.mp3"
+      },
+      {
+       "heard": "பஸ் பத்து நிமிஷத்தில் வரும்",
+       "tidy": "பஸ் 10 நிமிஷத்துல வரும்.",
+       "tidy_same": true,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/1df188f78cc181bb.mp3"
+      }
+     ]
+    },
+    "flash": {
+     "verdict": "pass",
+     "severity": null,
+     "reason": null,
+     "failed_takes": 0,
+     "takes": [
+      {
+       "heard": "பஸ் பத்து நிமிஷத்தில் வரும்",
+       "tidy": "பஸ் 10 நிமிஷத்துல வரும்.",
+       "tidy_same": true,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/d0a413b8fb5bbee6.mp3"
+      },
+      {
+       "heard": "பஸ் பத்து நிமிஷத்தில் வரும்",
+       "tidy": "பஸ் 10 நிமிஷத்துல வரும்.",
+       "tidy_same": true,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/ede2484ae98962dd.mp3"
+      },
+      {
+       "heard": "பஸ் பத்து நிமிஷத்தில் வரும்",
+       "tidy": "பஸ் 10 நிமிஷத்துல வரும்.",
+       "tidy_same": true,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/f253973d2d537ade.mp3"
+      }
+     ]
+    }
+   },
+   "fix": null
+  },
+  {
+   "id": 20,
+   "group": "Dates and years",
+   "rule": "join",
+   "text": "கல்யாணம் 14.04.2027 அன்னைக்கு.",
+   "focus": "14.04.2027",
+   "meaning": "The wedding is on 14 April 2027.",
+   "say": "ஏப்ரல் பதினாலு இரண்டாயிரத்து இருபத்தேழு",
+   "results": {
+    "beta": {
+     "verdict": "pass",
+     "severity": null,
+     "reason": null,
+     "failed_takes": 0,
+     "takes": [
+      {
+       "heard": "கல்யாணம் ஏப்ரல் பதினான்கு இரண்டாயிரத்தி இருபத்தி ஏழு அன்னைக்கு",
+       "tidy": "கல்யாணம் ஏப்ரல் 14, 2027 அன்னைக்கு.",
+       "tidy_same": false,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/61a16378fb752446.mp3"
+      },
+      {
+       "heard": "கல்யாணம் ஏப்ரல் பதினான்கு இரண்டாயிரத்தி இருபத்தி ஏழு அன்னைக்கு",
+       "tidy": "கல்யாணம் ஏப்ரல் 14, 2027 அன்னைக்கு.",
+       "tidy_same": false,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/b1a5f2e6066be831.mp3"
+      },
+      {
+       "heard": "கல்யாணம் ஏப்ரல் பதினான்கு இரண்டாயிரத்து இருபத்தி ஏழு அன்னைக்கு",
+       "tidy": "கல்யாணம் ஏப்ரல் 14, 2027 அன்னைக்கு.",
+       "tidy_same": false,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/5fa062ca6f3f9750.mp3"
+      }
+     ]
+    },
+    "flash": {
+     "verdict": "pass",
+     "severity": null,
+     "reason": null,
+     "failed_takes": 0,
+     "takes": [
+      {
+       "heard": "கல்யாணம் ஏப்ரல் பதினான்கு இரண்டாயிரத்தி இருபத்தி ஏழு அன்னைக்கு",
+       "tidy": "கல்யாணம் ஏப்ரல் 14, 2027 அன்னைக்கு.",
+       "tidy_same": false,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/a6bfc0de9916e7b4.mp3"
+      },
+      {
+       "heard": "கல்யாணம் ஏப்ரல் பதினான்கு இரண்டாயிரத்தி இருபத்தி ஏழு அன்னைக்கு",
+       "tidy": "கல்யாணம் ஏப்ரல் 14, 2027 அன்னைக்கு.",
+       "tidy_same": false,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/fb63df2f2a8f9e7d.mp3"
+      },
+      {
+       "heard": "கல்யாணம் ஏப்ரல் பதினான்கு இரண்டாயிரத்தி இருபத்தி ஏழு அன்னைக்கு",
+       "tidy": "கல்யாணம் ஏப்ரல் 14, 2027 அன்னைக்கு.",
+       "tidy_same": false,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/594f53a528190f18.mp3"
+      }
+     ]
+    }
+   },
+   "fix": null
+  },
+  {
+   "id": 21,
+   "group": "Dates and years",
+   "rule": "",
+   "text": "15/08 அன்னைக்கு லீவு.",
+   "focus": "15/08",
+   "meaning": "15 August is a holiday.",
+   "say": "ஆகஸ்ட் பதினைந்து",
+   "results": {
+    "beta": {
+     "verdict": "fail",
+     "severity": "wrong",
+     "reason": "Read the slash as the English word “by”: “fifteen by zero eight”. It doesn't sound like a date.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "பதினைந்து பை பூஜ்ஜியம் எட்டு அன்னைக்கு லீவு",
+       "tidy": "15/08 அன்னைக்கு லீவு.",
+       "tidy_same": true,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/a2346adbfc2e453a.mp3"
+      },
+      {
+       "heard": "பதினைந்து பை பூஜ்ஜியம் எட்டு அன்னைக்கு லீவு",
+       "tidy": "15/08 அன்னைக்கு லீவு.",
+       "tidy_same": true,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/650f33ce379893da.mp3"
+      },
+      {
+       "heard": "பதினைந்து பை பூஜ்ஜியம் எட்டு அன்னைக்கு லீவு",
+       "tidy": "15/08 அன்னைக்கு லீவு.",
+       "tidy_same": true,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/5c3888c1ddd6c0b7.mp3"
+      }
+     ]
+    },
+    "flash": {
+     "verdict": "fail",
+     "severity": "wrong",
+     "reason": "Read the slash as the English word “by”: “fifteen by zero eight”. It doesn't sound like a date.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "பதினைந்து பை பூஜ்ஜியம் எட்டு அன்னைக்கு லீவு",
+       "tidy": "15/08 அன்னைக்கு லீவு.",
+       "tidy_same": true,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/b4eb4a212a1b03ae.mp3"
+      },
+      {
+       "heard": "பதினைந்து பை பூஜ்ஜியம் எட்டு அன்னைக்கு லீவு",
+       "tidy": "15/08 அன்னைக்கு லீவு.",
+       "tidy_same": true,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/b2577222d51e70ad.mp3"
+      },
+      {
+       "heard": "பதினைந்து பை பூஜ்ஜியம் எட்டு அன்னைக்கு லீவு",
+       "tidy": "15/08 அன்னைக்கு லீவு.",
+       "tidy_same": true,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/58c1794fd540a384.mp3"
+      }
+     ]
+    }
+   },
+   "fix": {
+    "text": "பதினைந்து ஆகஸ்ட் அன்னைக்கு லீவு.",
+    "heard": "பதினைந்து ஆகஸ்ட் அன்னைக்கு லீவு",
+    "audio": "audio/5d5899024e6e37ac.mp3",
+    "verdict": "pass"
+   }
+  },
+  {
+   "id": 22,
+   "group": "Dates and years",
+   "rule": "digits",
+   "text": "அவர் 1987-ம் வருஷம் பிறந்தார்.",
+   "focus": "1987-ம்",
+   "meaning": "He was born in 1987.",
+   "say": "ஆயிரத்து தொள்ளாயிரத்து எண்பத்தேழாம்",
+   "results": {
+    "beta": {
+     "verdict": "fail",
+     "severity": "wrong",
+     "reason": "Read the number one digit at a time.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "அவர் ஒன்று ஒன்பது எட்டு ஏழு வருஷம் பிறந்தார்",
+       "tidy": "அவர் 1-9-8-7 வருஷம் பிறந்தார்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/5df87837d809fc1a.mp3"
+      },
+      {
+       "heard": "அவர் ஒன்று ஒன்பது எட்டு ஏழு வருஷம் பிறந்தார்",
+       "tidy": "அவர் 1-9-8-7 வருஷம் பிறந்தார்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/35880463a37c53bb.mp3"
+      },
+      {
+       "heard": "அவர் ஒன்று ஒன்பது எட்டு ஏழு வருஷம் பிறந்தார்",
+       "tidy": "அவர் 1-9-8-7 வருஷம் பிறந்தார்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/bf537503d24a3063.mp3"
+      }
+     ]
+    },
+    "flash": {
+     "verdict": "fail",
+     "severity": "wrong",
+     "reason": "Read the number one digit at a time.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "அவர் ஒன்று ஒன்பது எட்டு ஏழு வருஷம் பிறந்தார்",
+       "tidy": "அவர் 1-9-8-7 வருஷம் பிறந்தார்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/9bae180be87a8330.mp3"
+      },
+      {
+       "heard": "அவர் ஒன்று ஒன்பது எட்டு ஏழு வருஷம் பிறந்தார்",
+       "tidy": "அவர் 1-9-8-7ஆம் வருஷம் பிறந்தார்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/e8621661bdc9b688.mp3"
+      },
+      {
+       "heard": "அவர் ஒன்று ஒன்பது எட்டு ஏழு வருஷம் பிறந்தார்",
+       "tidy": "அவர் 1-9-8-7 வருஷம் பிறந்தார்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/2dcbb675ce86cb81.mp3"
+      }
+     ]
+    }
+   },
+   "fix": {
+    "text": "அவர் ஆயிரத்து தொள்ளாயிரத்து எண்பத்து ஏழாம் வருஷம் பிறந்தார்.",
+    "heard": "அவர் ஆயிரத்து தொள்ளாயிரத்து எண்பத்தி ஏழாம் வருஷம் பிறந்தார்",
+    "audio": "audio/52bdd550aabce05f.mp3",
+    "verdict": "pass"
+   }
+  },
+  {
+   "id": 23,
+   "group": "Dates and years",
+   "rule": "digits",
+   "text": "1947-ல சுதந்திரம் கிடைச்சுது.",
+   "focus": "1947-ல",
+   "meaning": "Independence came in 1947.",
+   "say": "ஆயிரத்து தொள்ளாயிரத்து நாற்பத்தேழுல",
+   "results": {
+    "beta": {
+     "verdict": "fail",
+     "severity": "wrong",
+     "reason": "Read the number one digit at a time.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "ஒன்று ஒன்பது நான்கு ஏழுல சுதந்திரம் கிடைச்சது",
+       "tidy": "1-9-4-7-ல சுதந்திரம் கிடைச்சது.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/36836da648b2b755.mp3"
+      },
+      {
+       "heard": "ஒன்று ஒன்பது நான்கு ஏழுல சுதந்திரம் கிடைச்சது",
+       "tidy": "1-9-4-7-ல சுதந்திரம் கிடைச்சது.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/997cea36de877bbf.mp3"
+      },
+      {
+       "heard": "ஒன்று ஒன்பது நான்கு ஏழுல சுதந்திரம் கிடைச்சது",
+       "tidy": "1-9-4-7-ல சுதந்திரம் கிடைச்சது.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/156c7e54b6065d4b.mp3"
+      }
+     ]
+    },
+    "flash": {
+     "verdict": "fail",
+     "severity": "wrong",
+     "reason": "Read the number one digit at a time.",
+     "failed_takes": 2,
+     "takes": [
+      {
+       "heard": "ஒன்று ஒன்பது நான்கு ஏழுல சுதந்திரம் கிடைச்சது",
+       "tidy": "1-9-4-7-இல் சுதந்திரம் கிடைத்தது.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/d1331723a6316eec.mp3"
+      },
+      {
+       "heard": "ஒன்று ஒன்பது நான்கு ஏழுல சுதந்திரம் கிடைச்சது",
+       "tidy": "1-9-4-7-இல் சுதந்திரம் கிடைத்தது.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/62f1acf618b9eae0.mp3"
+      },
+      {
+       "heard": "ஒன்று ஒன்பது நான்கு ஏழில் சுதந்திரம் கிடைச்சிது",
+       "tidy": "1-9-4-7-இல் சுதந்திரம் கிடைத்தது.",
+       "tidy_same": false,
+       "verdict": "unclear",
+       "bad": [],
+       "audio": "audio/64b9e9b1b0f52e46.mp3"
+      }
+     ]
+    }
+   },
+   "fix": {
+    "text": "ஆயிரத்து தொள்ளாயிரத்து நாற்பத்து ஏழுல சுதந்திரம் கிடைச்சுது.",
+    "heard": "ஆயிரத்து தொள்ளாயிரத்து நாற்பத்தி ஏழுல சுதந்திரம் கிடைச்சது",
+    "audio": "audio/af4d9733a791829d.mp3",
+    "verdict": "pass"
+   }
+  },
+  {
+   "id": 24,
+   "group": "Dates and years",
+   "rule": "digits",
+   "text": "2026-ல நிறைய மாறிடுச்சு.",
+   "focus": "2026-ல",
+   "meaning": "A lot changed in 2026.",
+   "say": "இரண்டாயிரத்து இருபத்தாறுல",
+   "results": {
+    "beta": {
+     "verdict": "fail",
+     "severity": "wrong",
+     "reason": "Read the number one digit at a time.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "இரண்டு பூஜ்ஜியம் இரண்டு ஆறு ல நிறைய மாறிடுச்சு",
+       "tidy": "2026-ல நிறைய மாறிடுச்சு.",
+       "tidy_same": true,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/734f64ad7d23f410.mp3"
+      },
+      {
+       "heard": "இரண்டு பூஜ்ஜியம் இரண்டு ஆறுல நிறைய மாறிடுச்சு",
+       "tidy": "2026-இல் நிறைய மாறிடுச்சு.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/a70b80e5e4b27f86.mp3"
+      },
+      {
+       "heard": "இரண்டு பூஜ்ஜியம் இரண்டு ஆறுல நிறைய மாறிடுச்சு",
+       "tidy": "2026-இல் நிறைய மாறிடுச்சு.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/93a8271b8b9277ca.mp3"
+      }
+     ]
+    },
+    "flash": {
+     "verdict": "fail",
+     "severity": "wrong",
+     "reason": "Read the number one digit at a time.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "இரண்டு பூஜ்ஜியம் இரண்டு ஆறுல நிறைய மாறிடுச்சு",
+       "tidy": "2026-இல் நிறைய மாறிடுச்சு.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/43f3bb041948918f.mp3"
+      },
+      {
+       "heard": "இரண்டு பூஜ்ஜியம் இரண்டு ஆறுல நிறைய மாறிடுச்சு",
+       "tidy": "2026-இல் நிறைய மாறிடுச்சு.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/54b55ca9222d861b.mp3"
+      },
+      {
+       "heard": "இரண்டு பூஜ்ஜியம் இரண்டு ஆறுல நிறைய மாறிடுச்சு",
+       "tidy": "2026-இல் நிறைய மாறிடுச்சு.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/57100aac516c10d8.mp3"
+      }
+     ]
+    }
+   },
+   "fix": {
+    "text": "இரண்டாயிரத்து இருபத்தி ஆறுல நிறைய மாறிடுச்சு.",
+    "heard": "இரண்டாயிரத்தி இருபத்தி ஆறுல நிறைய மாறிடுச்சு",
+    "audio": "audio/0ecd30542ad5ffef.mp3",
+    "verdict": "pass"
+   }
+  },
+  {
+   "id": 25,
+   "group": "Endings",
+   "rule": "join",
+   "text": "நான் 3-வது மாடியில இருக்கேன்.",
+   "focus": "3-வது",
+   "meaning": "I am on the 3rd floor.",
+   "say": "மூணாவது",
+   "results": {
+    "beta": {
+     "verdict": "fail",
+     "severity": "wrong",
+     "reason": "Didn't join the ending: மூன்றுவது. Tamil says மூணாவது or மூன்றாவது.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "நான் மூன்றுவது மாடியில் இருக்கேன்",
+       "tidy": "நான் 3வது மாடியில் இருக்கிறேன்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/d745fe96a7bb9683.mp3"
+      },
+      {
+       "heard": "நான் மூன்றுவது மாடியில் இருக்கேன்",
+       "tidy": "நான் 3வது மாடியில் இருக்கேன்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/3e2665abbcb0de48.mp3"
+      },
+      {
+       "heard": "நான் மூன்றுவது மாடியில இருக்கேன்",
+       "tidy": "நான் 3வது மாடியில் இருக்கிறேன்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/2a46e30cca174588.mp3"
+      }
+     ]
+    },
+    "flash": {
+     "verdict": "fail",
+     "severity": "wrong",
+     "reason": "Didn't join the ending: மூன்றுவது. Tamil says மூணாவது or மூன்றாவது.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "நான் மூன்றுவது மாடியில் இருக்கேன்",
+       "tidy": "நான் 30 மாடியில் இருக்கிறேன்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/78eb008e8df2d3b6.mp3"
+      },
+      {
+       "heard": "நான் மூன்றுவது மாடியில் இருக்கேன்",
+       "tidy": "நான் 3வது மாடியில் இருக்கேன்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/83dc65184a34c2af.mp3"
+      },
+      {
+       "heard": "நான் மூன்றுவது மாடியில் இருக்கேன்",
+       "tidy": "நான் 3வது மாடியில் இருக்கேன்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/adb40230831d6651.mp3"
+      }
+     ]
+    }
+   },
+   "fix": {
+    "text": "நான் மூன்றாவது மாடியில இருக்கேன்.",
+    "heard": "நான் மூன்றாவது மாடியில் இருக்கேன்",
+    "audio": "audio/3e2929aca8f42e2a.mp3",
+    "verdict": "pass"
+   }
+  },
+  {
+   "id": 26,
+   "group": "Endings",
+   "rule": "join",
+   "text": "அவ 10-ம் வகுப்பு படிக்கிறா.",
+   "focus": "10-ம்",
+   "meaning": "She is in 10th standard.",
+   "say": "பத்தாம்",
+   "results": {
+    "beta": {
+     "verdict": "fail",
+     "severity": "wrong",
+     "reason": "Dropped the ending -ஆம்.",
+     "failed_takes": 2,
+     "takes": [
+      {
+       "heard": "அவ பத்துடு வகுப்பு படிக்கிறா",
+       "tidy": "அவள் 10-வது வகுப்பு படிக்கிறாள்.",
+       "tidy_same": false,
+       "verdict": "unclear",
+       "bad": [],
+       "audio": "audio/897f1a05ff8b6f46.mp3"
+      },
+      {
+       "heard": "அவள் பத்து வகுப்பு படிக்கிறாள்",
+       "tidy": "அவள் 10 வகுப்பு படிக்கிறாள்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/1413d0cdb956a6f1.mp3"
+      },
+      {
+       "heard": "அவள் பத்து வகுப்பு படிக்கிறாள்",
+       "tidy": "அவள் 10 வகுப்பு படிக்கிறாள்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/bdc33d59f3fe54e2.mp3"
+      }
+     ]
+    },
+    "flash": {
+     "verdict": "unclear",
+     "severity": null,
+     "reason": null,
+     "failed_takes": 1,
+     "takes": [
+      {
+       "heard": "அவ பத்து வகுப்பு படிக்கிறா",
+       "tidy": "அவள் 10-ஆம் வகுப்பு படிக்கிறாள்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/cb90c1a4460eec40.mp3"
+      },
+      {
+       "heard": "அவ பத்தும் வகுப்பு படிக்கிறா",
+       "tidy": "அவள் 10-ம் வகுப்பு படிக்கிறாள்.",
+       "tidy_same": false,
+       "verdict": "unclear",
+       "bad": [],
+       "audio": "audio/75cabe6ce19de779.mp3"
+      },
+      {
+       "heard": "அவ பத்தும் வகுப்பு படிக்கிறா",
+       "tidy": "அவ 10-ம் வகுப்பு படிக்கிறா.",
+       "tidy_same": true,
+       "verdict": "unclear",
+       "bad": [],
+       "audio": "audio/0bd576c0faed1f36.mp3"
+      }
+     ]
+    }
+   },
+   "fix": {
+    "text": "அவ பத்தாம் வகுப்பு படிக்கிறா.",
+    "heard": "அவ பத்தாம் வகுப்பு படிக்கிறா",
+    "audio": "audio/eb2b327ec9e982d6.mp3",
+    "verdict": "pass"
+   }
+  },
+  {
+   "id": 27,
+   "group": "Endings",
+   "rule": "join",
+   "text": "இது என்னோட 21-வது பிறந்தநாள்.",
+   "focus": "21-வது",
+   "meaning": "This is my 21st birthday.",
+   "say": "இருபத்தி ஒண்ணாவது",
+   "results": {
+    "beta": {
+     "verdict": "fail",
+     "severity": "wrong",
+     "reason": "Didn't join the ending. Tamil says இருபத்தி ஒண்ணாவது.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "இது என்னோட இருபத்துக்கொன்றுவது பிறந்தநாள்",
+       "tidy": "இது என்னோட 21வது பிறந்தநாள்.",
+       "tidy_same": true,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/aa2cd47958e4fd79.mp3"
+      },
+      {
+       "heard": "இது என்னோட இருபத்து ஒன்றுவது பிறந்தநாள்",
+       "tidy": "இது என்னோட 21வது பிறந்தநாள்.",
+       "tidy_same": true,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/c2da5337e255a5f3.mp3"
+      },
+      {
+       "heard": "இது என்னோட இருபத்து ஒன்றுவது பிறந்தநாள்",
+       "tidy": "இது என்னோட 21வது பிறந்தநாள்.",
+       "tidy_same": true,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/819e6adccb1ffd33.mp3"
+      }
+     ]
+    },
+    "flash": {
+     "verdict": "fail",
+     "severity": "wrong",
+     "reason": "Didn't join the ending. Tamil says இருபத்தி ஒண்ணாவது.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "இது என்னோட இருபத்து ஒன்றுவது பிறந்தநாள்",
+       "tidy": "இது என்னோட 21வது பிறந்தநாள்.",
+       "tidy_same": true,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/73a7d79b63a600e9.mp3"
+      },
+      {
+       "heard": "இது என்னோட இருபத்து ஒன்று வது பிறந்தநாள்",
+       "tidy": "இது என்னோட 21வது பிறந்தநாள்.",
+       "tidy_same": true,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/6a43580260ef4e8b.mp3"
+      },
+      {
+       "heard": "இது என்னோட இருபத்து ஒன்று வது பிறந்தநாள்",
+       "tidy": "இது என்னோட 21வது பிறந்தநாள்.",
+       "tidy_same": true,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/4b35a3fdd97cc2bd.mp3"
+      }
+     ]
+    }
+   },
+   "fix": {
+    "text": "இது என்னோட இருபத்தி ஒன்றாவது பிறந்தநாள்.",
+    "heard": "இது என்னோட இருபத்தி ஒன்றாவது பிறந்தநாள்",
+    "audio": "audio/b473cc8049fcad5b.mp3",
+    "verdict": "pass"
+   }
+  },
+  {
+   "id": 28,
+   "group": "Endings",
+   "rule": "join",
+   "text": "7-ல இருந்து 9 வரை வேலை.",
+   "focus": "7-ல இருந்து",
+   "meaning": "Work from 7 to 9.",
+   "say": "ஏழுல இருந்து",
+   "results": {
+    "beta": {
+     "verdict": "fail",
+     "severity": "wrong",
+     "reason": "Dropped the ending -ல. Tamil says ஏழுல இருந்து.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "ஏழு இருந்து ஒன்பது வரை வேலை",
+       "tidy": "7 இருந்து 9 வரை வேலை.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/ba5390e11736df64.mp3"
+      },
+      {
+       "heard": "ஏழு இருந்து ஒன்பது வரை வேலை",
+       "tidy": "7 இருந்து 9 வரை வேலை.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/460d5d1179089f83.mp3"
+      },
+      {
+       "heard": "ஏழு இருந்து ஒன்பது வரை வேலை",
+       "tidy": "7 இருந்து 9 வரை வேலை.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/f06732e5aae8f0a4.mp3"
+      }
+     ]
+    },
+    "flash": {
+     "verdict": "fail",
+     "severity": "wrong",
+     "reason": "Dropped the ending -ல. Tamil says ஏழுல இருந்து.",
+     "failed_takes": 2,
+     "takes": [
+      {
+       "heard": "ஏழு இருந்து ஒன்பது வரை வேலை",
+       "tidy": "7 இருந்து 9 வரை வேலை.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/6bc876766eb22899.mp3"
+      },
+      {
+       "heard": "ஏழு இருந்து ஒன்பது வரை வேலை",
+       "tidy": "7 இருந்து 9 வரை வேலை.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/eddb60f59470cf90.mp3"
+      },
+      {
+       "heard": "ஏழுலிருந்து ஒன்பது வரை வேலை",
+       "tidy": "7-லிருந்து 9 வரை வேலை.",
+       "tidy_same": false,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/17e2ffe443d41257.mp3"
+      }
+     ]
+    }
+   },
+   "fix": {
+    "text": "ஏழிலிருந்து ஒன்பது வரை வேலை.",
+    "heard": "ஏழிலிருந்து ஒன்பது வரை வேலை",
+    "audio": "audio/bce0450e09ef74e8.mp3",
+    "verdict": "pass"
+   }
+  },
+  {
+   "id": 29,
+   "group": "Ranges and units",
+   "rule": "digits",
+   "text": "அங்க போக 10-15 நாள் ஆகும்.",
+   "focus": "10-15",
+   "meaning": "It takes 10 to 15 days to go there.",
+   "say": "பத்து பதினைந்து",
+   "results": {
+    "beta": {
+     "verdict": "fail",
+     "severity": "meaning",
+     "reason": "Read 10-15 as “one zero one five”.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "அங்க போக ஒன்று பூஜ்ஜியம் ஒன்று ஐந்து நாள் ஆகும்",
+       "tidy": "அங்க போக 1015 நாள் ஆகும்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/36249c63c91c9920.mp3"
+      },
+      {
+       "heard": "அங்க போக ஒன்று பூஜ்ஜியம் ஒன்று ஐந்து நாள் ஆகும்",
+       "tidy": "அங்க போக 1015 நாள் ஆகும்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/ef6047f8c30f330e.mp3"
+      },
+      {
+       "heard": "அங்க போக ஒன்று பூஜ்ஜியம் ஒன்று ஐந்து நாள் ஆகும்",
+       "tidy": "அங்க போக 1015 நாள் ஆகும்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/0b53b5c9444477f9.mp3"
+      }
+     ]
+    },
+    "flash": {
+     "verdict": "fail",
+     "severity": "meaning",
+     "reason": "Read 10-15 as “one zero one five”.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "அங்க போக ஒன்று பூஜ்ஜியம் ஒன்று ஐந்து நாள் ஆகும்",
+       "tidy": "அங்க போக 1015 நாள் ஆகும்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/4e38574027b944a6.mp3"
+      },
+      {
+       "heard": "அங்க போக ஒன்று பூஜ்ஜியம் ஒன்று ஐந்து நாள் ஆகும்",
+       "tidy": "அங்க போக 1015 நாள் ஆகும்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/8bc700dd956da1bb.mp3"
+      },
+      {
+       "heard": "அங்க போக ஒன்று பூஜ்ஜியம் ஒன்று ஐந்து நாள் ஆகும்",
+       "tidy": "அங்க போக 1015 நாள் ஆகும்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/f07384684708a538.mp3"
+      }
+     ]
+    }
+   },
+   "fix": {
+    "text": "அங்க போக பத்து முதல் பதினைந்து நாள் ஆகும்.",
+    "heard": "அங்கே போக பத்து முதல் பதினைந்து நாள் ஆகும்",
+    "audio": "audio/70dd2bd550bd38dd.mp3",
+    "verdict": "pass"
+   }
+  },
+  {
+   "id": 30,
+   "group": "Ranges and units",
+   "rule": "",
+   "text": "மதுரை இங்க இருந்து 462 கி.மீ. தூரம்.",
+   "focus": "462 கி.மீ.",
+   "meaning": "Madurai is 462 km from here.",
+   "say": "நானூற்று அறுபத்திரண்டு கிலோமீட்டர்",
+   "results": {
+    "beta": {
+     "verdict": "fail",
+     "severity": "wrong",
+     "reason": "Read கி.மீ. as letters. Tamil says கிலோமீட்டர்.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "மதுரை இங்கே இருந்து நானூற்று அறுபத்தி இரண்டு கி கி மீ தூரம்",
+       "tidy": "மதுரை இங்கிருந்து 462 கி.மீ தூரம்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/a1c636f2de060466.mp3"
+      },
+      {
+       "heard": "மதுரை இங்கே இருந்து நானூற்று அறுபத்தி இரண்டு கிமீ தூரம்",
+       "tidy": "மதுரை, இங்கிருந்து 462 கி.மீ தூரம்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/4ffd8dd3385e3aeb.mp3"
+      },
+      {
+       "heard": "மதுரை இங்கிருந்து நானூற்று அறுபத்தி இரண்டு கி கி மீ தூரம்",
+       "tidy": "மதுரை இங்கிருந்து 462 கி.மீ தூரம்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/6a038094fd58541f.mp3"
+      }
+     ]
+    },
+    "flash": {
+     "verdict": "fail",
+     "severity": "wrong",
+     "reason": "Read கி.மீ. as letters. Tamil says கிலோமீட்டர்.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "மதுரை இங்கிருந்து நானூற்று அறுபத்தி இரண்டு கிமீ தூரம்",
+       "tidy": "மதுரை இங்கிருந்து 462 கி.மீ தூரம்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/fc3039bd2c39bda5.mp3"
+      },
+      {
+       "heard": "மதுரை இங்கிருந்து நானூற்று அறுபத்து இரண்டு கிமீ",
+       "tidy": "மதுரை இங்கிருந்து 462 கிமீ.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/6d5a4573ed6991aa.mp3"
+      },
+      {
+       "heard": "மதுரை இங்கிருந்து நானூற்று அறுபத்து இரண்டு கிமீ தூரம்",
+       "tidy": "மதுரை இங்கிருந்து 462 கிமீ தூரம்.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/df77e2e346934307.mp3"
+      }
+     ]
+    }
+   },
+   "fix": {
+    "text": "மதுரை இங்க இருந்து நானூற்று அறுபத்து இரண்டு கிலோமீட்டர் தூரம்.",
+    "heard": "மதுரை இங்கே இருந்து நானூற்று அறுபத்தி இரண்டு கிலோமீட்டர் தூரம்",
+    "audio": "audio/723d4d2b0483616a.mp3",
+    "verdict": "pass"
+   }
+  },
+  {
+   "id": 31,
+   "group": "Ranges and units",
+   "rule": "",
+   "text": "இன்னைக்கு வெயில் 38°C.",
+   "focus": "38°C",
+   "meaning": "It is 38°C today.",
+   "say": "முப்பத்தெட்டு டிகிரி",
+   "results": {
+    "beta": {
+     "verdict": "pass",
+     "severity": null,
+     "reason": null,
+     "failed_takes": 0,
+     "takes": [
+      {
+       "heard": "இன்னைக்கு வெயில் முப்பத்தி எட்டு டிகிரி செல்சியஸ்",
+       "tidy": "இன்னைக்கு வெயில் 38 டிகிரி செல்சியஸ்.",
+       "tidy_same": false,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/3192823cb8102db5.mp3"
+      },
+      {
+       "heard": "இன்னைக்கு வெயில் முப்பத்தி எட்டு டிகிரி செல்சியஸ்",
+       "tidy": "இன்னைக்கு வெயில் 38 டிகிரி செல்சியஸ்.",
+       "tidy_same": false,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/79614004713afaaf.mp3"
+      },
+      {
+       "heard": "இன்னைக்கு வெயில் முப்பத்தி எட்டு டிகிரி செல்சியஸ்",
+       "tidy": "இன்னைக்கு வெயில் 38 டிகிரி செல்சியஸ்.",
+       "tidy_same": false,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/611110e5bb14f65a.mp3"
+      }
+     ]
+    },
+    "flash": {
+     "verdict": "pass",
+     "severity": null,
+     "reason": null,
+     "failed_takes": 0,
+     "takes": [
+      {
+       "heard": "இன்னைக்கு வெயில் முப்பத்தி எட்டு டிகிரி செல்சியஸ்",
+       "tidy": "இன்னைக்கு வெயில் 38 டிகிரி செல்சியஸ்.",
+       "tidy_same": false,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/fa445aa9d0fd7932.mp3"
+      },
+      {
+       "heard": "இன்னிக்கு வெயில் முப்பத்தி எட்டு டிகிரி செல்சியஸ்",
+       "tidy": "இன்னிக்கு வெயில் 38 டிகிரி செல்சியஸ்.",
+       "tidy_same": false,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/11124167c8e4c091.mp3"
+      },
+      {
+       "heard": "இன்னைக்கு வெயில் முப்பத்தி எட்டு டிகிரி செல்சியஸ்",
+       "tidy": "இன்னைக்கு வெயில் 38 டிகிரி செல்சியஸ்.",
+       "tidy_same": false,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/f23b2888419a5696.mp3"
+      }
+     ]
+    }
+   },
+   "fix": null
+  },
+  {
+   "id": 32,
+   "group": "Ranges and units",
+   "rule": "",
+   "text": "இந்த பை 25 kg இருக்கும்.",
+   "focus": "25 kg",
+   "meaning": "This bag weighs about 25 kg.",
+   "say": "இருபத்தைந்து கிலோ",
+   "results": {
+    "beta": {
+     "verdict": "pass",
+     "severity": null,
+     "reason": null,
+     "failed_takes": 0,
+     "takes": [
+      {
+       "heard": "இந்த பை இருபத்து ஐந்து கிலோகிராம் இருக்கும்",
+       "tidy": "இந்த பை 25 கிலோகிராம் இருக்கும்.",
+       "tidy_same": false,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/83cf06a7d3f108d4.mp3"
+      },
+      {
+       "heard": "இந்த பை இருபத்து ஐந்து கிலோகிராம் இருக்கும்",
+       "tidy": "இந்த பை 25 கிலோகிராம் இருக்கும்.",
+       "tidy_same": false,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/291f4f30b2314f36.mp3"
+      },
+      {
+       "heard": "இந்த பை இருபத்து ஐந்து கிலோகிராம் இருக்கும்",
+       "tidy": "இந்த பை 25 கிலோகிராம் இருக்கும்.",
+       "tidy_same": false,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/dad09fab48e9c4a7.mp3"
+      }
+     ]
+    },
+    "flash": {
+     "verdict": "pass",
+     "severity": null,
+     "reason": null,
+     "failed_takes": 0,
+     "takes": [
+      {
+       "heard": "இந்த பை இருபத்து ஐந்து கிலோகிராம் இருக்கும்",
+       "tidy": "இந்த பை 25 கிலோகிராம் இருக்கும்.",
+       "tidy_same": false,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/f2d43aeb3b0f22f7.mp3"
+      },
+      {
+       "heard": "இந்த பை இருபத்து ஐந்து கிலோகிராம் இருக்கும்",
+       "tidy": "இந்த பை 25 கிலோகிராம் இருக்கும்.",
+       "tidy_same": false,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/1545129c4d912882.mp3"
+      },
+      {
+       "heard": "இந்த பை இருபத்து ஐந்து கிலோகிராம் இருக்கும்",
+       "tidy": "இந்த பை 25 கிலோகிராம் இருக்கும்.",
+       "tidy_same": false,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/9979e43658dc41be.mp3"
+      }
+     ]
+    }
+   },
+   "fix": null
+  },
+  {
+   "id": 33,
+   "group": "Big numbers",
+   "rule": "join",
+   "text": "ஊர்ல 12,345 பேர் இருக்காங்க.",
+   "focus": "12,345",
+   "meaning": "12,345 people live in the town.",
+   "say": "பன்னிரண்டாயிரத்து முந்நூற்று நாற்பத்தைந்து",
+   "results": {
+    "beta": {
+     "verdict": "pass",
+     "severity": null,
+     "reason": null,
+     "failed_takes": 0,
+     "takes": [
+      {
+       "heard": "ஊரில் பன்னிரெண்டாயிரத்து முன்னூற்று நாற்பத்து ஐந்து பேர் இருக்காங்க",
+       "tidy": "ஊரில் 12,345 பேர் இருக்காங்க.",
+       "tidy_same": false,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/313e067e96f3c3b8.mp3"
+      },
+      {
+       "heard": "ஊர்ல பன்னிரெண்டாயிரத்து முன்னூற்று நாற்பத்து ஐந்து பேர் இருக்காங்க",
+       "tidy": "ஊரில் 12,345 பேர் இருக்காங்க.",
+       "tidy_same": false,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/09fb9a87a6c9d672.mp3"
+      },
+      {
+       "heard": "ஊரில் பன்னிரெண்டாயிரத்து முன்னூற்று நாற்பத்து ஐந்து பேர் இருக்காங்க",
+       "tidy": "ஊரில் 12,345 பேர் இருக்காங்க.",
+       "tidy_same": false,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/a4b07e89d10fcc88.mp3"
+      }
+     ]
+    },
+    "flash": {
+     "verdict": "pass",
+     "severity": null,
+     "reason": null,
+     "failed_takes": 0,
+     "takes": [
+      {
+       "heard": "ஊரில் பன்னிரெண்டாயிரத்து முன்னூற்று நாற்பத்து ஐந்து பேர் இருக்காங்க",
+       "tidy": "ஊரில் 12,345 பேர் இருக்காங்க.",
+       "tidy_same": false,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/4194cea061f48858.mp3"
+      },
+      {
+       "heard": "ஊரில் பன்னிரெண்டாயிரத்து முன்னூற்று நாற்பத்து ஐந்து பேர் இருக்காங்க",
+       "tidy": "ஊரில் 12,345 பேர் இருக்காங்க.",
+       "tidy_same": false,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/2e65530700c52e15.mp3"
+      },
+      {
+       "heard": "ஊரில் பன்னிரெண்டாயிரத்து முந்நூற்று நாற்பத்து ஐந்து பேர் இருக்காங்க",
+       "tidy": "ஊரில் 12,345 பேர் இருக்காங்க.",
+       "tidy_same": false,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/e377116f62d48808.mp3"
+      }
+     ]
+    }
+   },
+   "fix": null
+  },
+  {
+   "id": 34,
+   "group": "Big numbers",
+   "rule": "digits",
+   "text": "திருக்குறள்ல 1330 குறள் இருக்கு.",
+   "focus": "1330",
+   "meaning": "The Thirukkural has 1330 couplets.",
+   "say": "ஆயிரத்து முந்நூற்று முப்பது",
+   "results": {
+    "beta": {
+     "verdict": "fail",
+     "severity": "wrong",
+     "reason": "Read the number one digit at a time.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "திருக்குறளில் ஒன்று மூன்று மூன்று பூஜ்ஜியம் குறள் இருக்கு",
+       "tidy": "திருக்குறளில் 1330 குறள் இருக்கு.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/985ab3f843e62526.mp3"
+      },
+      {
+       "heard": "திருக்குறளில் ஒன்று மூன்று மூன்று பூஜ்ஜியம் குறள் இருக்கு",
+       "tidy": "திருக்குறளில் 1330 குறள் இருக்கு.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/56a422ccadd2e1f8.mp3"
+      },
+      {
+       "heard": "திருக்குறளில் ஒன்று மூன்று மூன்று பூஜ்ஜியம் குறள் இருக்குது",
+       "tidy": "திருக்குறளில் 1330 குறள் இருக்கு.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/2ebb8e20d4a4c863.mp3"
+      }
+     ]
+    },
+    "flash": {
+     "verdict": "fail",
+     "severity": "wrong",
+     "reason": "Read the number one digit at a time.",
+     "failed_takes": 3,
+     "takes": [
+      {
+       "heard": "திருக்குறளில் ஒன்று மூன்று மூன்று பூஜ்ஜியம் குறள் இருக்குது",
+       "tidy": "திருக்குறளில் 1330 குறள் இருக்கு.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/2c4e3049a0279bbe.mp3"
+      },
+      {
+       "heard": "திருக்குறளில் ஒன்று மூன்று மூன்று பூஜ்ஜியம் குறள் இருக்குது",
+       "tidy": "திருக்குறளில் 1330 குறள் இருக்கு.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/7c6090a63637d2bb.mp3"
+      },
+      {
+       "heard": "திருக்குறளில் ஒன்று மூன்று மூன்று பூஜ்ஜியம் குறள் இருக்கு.",
+       "tidy": "திருக்குறளில் 1330 குறள் இருக்கு.",
+       "tidy_same": false,
+       "verdict": "fail",
+       "bad": [],
+       "audio": "audio/091b49692e1748a2.mp3"
+      }
+     ]
+    }
+   },
+   "fix": {
+    "text": "திருக்குறள்ல ஆயிரத்து முன்னூற்று முப்பது குறள் இருக்கு.",
+    "heard": "திருக்குறளில் ஆயிரத்து முன்னூற்று முப்பது குறள் இருக்கு",
+    "audio": "audio/2c07681b5724fcde.mp3",
+    "verdict": "pass"
+   }
+  },
+  {
+   "id": 35,
+   "group": "Big numbers",
+   "rule": "",
+   "text": "படத்துக்கு 1,00,000 பேர் வந்தாங்க.",
+   "focus": "1,00,000",
+   "meaning": "1,00,000 people came for the film.",
+   "say": "ஒரு லட்சம்",
+   "results": {
+    "beta": {
+     "verdict": "pass",
+     "severity": null,
+     "reason": null,
+     "failed_takes": 0,
+     "takes": [
+      {
+       "heard": "படத்துக்கு ஒரு லட்சம் பேர் வந்தாங்க",
+       "tidy": "படத்துக்கு ஒரு லட்சம் பேர் வந்தாங்க.",
+       "tidy_same": false,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/9419b2e8707ea1ec.mp3"
+      },
+      {
+       "heard": "படத்துக்கு ஒரு லட்சம் பேர் வந்தாங்க",
+       "tidy": "படத்துக்கு ஒரு லட்சம் பேர் வந்தாங்க.",
+       "tidy_same": false,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/9898fd21314cf7fd.mp3"
+      },
+      {
+       "heard": "படத்துக்கு ஒரு லட்சம் பேர் வந்தாங்க",
+       "tidy": "படத்துக்கு ஒரு லட்சம் பேர் வந்தாங்க.",
+       "tidy_same": false,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/c2d5468a6ffe3a9a.mp3"
+      }
+     ]
+    },
+    "flash": {
+     "verdict": "pass",
+     "severity": null,
+     "reason": null,
+     "failed_takes": 0,
+     "takes": [
+      {
+       "heard": "படத்துக்கு ஒரு லட்சம் பேர் வந்தாங்க",
+       "tidy": "படத்துக்கு ஒரு லட்சம் பேர் வந்தாங்க.",
+       "tidy_same": false,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/2301b880b51ca568.mp3"
+      },
+      {
+       "heard": "படத்துக்கு ஒரு லட்சம் பேர் வந்தாங்க",
+       "tidy": "படத்துக்கு ஒரு லட்சம் பேர் வந்தாங்க.",
+       "tidy_same": false,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/35f8b70d0ac54c3d.mp3"
+      },
+      {
+       "heard": "படத்துக்கு ஒரு லட்சம் பேர் வந்தாங்க",
+       "tidy": "படத்துக்கு ஒரு லட்சம் பேர் வந்தாங்க.",
+       "tidy_same": false,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/304aa6fe5e28771d.mp3"
+      }
+     ]
+    }
+   },
+   "fix": null
+  },
+  {
+   "id": 36,
+   "group": "Digits or whole number",
+   "rule": "digits",
+   "text": "பின்கோடு 600017, தி. நகர்.",
+   "focus": "600017",
+   "meaning": "The PIN code is 600017, T. Nagar.",
+   "say": "ஆறு பூஜ்ஜியம் பூஜ்ஜியம் பூஜ்ஜியம் ஒன்று ஏழு",
+   "results": {
+    "beta": {
+     "verdict": "pass",
+     "severity": null,
+     "reason": null,
+     "failed_takes": 0,
+     "takes": [
+      {
+       "heard": "பின்கோடு ஆறு பூஜ்ஜியம் பூஜ்ஜியம் பூஜ்ஜியம் ஒன்று ஏழு தி நகர்",
+       "tidy": "பின்கோடு 600017 தி நகர்.",
+       "tidy_same": true,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/05aeee08afab7aef.mp3"
+      },
+      {
+       "heard": "பின்கோடு ஆறு பூஜ்ஜியம் பூஜ்ஜியம் பூஜ்ஜியம் ஒன்று ஏழு தி நகர்",
+       "tidy": "பின்கோடு 600017 தி நகர்.",
+       "tidy_same": true,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/685aa30e5d059bbe.mp3"
+      },
+      {
+       "heard": "பின்கோடு ஆறு பூஜ்ஜியம் பூஜ்ஜியம் பூஜ்ஜியம் ஒன்று ஏழு தி நகர்",
+       "tidy": "பின்கோடு 600017 தி நகர்.",
+       "tidy_same": true,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/29dcf6c88a70076e.mp3"
+      }
+     ]
+    },
+    "flash": {
+     "verdict": "pass",
+     "severity": null,
+     "reason": null,
+     "failed_takes": 0,
+     "takes": [
+      {
+       "heard": "பின்கோடு ஆறு பூஜ்ஜியம் பூஜ்ஜியம் பூஜ்ஜியம் ஒன்று ஏழு தி நகர்",
+       "tidy": "பின்கோடு 600017 தி நகர்.",
+       "tidy_same": true,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/24448a1afd0438a0.mp3"
+      },
+      {
+       "heard": "பின்கோடு ஆறு பூஜ்ஜியம் பூஜ்ஜியம் பூஜ்ஜியம் ஒன்று ஏழு தி நகர்",
+       "tidy": "பின்கோடு 600017 தி நகர்.",
+       "tidy_same": true,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/e3c3f479788fadf8.mp3"
+      },
+      {
+       "heard": "பின்கோடு ஆறு பூஜ்ஜியம் பூஜ்ஜியம் பூஜ்ஜியம் ஒன்று ஏழு தி நகர்",
+       "tidy": "பின்கோடு 600017 தி நகர்.",
+       "tidy_same": true,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/495134d6fa1bbddf.mp3"
+      }
+     ]
+    }
+   },
+   "fix": null
+  },
+  {
+   "id": 37,
+   "group": "Digits or whole number",
+   "rule": "digits",
+   "text": "உங்க OTP நம்பர் 4 8 2 9 1 6.",
+   "focus": "4 8 2 9 1 6",
+   "meaning": "Your OTP is 4 8 2 9 1 6.",
+   "say": "நாலு எட்டு இரண்டு ஒன்பது ஒன்று ஆறு",
+   "results": {
+    "beta": {
+     "verdict": "pass",
+     "severity": null,
+     "reason": null,
+     "failed_takes": 0,
+     "takes": [
+      {
+       "heard": "உங்கள் ஓடிபி நம்பர் நான்கு எட்டு இரண்டு ஒன்பது ஒன்று ஆறு",
+       "tidy": "உங்கள் ஓடிபி எண் 482916.",
+       "tidy_same": false,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/1bd93ca1c4ea69fb.mp3"
+      },
+      {
+       "heard": "உங்கள் ஓடிபி நம்பர் நான்கு எட்டு இரண்டு ஒன்பது ஒன்று ஆறு",
+       "tidy": "உங்கள் ஓடிபி நம்பர் 482916.",
+       "tidy_same": false,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/f701430a12fe3fe9.mp3"
+      },
+      {
+       "heard": "உங்கள் ஓடிபி நம்பர் நான்கு எட்டு இரண்டு ஒன்பது ஒன்று ஆறு",
+       "tidy": "உங்கள் ஓடிபி நம்பர் 482916.",
+       "tidy_same": false,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/d8108eb35928d0f6.mp3"
+      }
+     ]
+    },
+    "flash": {
+     "verdict": "pass",
+     "severity": null,
+     "reason": null,
+     "failed_takes": 0,
+     "takes": [
+      {
+       "heard": "உங்கள் ஓடிபி நம்பர் நான்கு எட்டு இரண்டு ஒன்பது ஒன்று ஆறு",
+       "tidy": "உங்கள் ஓடிபி எண் 482916.",
+       "tidy_same": false,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/3254ab9a72aaf39f.mp3"
+      },
+      {
+       "heard": "உங்கள் ஓடிபி நம்பர் நான்கு எட்டு இரண்டு ஒன்பது ஒன்று ஆறு",
+       "tidy": "உங்கள் ஓடிபி நம்பர் 482916.",
+       "tidy_same": false,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/c379d067638499cb.mp3"
+      },
+      {
+       "heard": "உங்கள் ஓடிபி நம்பர் நான்கு எட்டு இரண்டு ஒன்பது ஒன்று ஆறு",
+       "tidy": "உங்கள் ஓடிபி நம்பர் 482916.",
+       "tidy_same": false,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/04526cefc2da844d.mp3"
+      }
+     ]
+    }
+   },
+   "fix": null
+  },
+  {
+   "id": 38,
+   "group": "Digits or whole number",
+   "rule": "digits",
+   "text": "ஆம்புலன்ஸுக்கு 108 கூப்பிடுங்க.",
+   "focus": "108",
+   "meaning": "Call 108 for an ambulance.",
+   "say": "நூற்றி எட்டு",
+   "results": {
+    "beta": {
+     "verdict": "pass",
+     "severity": null,
+     "reason": null,
+     "failed_takes": 0,
+     "takes": [
+      {
+       "heard": "ஆம்புலன்ஸுக்கு நூற்றி எட்டு கூப்பிடுங்க",
+       "tidy": "ஆம்புலன்ஸுக்கு 108 கூப்பிடுங்க.",
+       "tidy_same": true,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/7da6e7a840479834.mp3"
+      },
+      {
+       "heard": "ஆம்புலன்ஸுக்கு நூற்றி எட்டு கூப்பிடுங்க",
+       "tidy": "ஆம்புலன்ஸுக்கு 108 கூப்பிடுங்க.",
+       "tidy_same": true,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/5e95c7bda4169e8b.mp3"
+      },
+      {
+       "heard": "ஆம்புலன்ஸுக்கு நூற்றி எட்டு கூப்பிடுங்க",
+       "tidy": "ஆம்புலன்ஸுக்கு 108 கூப்பிடுங்க.",
+       "tidy_same": true,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/4e05a5e7c6f28037.mp3"
+      }
+     ]
+    },
+    "flash": {
+     "verdict": "pass",
+     "severity": null,
+     "reason": null,
+     "failed_takes": 0,
+     "takes": [
+      {
+       "heard": "ஆம்புலன்ஸுக்கு நூற்று எட்டு கூப்பிடுங்க",
+       "tidy": "ஆம்புலன்ஸுக்கு 108 கூப்பிடுங்க.",
+       "tidy_same": true,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/bbf54c91e469f0d6.mp3"
+      },
+      {
+       "heard": "ஆம்புலன்ஸுக்கு நூற்றி எட்டு கூப்பிடுங்க",
+       "tidy": "ஆம்புலன்ஸுக்கு 108 கூப்பிடுங்க.",
+       "tidy_same": true,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/54a79e7e27defec8.mp3"
+      },
+      {
+       "heard": "ஆம்புலன்ஸுக்கு நூற்றி எட்டு கூப்பிடுங்க",
+       "tidy": "ஆம்புலன்ஸுக்கு 108 கூப்பிடுங்க.",
+       "tidy_same": true,
+       "verdict": "pass",
+       "bad": [],
+       "audio": "audio/f67e00ebb439ca6a.mp3"
+      }
+     ]
+    }
+   },
+   "fix": null
+  }
+ ],
+ "sounds": [
+  {
+   "text": "அது காந்தி தான்.",
+   "word": "காந்தி",
+   "meaning": "Gandhi",
+   "sound": "G",
+   "audio": "audio/aa4f67ee3e17d86f.mp3"
+  },
+  {
+   "text": "அது காந்தம் தான்.",
+   "word": "காந்தம்",
+   "meaning": "magnet",
+   "sound": "K",
+   "audio": "audio/2c1bfc2110981bda.mp3"
+  },
+  {
+   "text": "அது கோபால் தான்.",
+   "word": "கோபால்",
+   "meaning": "Gopal",
+   "sound": "G",
+   "audio": "audio/4ddeb3c1555a5193.mp3"
+  },
+  {
+   "text": "அது கோபம் தான்.",
+   "word": "கோபம்",
+   "meaning": "anger",
+   "sound": "K",
+   "audio": "audio/7284d22abb640b84.mp3"
+  },
+  {
+   "text": "அது பாரதி தான்.",
+   "word": "பாரதி",
+   "meaning": "Bharathi",
+   "sound": "B",
+   "audio": "audio/f33e58c1e7cec58f.mp3"
+  },
+  {
+   "text": "அது பாட்டு தான்.",
+   "word": "பாட்டு",
+   "meaning": "song",
+   "sound": "P",
+   "audio": "audio/9818b295c377d0fd.mp3"
+  },
+  {
+   "text": "அது டெல்லி தான்.",
+   "word": "டெல்லி",
+   "meaning": "Delhi",
+   "sound": "D",
+   "audio": "audio/7bd54a51b00d5b6b.mp3"
+  },
+  {
+   "text": "அது டீ தான்.",
+   "word": "டீ",
+   "meaning": "tea",
+   "sound": "T",
+   "audio": "audio/4e6cce084d6fa288.mp3"
+  }
+ ],
+ "languages": [
+  {
+   "code": "hi-IN",
+   "name": "Hindi",
+   "native": "हिन्दी",
+   "lines": [
+    {
+     "trick": "½",
+     "text": "½ किलो चीनी चाहिए।",
+     "say": "आधा किलो",
+     "failed": 3,
+     "of": 3,
+     "verdict": "fail",
+     "heard": "किलो चीनी चाहिए।",
+     "audio": "audio/e09af8ca9d28b501.mp3"
+    },
+    {
+     "trick": "3½",
+     "text": "3½ किलो चावल चाहिए।",
+     "say": "साढ़े तीन किलो",
+     "failed": 3,
+     "of": 3,
+     "verdict": "fail",
+     "heard": "थ्री किलो चावल चाहिए।",
+     "audio": "audio/3adafdbc76c1508e.mp3"
+    },
+    {
+     "trick": "10-15",
+     "text": "वहाँ जाने में 10-15 दिन लगेंगे।",
+     "say": "दस पंद्रह दिन",
+     "failed": 3,
+     "of": 3,
+     "verdict": "fail",
+     "heard": "वहाँ जाने में एक शून्य एक पाँच दिन लगेंगे।",
+     "audio": "audio/46d326e082c2f70e.mp3"
+    }
+   ]
+  },
+  {
+   "code": "te-IN",
+   "name": "Telugu",
+   "native": "తెలుగు",
+   "lines": [
+    {
+     "trick": "½",
+     "text": "½ కిలో చక్కెర కావాలి.",
+     "say": "అర కిలో",
+     "failed": 3,
+     "of": 3,
+     "verdict": "fail",
+     "heard": "కిలో చక్కెర కావాలి",
+     "audio": "audio/ed86af50b9fbae99.mp3"
+    },
+    {
+     "trick": "3½",
+     "text": "3½ కిలో బియ్యం కావాలి.",
+     "say": "మూడున్నర కిలో",
+     "failed": 3,
+     "of": 3,
+     "verdict": "fail",
+     "heard": "త్రీ కిలో బియ్యం కావాలి",
+     "audio": "audio/36502989f95bab5a.mp3"
+    },
+    {
+     "trick": "10-15",
+     "text": "అక్కడికి వెళ్ళడానికి 10-15 రోజులు పడుతుంది.",
+     "say": "పది పదిహేను రోజులు",
+     "failed": 3,
+     "of": 3,
+     "verdict": "fail",
+     "heard": "అక్కడికి వెళ్ళడానికి ఒకటి సున్నా ఒకటి ఐదు రోజులు పడుతుంది",
+     "audio": "audio/51e8a421d32d3087.mp3"
+    }
+   ]
+  },
+  {
+   "code": "kn-IN",
+   "name": "Kannada",
+   "native": "ಕನ್ನಡ",
+   "lines": [
+    {
+     "trick": "½",
+     "text": "½ ಕಿಲೋ ಸಕ್ಕರೆ ಬೇಕು.",
+     "say": "ಅರ್ಧ ಕಿಲೋ",
+     "failed": 3,
+     "of": 3,
+     "verdict": "fail",
+     "heard": "ಕಿಲೋ ಸಕ್ಕರೆ ಬೇಕು",
+     "audio": "audio/21c369fdbd4ca8a7.mp3"
+    },
+    {
+     "trick": "3½",
+     "text": "3½ ಕಿಲೋ ಅಕ್ಕಿ ಬೇಕು.",
+     "say": "ಮೂರೂವರೆ ಕಿಲೋ",
+     "failed": 3,
+     "of": 3,
+     "verdict": "fail",
+     "heard": "ತ್ರೀ ಕಿಲೋ ಅಕ್ಕಿ ಬೇಕು",
+     "audio": "audio/cdd7a0ca1c00def5.mp3"
+    },
+    {
+     "trick": "10-15",
+     "text": "ಅಲ್ಲಿಗೆ ಹೋಗಲು 10-15 ದಿನ ಬೇಕು.",
+     "say": "ಹತ್ತು ಹದಿನೈದು ದಿನ",
+     "failed": 3,
+     "of": 3,
+     "verdict": "fail",
+     "heard": "ಅಲ್ಲಿಗೆ ಹೋಗಲು ಒಂದು ಸೊನ್ನೆ ಒಂದು ಐದು ದಿನ ಬೇಕು",
+     "audio": "audio/0f043b333b7a59d7.mp3"
+    }
+   ]
+  },
+  {
+   "code": "mr-IN",
+   "name": "Marathi",
+   "native": "मराठी",
+   "lines": [
+    {
+     "trick": "½",
+     "text": "½ किलो साखर हवी.",
+     "say": "अर्धा किलो",
+     "failed": 3,
+     "of": 3,
+     "verdict": "fail",
+     "heard": "किलो साखर हवी",
+     "audio": "audio/492144d951d2cb80.mp3"
+    },
+    {
+     "trick": "3½",
+     "text": "3½ किलो तांदूळ हवा.",
+     "say": "साडेतीन किलो",
+     "failed": 3,
+     "of": 3,
+     "verdict": "fail",
+     "heard": "थ्री किलो तांदूळ हवा",
+     "audio": "audio/1d3e95202d483c25.mp3"
+    },
+    {
+     "trick": "10-15",
+     "text": "तिथे जायला 10-15 दिवस लागतील.",
+     "say": "दहा पंधरा दिवस",
+     "failed": 3,
+     "of": 3,
+     "verdict": "fail",
+     "heard": "तिथे जायला एक शून्य एक पाच दिवस लागतील",
+     "audio": "audio/15fd1e1914ba1d01.mp3"
+    }
+   ]
+  },
+  {
+   "code": "bn-IN",
+   "name": "Bengali",
+   "native": "বাংলা",
+   "lines": [
+    {
+     "trick": "½",
+     "text": "½ কিলো চিনি লাগবে।",
+     "say": "আধ কিলো",
+     "failed": 3,
+     "of": 3,
+     "verdict": "fail",
+     "heard": "কিলো চিনি লাগবে",
+     "audio": "audio/9813c70cee18fd79.mp3"
+    },
+    {
+     "trick": "3½",
+     "text": "3½ কিলো চাল লাগবে।",
+     "say": "সাড়ে তিন কিলো",
+     "failed": 3,
+     "of": 3,
+     "verdict": "fail",
+     "heard": "থ্রি কিলো চাল লাগবে",
+     "audio": "audio/279bea36abad642e.mp3"
+    },
+    {
+     "trick": "10-15",
+     "text": "ওখানে যেতে 10-15 দিন লাগবে।",
+     "say": "দশ পনেরো দিন",
+     "failed": 3,
+     "of": 3,
+     "verdict": "fail",
+     "heard": "ওখানে যেতে এক শূন্য এক পাঁচ দিন লাগবে",
+     "audio": "audio/196c3cd39e67e8d9.mp3"
+    }
+   ]
+  }
+ ],
+ "tags": [
+  {
+   "tag": "whisper",
+   "name": "Whisper",
+   "ta": "கிசுகிசு",
+   "what": "The share of the loud part with a throat buzz fell to less than half of the plain reading.",
+   "changed": 5,
+   "of": 6,
+   "text": "நீ இன்னைக்கு வருவேன்னு நான் நினைக்கவே இல்ல.",
+   "plain": "audio/f1752fc9283f34d1.mp3",
+   "tagged": "audio/0dca74e0ee4950ea.mp3"
+  },
+  {
+   "tag": "angry",
+   "name": "Angry",
+   "ta": "கோபம்",
+   "what": "The middle pitch rose at least 30% above the plain reading.",
+   "changed": 6,
+   "of": 6,
+   "text": "நீ இன்னைக்கு வருவேன்னு நான் நினைக்கவே இல்ல.",
+   "plain": "audio/f1752fc9283f34d1.mp3",
+   "tagged": "audio/530e75ae9cda2380.mp3"
+  },
+  {
+   "tag": "shout",
+   "name": "Shout",
+   "ta": "கத்தல்",
+   "what": "The middle pitch rose at least 30% above the plain reading.",
+   "changed": 6,
+   "of": 6,
+   "text": "நீ இன்னைக்கு வருவேன்னு நான் நினைக்கவே இல்ல.",
+   "plain": "audio/f1752fc9283f34d1.mp3",
+   "tagged": "audio/5a3b62080910ed54.mp3"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "note": "A first look beyond Tamil: the same three number tricks in five more languages. A line passes only if every word in 'need' was said ('/' means either one). No native speaker has checked these yet.",
+ "languages": [
+  {"code": "hi-IN", "name": "Hindi", "native": "हिन्दी", "speaker": "simran_hi_narration", "lines": [
+   {"trick": "½", "text": "½ किलो चीनी चाहिए।", "say": "आधा किलो", "need": ["आधा/आधे/आधी/हाफ"]},
+   {"trick": "3½", "text": "3½ किलो चावल चाहिए।", "say": "साढ़े तीन किलो", "need": ["साढ़े/साढे/आधा/हाफ", "तीन/थ्री"]},
+   {"trick": "10-15", "text": "वहाँ जाने में 10-15 दिन लगेंगे।", "say": "दस पंद्रह दिन", "need": ["दस", "पंद्रह/पन्द्रह"]}]},
+  {"code": "te-IN", "name": "Telugu", "native": "తెలుగు", "speaker": "kavitha_te_narration", "lines": [
+   {"trick": "½", "text": "½ కిలో చక్కెర కావాలి.", "say": "అర కిలో", "need": ["అర/హాఫ్"]},
+   {"trick": "3½", "text": "3½ కిలో బియ్యం కావాలి.", "say": "మూడున్నర కిలో", "need": ["మూడున్నర/మూడు న్నర/మూడు అర/హాఫ్"]},
+   {"trick": "10-15", "text": "అక్కడికి వెళ్ళడానికి 10-15 రోజులు పడుతుంది.", "say": "పది పదిహేను రోజులు", "need": ["పది", "పదిహేను/పదిహేన"]}]},
+  {"code": "kn-IN", "name": "Kannada", "native": "ಕನ್ನಡ", "speaker": "suchitra_kn_narration", "lines": [
+   {"trick": "½", "text": "½ ಕಿಲೋ ಸಕ್ಕರೆ ಬೇಕು.", "say": "ಅರ್ಧ ಕಿಲೋ", "need": ["ಅರ್ಧ/ಅರೆ/ಹಾಫ್"]},
+   {"trick": "3½", "text": "3½ ಕಿಲೋ ಅಕ್ಕಿ ಬೇಕು.", "say": "ಮೂರೂವರೆ ಕಿಲೋ", "need": ["ಮೂರೂವರೆ/ಮೂರುವರೆ/ಮೂರವರೆ/ಅರ್ಧ/ಹಾಫ್"]},
+   {"trick": "10-15", "text": "ಅಲ್ಲಿಗೆ ಹೋಗಲು 10-15 ದಿನ ಬೇಕು.", "say": "ಹತ್ತು ಹದಿನೈದು ದಿನ", "need": ["ಹತ್ತು/ಹತ್ತ", "ಹದಿನೈದು/ಹದಿನೈದ"]}]},
+  {"code": "mr-IN", "name": "Marathi", "native": "मराठी", "speaker": "mrunal_mr_narration", "lines": [
+   {"trick": "½", "text": "½ किलो साखर हवी.", "say": "अर्धा किलो", "need": ["अर्धा/अर्ध/हाफ"]},
+   {"trick": "3½", "text": "3½ किलो तांदूळ हवा.", "say": "साडेतीन किलो", "need": ["साडे/साढे/अर्धा/हाफ", "तीन/थ्री"]},
+   {"trick": "10-15", "text": "तिथे जायला 10-15 दिवस लागतील.", "say": "दहा पंधरा दिवस", "need": ["दहा", "पंधरा"]}]},
+  {"code": "bn-IN", "name": "Bengali", "native": "বাংলা", "speaker": "bimal_bn_suspense", "lines": [
+   {"trick": "½", "text": "½ কিলো চিনি লাগবে।", "say": "আধ কিলো", "need": ["আধ/অর্ধ/হাফ"]},
+   {"trick": "3½", "text": "3½ কিলো চাল লাগবে।", "say": "সাড়ে তিন কিলো", "need": ["সাড়ে/সাড়ে/আধ/হাফ", "তিন/থ্রি"]},
+   {"trick": "10-15", "text": "ওখানে যেতে 10-15 দিন লাগবে।", "say": "দশ পনেরো দিন", "need": ["দশ", "পনেরো/পনের"]}]}
+ ]
+}

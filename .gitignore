@@ -3,9 +3,10 @@
 .env.*
 !.env.example
 
-# Audio and marks stay on this computer
-audio/
-data/
+# Recordings and results of a run. The report in docs/ holds what is published.
+work/
+/audio/
+/data/
 
 node_modules/
 __pycache__/

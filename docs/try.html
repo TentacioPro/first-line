@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffc917">
+<meta name="description" content="Listen to real clips from a Tamil AI voice and say if they sound right.">
+<title>Tamil Ear Test: try it</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="try.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the test</a>
+<header>
+  <a class="name" href="index.html" translate="no">Tamil Ear Test</a>
+  <nav aria-label="Pages">
+    <a href="index.html">Report</a>
+    <a href="try.html" aria-current="page">Try the test</a>
+    <a href="https://github.com/TentacioPro/first-line">Code</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="board quiz" id="quiz" aria-labelledby="quizTitle">
+    <h1 id="quizTitle">Can you hear the mistake?</h1>
+    <p id="notice" role="status" hidden></p>
+    <noscript><p>This test needs JavaScript to play the clips.</p></noscript>
+    <div id="clip"></div>
+  </section>
+
+  <section class="wrap" id="soundsPart" aria-labelledby="soundsTitle" hidden>
+    <h2 id="soundsTitle">Listen: one letter, two sounds</h2>
+    <p>Tamil writes both sounds with the same letter. The letter alone does not tell you which one to say. Listen to each pair. This part has no score, because code can't check it.</p>
+    <ul id="sounds"></ul>
+  </section>
+
+  <section class="wash" aria-labelledby="ownTitle">
+    <div class="wrap">
+      <h2 id="ownTitle">Try your own line</h2>
+      <p id="ownOff" hidden>This part runs on your own computer with your own Sarvam key. <a href="https://github.com/TentacioPro/first-line#readme">See how in the README</a>.</p>
+      <form id="own" hidden>
+        <label for="ownText">Type a Tamil line with a number, a date or a price in it.</label>
+        <textarea id="ownText" name="text" lang="ta" rows="2" maxlength="200" required aria-describedby="ownCount"></textarea>
+        <div class="row"><button class="btn main" id="ownGo" type="submit">Check this line</button><span id="ownCount">0 of 200 letters</span></div>
+      </form>
+      <div id="ownWait" hidden><p>Checking. This can take up to a minute. <span id="ownTime" aria-hidden="true"></span></p><progress aria-label="Checking your line"></progress></div>
+      <div id="ownResult" role="region" aria-label="Result" tabindex="-1" hidden></div>
+      <p id="ownProblem" role="alert" hidden></p>
+    </div>
+  </section>
+</main>
+
+<footer><p>Built for the Sarvam Year-End Hackathon.</p></footer>
+<p id="live" class="unseen" role="status"></p>
+</body>
+</html>

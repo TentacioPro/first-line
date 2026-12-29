@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffc917">
+<meta name="description" content="A bug report on a Tamil AI voice: what it said, what happened, and what is correct. Press play to hear each one.">
+<title>Tamil Ear Test: the report</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the report</a>
+<header>
+  <a class="name" href="index.html" translate="no">Tamil Ear Test</a>
+  <nav aria-label="Pages">
+    <a href="index.html" aria-current="page">Report</a>
+    <a href="try.html">Try the test</a>
+    <a href="https://github.com/TentacioPro/first-line">Code</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="board" aria-labelledby="story">
+    <h1 id="story">Tamil isn't said the way it's written.</h1>
+    <p class="lead" id="lead">Tamil speakers know the hidden rules. Do AI voices?</p>
+    <div id="featured"></div>
+  </section>
+
+  <section id="score" aria-label="Score" hidden>
+    <div id="voices"></div>
+    <ul id="facts"></ul>
+    <div id="same"></div>
+    <p id="limits"><span id="limitsText"></span> <button class="link" id="openHow" type="button">How we tested</button></p>
+  </section>
+
+  <p id="notice" class="wrap" role="status" hidden></p>
+  <noscript><p class="wrap">This report needs JavaScript to show the results and play the clips.</p></noscript>
+
+  <div id="body" hidden>
+    <section class="wrap" id="languagesPart" aria-labelledby="languagesTitle">
+      <h2 id="languagesTitle">Not only Tamil</h2>
+      <p id="languagesNote"></p>
+      <table id="languages"><thead></thead><tbody></tbody></table>
+      <p class="soft" id="languagesLimit"></p>
+    </section>
+
+    <section class="wrap" aria-labelledby="bugsTitle">
+      <div class="head">
+        <div>
+          <h2 id="bugsTitle"></h2>
+          <p id="bugsNote"></p>
+        </div>
+        <button class="btn" id="copyAll" type="button"></button>
+      </div>
+      <div id="filter" role="group" aria-label="Show one group"></div>
+      <div id="bugHead" aria-hidden="true"><span>Printed line</span><span>What it said</span><span>What happened</span><span>What's correct</span><span></span></div>
+      <div id="bugs"></div>
+      <p id="noBugs" hidden>No mistakes in this group.</p>
+
+      <div id="passedPart">
+        <h3 id="passedTitle"></h3>
+        <ul id="passed"></ul>
+      </div>
+      <div id="unclearPart">
+        <h3 id="unclearTitle"></h3>
+        <ul id="unclear"></ul>
+      </div>
+    </section>
+
+    <section class="wash" id="rulesPart" aria-labelledby="rulesTitle">
+      <div class="wrap">
+        <h2 id="rulesTitle">The hidden rules</h2>
+        <p>Tamil speakers follow these without thinking. Pick a rule to see an example and where it comes from.</p>
+        <div id="rules"></div>
+      </div>
+    </section>
+
+    <section class="wrap" id="tagsPart" aria-labelledby="tagsTitle">
+      <h2 id="tagsTitle">What works well: emotion tags</h2>
+      <p>Put a tag like &lt;whisper&gt; before a line and the voice should change. We played the same line with and without each tag, and measured the sound.</p>
+      <ul id="tags"></ul>
+    </section>
+
+    <section class="board next" aria-labelledby="nextTitle">
+      <h2 id="nextTitle">Tamil is the first step</h2>
+      <p>Tamil has these edge cases. We believe every Indian language has its own. That is a belief, not a result.</p>
+      <p>The goal is to find them all, one language at a time. Next, native speakers write the test lines for their own language. The file checker/tasks.json is the pattern to copy.</p>
+      <a class="btn main" href="https://github.com/TentacioPro/first-line">See the code</a>
+    </section>
+  </div>
+</main>
+
+<footer><p id="made">Built for the Sarvam Year-End Hackathon.</p></footer>
+
+<dialog id="how" aria-labelledby="howTitle">
+  <div class="top"><h2 id="howTitle">How we tested</h2><button class="btn" id="closeHow" type="button">Close</button></div>
+  <ol class="route">
+    <li><b>Speak</b><span id="stepSpeak">The voice says each line 3 times.</span></li>
+    <li><b>Write back</b><span>Saaras writes what it hears, word for word.</span></li>
+    <li><b>Compare</b><span>Code checks the words against the correct spoken words.</span></li>
+    <li><b>Rewrite</b><span>Sarvam 105B rewrites failed lines in spoken words.</span></li>
+    <li><b>Speak again</b><span>The voice says the new line, and code checks it again.</span></li>
+  </ol>
+  <h3>Why the usual check misses mistakes</h3>
+  <p>The usual check turns the voice back into text and compares it with the line. But the default speech-to-text mode tidies what it hears. If the voice says "percent", the default text still writes %. So a line read the wrong way can still come back looking perfect. Word for word mode keeps what was really said.</p>
+  <dl id="tidyExample" hidden></dl>
+  <h3>Limits</h3>
+  <ul id="limitList"></ul>
+</dialog>
+<p id="live" class="unseen" role="status"></p>
+</body>
+</html>
