@@ -176,6 +176,10 @@ tbody tr:last-child :is(th, td) { border-bottom: 2px solid var(--ink); }
 .answer-line { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 8px; }
 .answer-line .sign { width: 16px; height: 16px; margin-top: 7px; }
 .cell .said, .cell .correct { font-size: 20px; line-height: 30px; font-weight: 600; }
+#behind { gap: 32px 48px; margin-bottom: 0; }
+#behind p { margin-top: 4px; }
+#behind a { text-decoration: none; }
+code { font-size: 15px; background: var(--wash); padding: 2px 6px; border-radius: 4px; white-space: nowrap; }
 .next { padding-block: 40px 48px; }
 .next p { max-width: 760px; margin-top: 8px; font-size: 19px; line-height: 29px; }
 .next .row { margin-top: 20px; }

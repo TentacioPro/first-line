@@ -449,6 +449,10 @@ function drawHow() {
   const { confirmed: sure, hidden, second_ear: ear } = data.summary || {}, takes = data.takes || 3;
   if (hidden?.passed) $("hidden").textContent = `The usual check would have let ${hidden.passed} of the ${hidden.fail} mistakes through.`;
   $("stepSpeak").textContent = `The voice says each line ${takes} times.`;
+  if (sure?.clips && ear) {
+    $("earsText").textContent = `One of us listened to ${sure.clips} clips, knowing which mistake to listen for, and heard it in ${sure.yes === sure.clips ? "all " : ""}${sure.yes}. The other marked all ${ear.lines} lines without being shown the code's answers, and agreed on ${ear.agree}.`;
+    $("ears").hidden = false;
+  }
   $("limitList").replaceChildren(...[
     "The lines are hard on purpose, so the score is about these lines and not about everyday use.",
     `Code judged every clip.${sure?.clips ? ` A native Tamil speaker then confirmed the mistake in ${sure.yes} of ${sure.clips} clips by ear.` : ""}`,
