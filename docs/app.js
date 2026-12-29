@@ -64,6 +64,49 @@ export function playButton(src, label, about, kind = "") {
   return button;
 }
 
+/* The sound wave next to a play button. It is measured from the clip itself, not drawn for show. */
+function soundWave(src, button) {
+  const canvas = el("canvas", { className: "wave", attrs: { "aria-hidden": "true" } });
+  let peaks = [0, 0];
+  const draw = () => {
+    const scale = devicePixelRatio || 1, w = canvas.clientWidth, h = canvas.clientHeight, pen = canvas.getContext("2d");
+    if (!w) return;
+    canvas.width = Math.round(w * scale);
+    canvas.height = Math.round(h * scale);
+    pen.scale(scale, scale);
+    const x = i => i * w / (peaks.length - 1), tall = p => 1 + p * (h / 2 - 2), shape = new Path2D();
+    peaks.forEach((p, i) => shape.lineTo(x(i), h / 2 - tall(p)));
+    for (let i = peaks.length - 1; i >= 0; i--) shape.lineTo(x(i), h / 2 + tall(peaks[i]));
+    const done = playing === button && sound.duration ? sound.currentTime / sound.duration * w : 0;
+    pen.fillStyle = "#b9b6aa";
+    pen.fill(shape);
+    if (!done) return;
+    pen.save();
+    pen.beginPath(); pen.rect(0, 0, done, h); pen.clip();
+    pen.fillStyle = "#15140f";
+    pen.fill(shape);
+    pen.restore();
+    pen.fillStyle = "#b0111c";
+    pen.fillRect(Math.min(done, w - 3), 0, 3, h);
+  };
+  const follow = () => { draw(); if (playing === button) requestAnimationFrame(follow); };
+  button.addEventListener("click", follow);
+  new ResizeObserver(draw).observe(canvas);
+  (async () => {
+    const clip = await new OfflineAudioContext(1, 1, 44100).decodeAudioData(await (await fetch(src)).arrayBuffer());
+    const sample = clip.getChannelData(0), steps = 240, size = sample.length / steps;
+    const tops = Array.from({ length: steps }, (_, s) => {
+      let top = 0;
+      for (let i = Math.floor(s * size); i < (s + 1) * size; i++) top = Math.max(top, Math.abs(sample[i]));
+      return top;
+    });
+    const loudest = Math.max(...tops) || 1;
+    peaks = tops.map(top => top / loudest);
+    draw();
+  })().catch(() => canvas.remove());  // the clip still plays without its picture
+  return canvas;
+}
+
 /* The printed line with the tricky part marked. */
 export function printed(task) {
   const at = task.focus ? task.text.indexOf(task.focus) : -1;
@@ -206,10 +249,20 @@ function drawFeatured() {
     || bugs.find(t => beta(t).severity === "meaning" && fixed(t)) || bugs.find(fixed) || bugs[0];
   if (!task) return $("featured").replaceChildren(el("p", { className: "lead" }, "The voice made no mistakes in this run."));
   const take = badTake(beta(task));
+  /* The answer stays closed until you press play, so you can say the line yourself first. */
+  const card = (kind, title, guess, answer, src, label) => {
+    const play = src && playButton(src, label, about(task), "main");
+    const box = el("div", { className: `ticket ${kind}${play ? " closed" : ""}` }, title,
+      el("div", { className: "reveal" }, play && el("p", { className: "guess" }, guess), el("div", { className: "shown" }, ...answer.filter(Boolean))),
+      play && el("div", { className: "listen" }, play, soundWave(src, play)));
+    play?.addEventListener("click", () => box.classList.remove("closed"));
+    return box;
+  };
+  const sounds = { "மூன்றரை": "moondrarai: one word for three and a half" }[task.say];  // for people who can't read Tamil
   $("featured").replaceChildren(ta("p", "big", ...printed(task)), el("p", { className: "meaning" }, task.meaning),
     el("div", { className: "pair" },
-      el("div", { className: "ticket bad" }, cap("The voice said", sign("fail")), said(task, take), beta(task).reason && el("p", { className: "note" }, ...mixed(beta(task).reason)), playButton(take.audio, "Hear what it said", about(task), "main")),
-      el("div", { className: "ticket good" }, cap("A Tamil speaker says", sign("pass")), ta("p", "correct", task.say), fixed(task) && playButton(task.fix.audio, "Hear it fixed", about(task), "main"))));
+      card("bad", cap("The voice said", sign("fail")), "Say the line out loud. Then hear what the voice said.", [said(task, take), beta(task).reason && el("p", { className: "note" }, ...mixed(beta(task).reason))], take.audio, "Hear what it said"),
+      card("good", cap("A Tamil speaker says", sign("pass")), "Did you say it like this?", [ta("p", "correct", task.say), sounds && el("p", { className: "note" }, sounds)], fixed(task) && task.fix.audio, "Hear it fixed")));
 }
 
 function drawScore(rows) {

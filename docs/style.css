@@ -103,6 +103,12 @@ header :focus-visible { outline-color: var(--yellow); box-shadow: none; }
 .correct { color: var(--green); }
 .ticket .said, .ticket .correct { font-size: 32px; line-height: 46px; margin-bottom: 12px; }
 .ticket .btn { margin-top: auto; }
+.reveal { display: grid; align-self: stretch; }
+.reveal > * { grid-area: 1 / 1; }
+.guess { align-self: center; font-size: 20px; line-height: 28px; }
+.closed .shown, .ticket:not(.closed) .guess { visibility: hidden; }
+.listen { display: flex; align-items: center; gap: 20px; align-self: stretch; margin-top: auto; }
+.wave { flex: 1; min-width: 0; width: 0; height: 48px; }
 .ticket > [lang], .word { align-self: stretch; }
 .note { margin: -8px 0 12px; }
 
@@ -341,6 +347,8 @@ dd { font-size: 18px; line-height: 30px; }
   .answer-line { gap: 6px; }
   .pair, .two, .takes li, #passed, #unclear { grid-template-columns: minmax(0, 1fr); }
   .ticket .btn { width: 100%; }
+  .listen { flex-direction: column; gap: 12px; }
+  .wave { flex: none; width: 100%; }
   .ticket .said, .ticket .correct { font-size: 28px; line-height: 40px; }
   .cells { grid-template-columns: minmax(0, 1fr) auto; }
   .heard, .right { grid-column: 1 / -1; }
