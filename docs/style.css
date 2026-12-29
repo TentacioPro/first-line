@@ -65,7 +65,11 @@ mark { color: inherit; background: none; }
 
 /* The bar at the top is the black frame of the board, with our sign on it */
 header { background: var(--ink); color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; min-height: 72px; padding: 0 var(--side); font-family: var(--sign); }
-.name { display: flex; align-items: center; gap: 14px; font-size: 23px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.name { display: flex; align-items: center; gap: 14px; text-decoration: none; white-space: nowrap; }
+.names { display: grid; }
+.names b { font-size: 25px; line-height: 29px; letter-spacing: -.01em; }
+.names b [lang=ta] { color: var(--yellow); font-weight: 700; }
+.names small { font-size: 14px; line-height: 18px; color: #d9d6ca; }
 .logo { width: 46px; height: 46px; flex: none; }
 .glyph { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 nav { display: flex; gap: 8px; }
@@ -293,7 +297,7 @@ dd { font-size: 18px; line-height: 30px; }
   .ticket { padding: 8px 14px 14px; }
   .ticket:is(.bad, .good) > .cap { margin-inline: -14px; padding-inline: 14px; }
   header { min-height: 60px; }
-  .name { font-size: 20px; }
+  .names b { font-size: 21px; line-height: 25px; }
   .logo { width: 40px; height: 40px; }
   nav { gap: 2px; }
   nav a { padding: 0 12px; }
@@ -321,7 +325,8 @@ dd { font-size: 18px; line-height: 30px; }
 @media (max-width: 560px) {
   .head > div { flex-basis: 100%; }
   header { gap: 4px; }
-  .name { font-size: 16px; gap: 8px; }
+  .name { gap: 10px; }
+  .names b { font-size: 19px; }
   .logo { width: 36px; height: 36px; }
   nav a { padding: 0 9px; font-size: 15px; }
   nav .glyph, nav a:last-child { display: none; }  /* the last section has the code link too */
@@ -350,5 +355,5 @@ dd { font-size: 18px; line-height: 30px; }
   dl { grid-template-columns: 1fr; gap: 0; }
   dd { margin-bottom: 8px; }
 }
-@media (max-width: 350px) { .name span { display: none; } }
+@media (max-width: 350px) { .logo { display: none; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

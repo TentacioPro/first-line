@@ -1,4 +1,6 @@
-# Tamil Ear Test
+# செவிeval (sevieval)
+
+**Tamil Ear Test.** செவி (sevi) means ear in Tamil. eval is short for evaluation.
 
 **Tamil isn't said the way it's written. Tamil speakers know the hidden rules. Do AI voices?**
 
@@ -152,4 +154,4 @@ Copy one language in `checker/languages.json` and change it. One line of it look
 
 ## Earlier work
 
-The Sarvam calling code builds on a small test script from 24 December, before the event. This project first started as a reading app called First Line, which is why the repo has that name. The first version of the Tamil Ear Test was a listening quiz. A Tamil listener's marks from that quiz now check the code.
+The Sarvam calling code builds on a small test script from 24 December, before the event. This project first started as a reading app called First Line, which is why the repo has that name. The first version of this test was a listening quiz. A Tamil listener's marks from that quiz now check the code.

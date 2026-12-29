@@ -1,4 +1,4 @@
-"""Tamil Ear Test: shows the report and checks your own line. Python 3.9+, nothing to install.
+"""sevieval, the Tamil Ear Test: shows the report and checks your own line. Python 3.9+, nothing to install.
 
     python server.py
 
@@ -173,7 +173,7 @@ def main():
         server = Server(("127.0.0.1", port), handler(app))
     except OSError:
         return f"Port {port} is in use. Close the other server first."
-    print(f"Tamil Ear Test is on http://127.0.0.1:{port}")
+    print(f"sevieval is on http://127.0.0.1:{port}")
     print("Try your own line: " + ("ready." if app.ready() else "off. Put SARVAM_API_KEY and BETA_MODEL in .env to use it."))
     print("Press Ctrl+C to stop.", flush=True)
     try:
