@@ -39,6 +39,11 @@
    "of": 11,
    "heard_wrong": 7,
    "caught": 6
+  },
+  "confirmed": {
+   "clips": 14,
+   "yes": 14,
+   "lines": 12
   }
  },
  "groups": [

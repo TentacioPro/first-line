@@ -212,7 +212,7 @@ function drawFeatured() {
 }
 
 function drawScore(rows) {
-  const { hidden, fixed, ear, same } = data.summary || {};
+  const { hidden, fixed, ear, same, confirmed: sure } = data.summary || {};
   $("voices").append(...["beta", "flash"].filter(id => data.summary?.[id]).map(id => {
     const { pass, fail, unclear } = data.summary[id];
     return el("div", { className: "voice" },
@@ -228,7 +228,7 @@ function drawScore(rows) {
   $("facts").replaceChildren(
     ...(hidden?.fail ? [el("li", {}, el("p", { className: "figure" }, el("b", {}, String(hidden.passed)), ` of ${hidden.fail}`), el("p", {}, "mistakes would get past the usual check, because it tidies the text first."))] : []),
     ...(fixed?.tried ? [el("li", {}, el("p", { className: "figure" }, el("b", {}, String(fixed.pass)), ` of ${fixed.tried}`), el("p", {}, "failed lines came out right after Sarvam 105B rewrote them in spoken words, some after more than one try."))] : []));
-  $("limitsText").textContent = `One voice per model. We chose hard lines on purpose. Code was the judge.${ear?.of ? ` On ${ear.of} Flash clips, it agreed with one Tamil listener ${ear.agree} times. No person has confirmed the beta clips by ear yet.` : ""}`;
+  $("limitsText").textContent = `One voice per model. We chose hard lines on purpose. Code was the judge.${ear?.of ? ` On ${ear.of} Flash clips, it agreed with one Tamil listener ${ear.agree} times.` : ""}${sure?.clips ? ` The listener then played ${sure.clips} beta clips that code could most easily get wrong, and heard the mistake in ${sure.yes === sure.clips ? "all" : sure.yes} of them.` : ""}`;
   $("score").hidden = false;
 }
 

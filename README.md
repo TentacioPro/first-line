@@ -126,7 +126,7 @@ Copy one language in `checker/languages.json` and change it. One line of it look
 
 - It is a small test: a few dozen Tamil lines, 3 takes, one speaker per voice. The other five languages have 3 lines each.
 - The code reads what Saaras wrote. If Saaras heard a clip wrong, the code can be wrong too.
-- No person has confirmed the beta voice's clips by ear yet. We compared the code with one Tamil listener on a few earlier clips of Bulbul v4 Flash. They agreed on most, not all.
+- One Tamil listener has checked the code, not many. On 11 earlier clips of Bulbul v4 Flash they agreed 9 times. The listener then played 14 clips of the beta voice, from 12 of the failed lines, picked because the code could most easily be wrong there. The mistake was there in all 14. The other failed lines were judged by code only.
 - Only the number part is judged. Accent, rhythm and close sounds such as ல, ள and ழ need a human ear.
 - Tamil is spoken in many ways. Some people do say "percent" or "rupees" in daily speech, so English words are the least serious mistakes here.
 - Each rewritten line was checked with one clip. The first one that was said right was kept.

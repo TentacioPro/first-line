@@ -51,6 +51,13 @@ def ear(lines):
     return {"agree": agree, "of": len(marks), "heard_wrong": sum(m["mark"] == "wrong" for m in marks), "caught": caught}
 
 
+def confirmed(rows):
+    """Beta recordings a person has listened to since. Only answers about a line that the code calls wrong count."""
+    wrong = {r["text"] for r in rows if r["results"].get("beta", {}).get("verdict") == "fail"}
+    heard = [m for m in load(HERE, "ear_marks.json").get("confirmed", []) if m["text"] in wrong]
+    return {"clips": len(heard), "yes": sum(m["mistake"] == "yes" for m in heard), "lines": len({m["text"] for m in heard})}
+
+
 def build(work=WORK, out=ROOT / "docs", lines=None):
     all_lines = lines or tasks()
     data, fixes, tag_data = load(work, "takes.json"), load(work, "fixes.json"), load(work, "tags.json")
@@ -81,7 +88,7 @@ def build(work=WORK, out=ROOT / "docs", lines=None):
                     "hidden": {"fail": len(wrong), "passed": sum(2 * sum(t["tidy_same"] for t in r["results"]["beta"]["takes"]) > len(r["results"]["beta"]["takes"]) for r in wrong)},
                     "same": {"both": sum(r["results"].get("flash", {}).get("verdict") == "fail" for r in wrong), "beta": len(wrong)},
                     "fixed": {"tried": sum(bool(r["fix"]) for r in wrong), "pass": sum(bool(r["fix"]) and r["fix"]["verdict"] == "pass" for r in wrong)},
-                    "ear": ear(all_lines)},
+                    "ear": ear(all_lines), "confirmed": confirmed(rows)},
         "groups": list(dict.fromkeys(t["group"] for t in all_lines)), "severities": SEVERITIES,
         "rules": json.loads((HERE / "rules.json").read_text(encoding="utf-8")), "tasks": rows,
         "sounds": [{**pair, "audio": audio.add(f"sound-{n}")} for n, pair in enumerate(tasks("sounds")) if f"sound-{n}" in data],

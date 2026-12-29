@@ -12,7 +12,7 @@ Please fix first:
 
 With Tamil words in place of numbers, all 29 failed lines came out right, some after retries.
 
-We picked hard lines, so this is not a grade. No person has checked the beta clips yet.
+We picked hard lines, so this is not a grade. A Tamil listener confirmed all 14 beta clips we played, from 12 lines.
 
 Report: https://tentaciopro.github.io/first-line/
 
@@ -215,8 +215,8 @@ These are ideas. We have not tested them, and we cannot see how the voices work 
 - 38 lines, 3 takes, one speaker per voice. Other speakers may differ.
 - Code is the judge, and it reads what Saaras wrote. If Saaras heard a clip wrong, the code can be wrong too.
 - After the first run, the code had marked some mistakes "unclear". We read those by hand, gave them names in `checker/tasks.json`, and judged the same clips again. So the rules fit these lines better than they would fit new ones.
-- **No person has confirmed the beta clips by ear yet.** The verdicts on them come from code only.
-- We compared the code with one Tamil listener on 11 earlier Flash clips. They agreed on 9. The listener heard 7 mistakes, and the code caught 6. The other difference is the 6:45 line. 
+- **One Tamil listener confirmed 14 beta clips by ear, from 12 of the 29 failed lines.** We picked the ones where speech to text could most easily be wrong, and the mistake was there in all 14. The listener was told which mistake to listen for. The other 17 lines were judged by code only.
+- We compared the code with one Tamil listener on 11 earlier Flash clips. They agreed on 9. The listener heard 7 mistakes, and the code caught 6. The other difference is the 6:45 line, which the same listener later called wrong on the beta voice.
 - Only the number part is judged. Accent, rhythm and close sounds such as ல, ள and ழ are not.
 - A rewrite got up to 3 tries in a run, and the first one that was said right was kept. It was checked with one clip. While we worked, we also changed some rules for right answers and ran some rewrites again.
 - The other five languages had 3 lines each, on the beta voice only, with a simpler check and no native speaker.

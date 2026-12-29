@@ -56,5 +56,78 @@
    "mark": "wrong",
    "heard": "ரேஷன் கடையில் த்ரீ கிலோ அரிசி வாங்கினேன்"
   }
+ ],
+ "confirmed_note": "On 29 December one Tamil listener played these recordings of the beta voice and was asked if the named mistake is there. They were chosen because speech to text was most likely to be wrong on them. 'take' counts from 0.",
+ "confirmed": [
+  {
+   "text": "ரேஷன் கடைல 3½ கிலோ அரிசி வாங்கினேன்.",
+   "take": 0,
+   "mistake": "yes"
+  },
+  {
+   "text": "ரேஷன் கடைல 3½ கிலோ அரிசி வாங்கினேன்.",
+   "take": 2,
+   "mistake": "yes"
+  },
+  {
+   "text": "½ கிலோ சர்க்கரை போதும்.",
+   "take": 0,
+   "mistake": "yes"
+  },
+  {
+   "text": "¾ கப் பால் ஊத்துங்க.",
+   "take": 0,
+   "mistake": "yes"
+  },
+  {
+   "text": "அங்க போக 10-15 நாள் ஆகும்.",
+   "take": 0,
+   "mistake": "yes"
+  },
+  {
+   "text": "காலைல 6:45 மணிக்கு ரயில்.",
+   "take": 0,
+   "mistake": "yes"
+  },
+  {
+   "text": "கடை 10:15-க்கு திறக்கும்.",
+   "take": 0,
+   "mistake": "yes"
+  },
+  {
+   "text": "அவருக்கு ரூ. 750 கொடுங்க.",
+   "take": 0,
+   "mistake": "yes"
+  },
+  {
+   "text": "மதுரை இங்க இருந்து 462 கி.மீ. தூரம்.",
+   "take": 0,
+   "mistake": "yes"
+  },
+  {
+   "text": "அவ 10-ம் வகுப்பு படிக்கிறா.",
+   "take": 0,
+   "mistake": "yes"
+  },
+  {
+   "text": "அவ 10-ம் வகுப்பு படிக்கிறா.",
+   "take": 1,
+   "mistake": "yes"
+  },
+  {
+   "text": "7-ல இருந்து 9 வரை வேலை.",
+   "take": 0,
+   "mistake": "yes"
+  },
+  {
+   "text": "அவர் 1987-ம் வருஷம் பிறந்தார்.",
+   "take": 0,
+   "mistake": "yes"
+  },
+  {
+   "text": "கடைல 50% தள்ளுபடி.",
+   "take": 0,
+   "mistake": "yes"
+  }
  ]
 }

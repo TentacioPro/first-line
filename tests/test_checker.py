@@ -57,6 +57,11 @@ class Checker(unittest.TestCase):
         self.assertEqual(page["summary"]["fixed"], {"tried": 1, "pass": 0})
         self.assertEqual(json.loads((self.work / "fixes.json").read_text(encoding="utf-8"))[f"fix-{HALF['id']}"]["tries"], fix.TRIES)
 
+    def test_only_a_persons_answers_about_failed_lines_are_counted(self):
+        page = self.all_steps()
+        self.assertEqual(page["summary"]["confirmed"], {"clips": 2, "yes": 2, "lines": 1})  # two recordings of the 3½ line
+        self.assertEqual(report.confirmed([]), {"clips": 0, "yes": 0, "lines": 0})
+
     def test_other_languages_are_checked_for_the_missing_word(self):
         hindi = languages.plan()[0]
         half, both = hindi["lines"][0], hindi["lines"][2]
