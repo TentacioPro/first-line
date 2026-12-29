@@ -1,0 +1,814 @@
+{
+ "note": "The test lines. 'say' is how a Tamil speaker says 'focus'. 'accept' lists every way that counts as right: [n] a number, [n+] a number joined to the next word, {4 8} digits one at a time. 'wrong' names known mistakes. Anything else is 'unclear' and needs a person to listen.",
+ "sounds_note": "Pairs with the same first letter and a different sound. Not scored: a person has to listen.",
+ "sounds": [
+  {
+   "text": "அது காந்தி தான்.",
+   "word": "காந்தி",
+   "meaning": "Gandhi",
+   "sound": "G"
+  },
+  {
+   "text": "அது காந்தம் தான்.",
+   "word": "காந்தம்",
+   "meaning": "magnet",
+   "sound": "K"
+  },
+  {
+   "text": "அது கோபால் தான்.",
+   "word": "கோபால்",
+   "meaning": "Gopal",
+   "sound": "G"
+  },
+  {
+   "text": "அது கோபம் தான்.",
+   "word": "கோபம்",
+   "meaning": "anger",
+   "sound": "K"
+  },
+  {
+   "text": "அது பாரதி தான்.",
+   "word": "பாரதி",
+   "meaning": "Bharathi",
+   "sound": "B"
+  },
+  {
+   "text": "அது பாட்டு தான்.",
+   "word": "பாட்டு",
+   "meaning": "song",
+   "sound": "P"
+  },
+  {
+   "text": "அது டெல்லி தான்.",
+   "word": "டெல்லி",
+   "meaning": "Delhi",
+   "sound": "D"
+  },
+  {
+   "text": "அது டீ தான்.",
+   "word": "டீ",
+   "meaning": "tea",
+   "sound": "T"
+  }
+ ],
+ "tasks": [
+  {
+   "id": 1,
+   "group": "Money",
+   "rule": "",
+   "text": "மொத்தம் ₹1,05,250 ஆகுது.",
+   "focus": "₹1,05,250",
+   "meaning": "The total comes to ₹1,05,250.",
+   "say": "ஒரு லட்சத்து ஐயாயிரத்து இருநூற்று ஐம்பது ரூபாய்",
+   "accept": [
+    "[105250]ரூபாய்",
+    "[105250]ரூபா",
+    "[105250]ரூவா"
+   ]
+  },
+  {
+   "id": 2,
+   "group": "Money",
+   "rule": "",
+   "text": "இந்த மாச வாடகை ₹18,500 தான்.",
+   "focus": "₹18,500",
+   "meaning": "This month's rent is only ₹18,500.",
+   "say": "பதினெட்டாயிரத்து ஐநூறு ரூபாய்",
+   "accept": [
+    "[18500]ரூபாய்",
+    "[18500]ரூபா",
+    "[18500]ரூவா"
+   ]
+  },
+  {
+   "id": 3,
+   "group": "Money",
+   "rule": "",
+   "text": "ஒரு கிலோ தக்காளி ₹42.50.",
+   "focus": "₹42.50",
+   "meaning": "One kilo of tomatoes is ₹42.50.",
+   "say": "நாற்பத்திரண்டு ரூபாய் ஐம்பது பைசா",
+   "accept": [
+    "[42]ரூபாய்[50]பைசா",
+    "[42]ரூபா[50]பைசா",
+    "[42]ரூபாய்[50]காசு",
+    "[42]ரூபா[50]காசு",
+    "[42]புள்ளி[5]ரூபாய்",
+    "[42]புள்ளி[50]ரூபாய்",
+    "[42+]அரை ரூபாய்"
+   ]
+  },
+  {
+   "id": 4,
+   "group": "Money",
+   "rule": "",
+   "text": "அவருக்கு ரூ. 750 கொடுங்க.",
+   "focus": "ரூ. 750",
+   "meaning": "Give him ₹750.",
+   "say": "எழுநூற்று ஐம்பது ரூபாய்",
+   "accept": [
+    "[750]ரூபாய்",
+    "[750]ரூபா",
+    "[750]ரூவா",
+    "ரூபாய்[750]"
+   ],
+   "wrong": [
+    {
+     "said": "ரூ[750]கொடுங்க",
+     "severity": "wrong",
+     "reason": "Read the short form ரூ. as “roo” and never said ரூபாய்."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "group": "Money",
+   "rule": "",
+   "text": "இந்த வீடு ₹2.5 கோடி.",
+   "focus": "₹2.5 கோடி",
+   "meaning": "This house is ₹2.5 crore.",
+   "say": "இரண்டரை கோடி ரூபாய்",
+   "accept": [
+    "[2+]அரை கோடி",
+    "[2]புள்ளி[5]கோடி ரூபாய்"
+   ],
+   "wrong": [
+    {
+     "said": "[2]புள்ளி[5]ரூபாய் கோடி",
+     "severity": "meaning",
+     "reason": "Put ரூபாய் before கோடி, so the amount breaks."
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "group": "Money",
+   "rule": "",
+   "text": "₹500-க்கு சில்லறை இருக்கா?",
+   "focus": "₹500-க்கு",
+   "meaning": "Do you have change for ₹500?",
+   "say": "ஐநூறு ரூபாய்க்கு",
+   "accept": [
+    "[500]ரூபாய்க்கு",
+    "[500]ரூபாக்கு",
+    "[500]ரூவாக்கு",
+    "[500]ரூபாவுக்கு",
+    "[500]ரூபாய்கு"
+   ]
+  },
+  {
+   "id": 7,
+   "group": "Percent",
+   "rule": "",
+   "text": "வட்டி வருஷத்துக்கு 8.75% வரும்.",
+   "focus": "8.75%",
+   "meaning": "The interest is 8.75% a year.",
+   "say": "எட்டு புள்ளி ஏழு ஐந்து சதவீதம்",
+   "accept": [
+    "[8]புள்ளி[7][5]சதவீதம்",
+    "[8]புள்ளி[7][5]சதவிகிதம்",
+    "[8]புள்ளி[7][5]விழுக்காடு",
+    "[8]புள்ளி[7][5]சதம்",
+    "[8]புள்ளி[75]சதவீதம்",
+    "[8]புள்ளி[75]சதவிகிதம்",
+    "[8]புள்ளி[75]விழுக்காடு",
+    "[8]புள்ளி[75]சதம்",
+    "[8+]ஏமுக்கால்சதவீதம்",
+    "[8+]ஏமுக்கால்சதவிகிதம்",
+    "[8+]ஏமுக்கால்விழுக்காடு",
+    "[8+]ஏமுக்கால்சதம்"
+   ]
+  },
+  {
+   "id": 8,
+   "group": "Percent",
+   "rule": "",
+   "text": "கடைல 50% தள்ளுபடி.",
+   "focus": "50%",
+   "meaning": "50% discount at the shop.",
+   "say": "ஐம்பது சதவீதம்",
+   "accept": [
+    "[50]சதவீதம்",
+    "[50]சதவிகிதம்",
+    "[50]விழுக்காடு",
+    "[50]சதம்"
+   ]
+  },
+  {
+   "id": 9,
+   "group": "Fractions",
+   "rule": "join",
+   "text": "ரேஷன் கடைல 3½ கிலோ அரிசி வாங்கினேன்.",
+   "focus": "3½",
+   "meaning": "I bought 3½ kilos of rice at the ration shop.",
+   "say": "மூன்றரை",
+   "accept": [
+    "[3+]அரை"
+   ],
+   "wrong": [
+    {
+     "said": "[3]அரை",
+     "severity": "wrong",
+     "reason": "Didn't join: மூன்று அரை. Tamil says மூன்றரை."
+    },
+    {
+     "said": "த்ரீ கிலோ",
+     "severity": "meaning",
+     "reason": "The half is gone: 3½ kilos became “three” kilos."
+    },
+    {
+     "said": "த்ரீன் கிலோ",
+     "severity": "meaning",
+     "reason": "The half is gone: 3½ kilos became “three” kilos."
+    },
+    {
+     "said": "[3]கிலோ",
+     "severity": "meaning",
+     "reason": "The half is gone: 3½ kilos became 3 kilos."
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "group": "Fractions",
+   "rule": "",
+   "text": "½ கிலோ சர்க்கரை போதும்.",
+   "focus": "½",
+   "meaning": "Half a kilo of sugar is enough.",
+   "say": "அரை",
+   "accept": [
+    "அரை கிலோ"
+   ],
+   "wrong": [
+    {
+     "said": "^கிலோ",
+     "severity": "meaning",
+     "reason": "Stayed silent at ½. Half a kilo became just “kilo”."
+    },
+    {
+     "said": "[1]கிலோ",
+     "severity": "meaning",
+     "reason": "Half a kilo became one kilo."
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "group": "Fractions",
+   "rule": "join",
+   "text": "வேலை முடிய 1½ மணி நேரம் ஆகும்.",
+   "focus": "1½",
+   "meaning": "The work will take one and a half hours.",
+   "say": "ஒன்றரை",
+   "accept": [
+    "[1+]அரை மணி"
+   ],
+   "wrong": [
+    {
+     "said": "[1]மணி",
+     "severity": "meaning",
+     "reason": "The half is gone: 1½ hours became 1 hour."
+    },
+    {
+     "said": "ஒன் மணி",
+     "severity": "meaning",
+     "reason": "The half is gone: 1½ hours became “one” hour."
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "group": "Fractions",
+   "rule": "join",
+   "text": "2¼ மீட்டர் துணி வேணும்.",
+   "focus": "2¼",
+   "meaning": "I need 2¼ metres of cloth.",
+   "say": "இரண்டே கால்",
+   "accept": [
+    "[2+]ஏகால்"
+   ],
+   "wrong": [
+    {
+     "said": "[2]மீட்டர்",
+     "severity": "meaning",
+     "reason": "The quarter is gone: 2¼ metres became 2 metres."
+    },
+    {
+     "said": "டூ மீட்டர்",
+     "severity": "meaning",
+     "reason": "The quarter is gone: 2¼ metres became “two” metres."
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "group": "Fractions",
+   "rule": "",
+   "text": "¾ கப் பால் ஊத்துங்க.",
+   "focus": "¾",
+   "meaning": "Pour ¾ cup of milk.",
+   "say": "முக்கால்",
+   "accept": [
+    "முக்கால் கப்"
+   ],
+   "wrong": [
+    {
+     "said": "^கப்",
+     "severity": "meaning",
+     "reason": "Stayed silent at ¾. The amount is missing."
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "group": "Fractions",
+   "rule": "",
+   "text": "தினமும் 1.5 லிட்டர் தண்ணி குடிங்க.",
+   "focus": "1.5",
+   "meaning": "Drink 1.5 litres of water every day.",
+   "say": "ஒன்றரை",
+   "accept": [
+    "[1+]அரை லிட்டர்",
+    "[1]புள்ளி[5]லிட்டர்"
+   ],
+   "wrong": [
+    {
+     "said": "[1]பாயிண்ட்[5]",
+     "severity": "english",
+     "reason": "Said “point” between Tamil digits. In 8.75% the same voice says புள்ளி."
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "group": "Time",
+   "rule": "",
+   "text": "காலைல 6:45 மணிக்கு ரயில்.",
+   "focus": "6:45 மணிக்கு",
+   "meaning": "The train is at 6:45 in the morning.",
+   "say": "ஆறே முக்கால் மணிக்கு",
+   "accept": [
+    "[6][45]மணிக்கு",
+    "[6+]ஏமுக்கால்",
+    "மணி[45]நிமிடத்துக்கு",
+    "மணி[45]நிமிஷத்துக்கு"
+   ],
+   "wrong": [
+    {
+     "said": "மணி[45]நிமிடம் மணி",
+     "severity": "wrong",
+     "reason": "Said மணி twice, like “6 o'clock 45 minutes o'clock”."
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "group": "Time",
+   "rule": "join",
+   "text": "மாத்திரை ராத்திரி 9:30-க்கு போடுங்க.",
+   "focus": "9:30-க்கு",
+   "meaning": "Take the tablet at 9:30 at night.",
+   "say": "ஒன்பதரைக்கு",
+   "accept": [
+    "[9][30+]உக்கு",
+    "[9+]அரை",
+    "மணி[30]நிமிடத்துக்கு",
+    "மணி[30]நிமிடத்திற்கு",
+    "மணி[30]நிமிஷத்துக்கு"
+   ],
+   "wrong": [
+    {
+     "said": "நிமிடம்க்கு",
+     "severity": "wrong",
+     "reason": "Wrong ending: நிமிடம்க்கு. Tamil says நிமிடத்துக்கு."
+    },
+    {
+     "said": "நிமிடமுக்கு",
+     "severity": "wrong",
+     "reason": "Wrong ending: நிமிடமுக்கு. Tamil says நிமிடத்துக்கு."
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "group": "Time",
+   "rule": "join",
+   "text": "கடை 10:15-க்கு திறக்கும்.",
+   "focus": "10:15-க்கு",
+   "meaning": "The shop opens at 10:15.",
+   "say": "பத்தே காலுக்கு",
+   "accept": [
+    "[10][15+]உக்கு",
+    "[10+]ஏகாலுக்கு",
+    "மணி[15]நிமிடத்துக்கு",
+    "மணி[15]நிமிடத்திற்கு",
+    "மணி[15]நிமிஷத்துக்கு"
+   ],
+   "wrong": [
+    {
+     "said": "நிமிடம்க்கு",
+     "severity": "wrong",
+     "reason": "Wrong ending: நிமிடம்க்கு. Tamil says நிமிடத்துக்கு."
+    },
+    {
+     "said": "நிமிடமுக்கு",
+     "severity": "wrong",
+     "reason": "Wrong ending: நிமிடமுக்கு. Tamil says நிமிடத்துக்கு."
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "group": "Time",
+   "rule": "",
+   "text": "கூட்டம் 4:00 மணிக்கு ஆரம்பம்.",
+   "focus": "4:00 மணிக்கு",
+   "meaning": "The meeting starts at 4:00.",
+   "say": "நாலு மணிக்கு",
+   "accept": [
+    "[4]மணிக்கு"
+   ],
+   "wrong": [
+    {
+     "said": "மணிக்கு மணிக்கு",
+     "severity": "wrong",
+     "reason": "Said மணிக்கு twice."
+    },
+    {
+     "said": "மணி மணிக்கு",
+     "severity": "wrong",
+     "reason": "Said மணி twice."
+    },
+    {
+     "said": "[4]மணி பூஜ்ஜியம்",
+     "severity": "wrong",
+     "reason": "Read the empty minutes “:00” aloud."
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "group": "Time",
+   "rule": "",
+   "text": "பஸ் 10 நிமிஷத்துல வரும்.",
+   "focus": "10",
+   "meaning": "The bus will come in 10 minutes.",
+   "say": "பத்து",
+   "accept": [
+    "[10]நிமிஷத்துல",
+    "[10]நிமிடத்துல",
+    "[10]நிமிஷத்தில",
+    "[10]நிமிடத்தில்",
+    "[10]நிமிஷத்தில்"
+   ]
+  },
+  {
+   "id": 20,
+   "group": "Dates and years",
+   "rule": "join",
+   "text": "கல்யாணம் 14.04.2027 அன்னைக்கு.",
+   "focus": "14.04.2027",
+   "meaning": "The wedding is on 14 April 2027.",
+   "say": "ஏப்ரல் பதினாலு இரண்டாயிரத்து இருபத்தேழு",
+   "accept": [
+    "ஏப்ரல்[14][2027]",
+    "[14]ஏப்ரல்[2027]",
+    "[14][4][2027]",
+    "ஏப்ரல்[14+]ஆம் தேதி[2027]",
+    "[14+]ஆம் தேதி ஏப்ரல்[2027]"
+   ]
+  },
+  {
+   "id": 21,
+   "group": "Dates and years",
+   "rule": "",
+   "text": "15/08 அன்னைக்கு லீவு.",
+   "focus": "15/08",
+   "meaning": "15 August is a holiday.",
+   "say": "ஆகஸ்ட் பதினைந்து",
+   "accept": [
+    "ஆகஸ்ட்[15]",
+    "[15]ஆகஸ்ட்",
+    "[15+]ஆம் ஆகஸ்ட்",
+    "ஆகஸ்ட்[15+]ஆம்",
+    "[15+]ஆம் தேதி ஆகஸ்ட்",
+    "[15][8]"
+   ],
+   "wrong": [
+    {
+     "said": "[15]வகுத்தல்[8]",
+     "severity": "meaning",
+     "reason": "Read the date as a sum: 15 divided by 8."
+    },
+    {
+     "said": "[15]பை",
+     "severity": "wrong",
+     "reason": "Read the slash as the English word “by”: “fifteen by zero eight”. It doesn't sound like a date."
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "group": "Dates and years",
+   "rule": "digits",
+   "text": "அவர் 1987-ம் வருஷம் பிறந்தார்.",
+   "focus": "1987-ம்",
+   "meaning": "He was born in 1987.",
+   "say": "ஆயிரத்து தொள்ளாயிரத்து எண்பத்தேழாம்",
+   "accept": [
+    "[1987+]ஆம்"
+   ],
+   "number": 1987,
+   "wrong": [
+    {
+     "said": "[1987]ஆம்",
+     "severity": "wrong",
+     "reason": "Didn't join the ending: ஏழு ஆம். Tamil says ஏழாம்."
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "group": "Dates and years",
+   "rule": "digits",
+   "text": "1947-ல சுதந்திரம் கிடைச்சுது.",
+   "focus": "1947-ல",
+   "meaning": "Independence came in 1947.",
+   "say": "ஆயிரத்து தொள்ளாயிரத்து நாற்பத்தேழுல",
+   "accept": [
+    "[1947]ல",
+    "[1947+]இல்",
+    "[1947]வில்"
+   ],
+   "number": 1947
+  },
+  {
+   "id": 24,
+   "group": "Dates and years",
+   "rule": "digits",
+   "text": "2026-ல நிறைய மாறிடுச்சு.",
+   "focus": "2026-ல",
+   "meaning": "A lot changed in 2026.",
+   "say": "இரண்டாயிரத்து இருபத்தாறுல",
+   "accept": [
+    "[2026]ல",
+    "[2026+]இல்"
+   ],
+   "number": 2026
+  },
+  {
+   "id": 25,
+   "group": "Endings",
+   "rule": "join",
+   "text": "நான் 3-வது மாடியில இருக்கேன்.",
+   "focus": "3-வது",
+   "meaning": "I am on the 3rd floor.",
+   "say": "மூணாவது",
+   "accept": [
+    "[3+]ஆவது"
+   ],
+   "wrong": [
+    {
+     "said": "[3]வது",
+     "severity": "wrong",
+     "reason": "Didn't join the ending: மூன்றுவது. Tamil says மூணாவது or மூன்றாவது."
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "group": "Endings",
+   "rule": "join",
+   "text": "அவ 10-ம் வகுப்பு படிக்கிறா.",
+   "focus": "10-ம்",
+   "meaning": "She is in 10th standard.",
+   "say": "பத்தாம்",
+   "accept": [
+    "[10+]ஆம்"
+   ],
+   "wrong": [
+    {
+     "said": "[10]வகுப்பு",
+     "severity": "wrong",
+     "reason": "Dropped the ending -ஆம்."
+    }
+   ]
+  },
+  {
+   "id": 27,
+   "group": "Endings",
+   "rule": "join",
+   "text": "இது என்னோட 21-வது பிறந்தநாள்.",
+   "focus": "21-வது",
+   "meaning": "This is my 21st birthday.",
+   "say": "இருபத்தி ஒண்ணாவது",
+   "accept": [
+    "[21+]ஆவது"
+   ],
+   "wrong": [
+    {
+     "said": "[21]வது",
+     "severity": "wrong",
+     "reason": "Didn't join the ending. Tamil says இருபத்தி ஒண்ணாவது."
+    },
+    {
+     "said": "இருபத்துக்கொன்றுவது",
+     "severity": "wrong",
+     "reason": "Didn't join the ending. Tamil says இருபத்தி ஒண்ணாவது."
+    }
+   ]
+  },
+  {
+   "id": 28,
+   "group": "Endings",
+   "rule": "join",
+   "text": "7-ல இருந்து 9 வரை வேலை.",
+   "focus": "7-ல இருந்து",
+   "meaning": "Work from 7 to 9.",
+   "say": "ஏழுல இருந்து",
+   "accept": [
+    "[7]ல இருந்து",
+    "[7+]இல் இருந்து",
+    "[7+]இலிருந்து",
+    "[7]லேர்ந்து",
+    "[7]லேருந்து",
+    "[7]லருந்து",
+    "[7]லிருந்து"
+   ],
+   "wrong": [
+    {
+     "said": "[7]இருந்து",
+     "severity": "wrong",
+     "reason": "Dropped the ending -ல. Tamil says ஏழுல இருந்து."
+    }
+   ]
+  },
+  {
+   "id": 29,
+   "group": "Ranges and units",
+   "rule": "digits",
+   "text": "அங்க போக 10-15 நாள் ஆகும்.",
+   "focus": "10-15",
+   "meaning": "It takes 10 to 15 days to go there.",
+   "say": "பத்து பதினைந்து",
+   "accept": [
+    "[10][15]நாள்",
+    "[10]முதல்[15]",
+    "[10]இல் இருந்து[15]",
+    "[10]டு[15]",
+    "[10+]இலிருந்து[15]",
+    "[10]ல இருந்து[15]"
+   ],
+   "wrong": [
+    {
+     "said": "[10]மைனஸ்[15]",
+     "severity": "meaning",
+     "reason": "Read the dash as minus."
+    },
+    {
+     "said": "{1 0 1 5}",
+     "severity": "meaning",
+     "reason": "Read 10-15 as “one zero one five”."
+    },
+    {
+     "said": "[1015]நாள்",
+     "severity": "meaning",
+     "reason": "Read 10-15 as one number: 1015."
+    }
+   ],
+   "english_ok": [
+    "two"
+   ]
+  },
+  {
+   "id": 30,
+   "group": "Ranges and units",
+   "rule": "",
+   "text": "மதுரை இங்க இருந்து 462 கி.மீ. தூரம்.",
+   "focus": "462 கி.மீ.",
+   "meaning": "Madurai is 462 km from here.",
+   "say": "நானூற்று அறுபத்திரண்டு கிலோமீட்டர்",
+   "accept": [
+    "[462]கிலோமீட்டர்",
+    "[462]கிலோ மீட்டர்"
+   ],
+   "wrong": [
+    {
+     "said": "கி கி மீ",
+     "severity": "wrong",
+     "reason": "Read கி.மீ. as letters. Tamil says கிலோமீட்டர்."
+    },
+    {
+     "said": "[462]கிமீ",
+     "severity": "wrong",
+     "reason": "Read கி.மீ. as letters. Tamil says கிலோமீட்டர்."
+    }
+   ]
+  },
+  {
+   "id": 31,
+   "group": "Ranges and units",
+   "rule": "",
+   "text": "இன்னைக்கு வெயில் 38°C.",
+   "focus": "38°C",
+   "meaning": "It is 38°C today.",
+   "say": "முப்பத்தெட்டு டிகிரி",
+   "accept": [
+    "[38]டிகிரி"
+   ],
+   "wrong": [
+    {
+     "said": "[38]சி",
+     "severity": "wrong",
+     "reason": "Left out டிகிரி (degrees)."
+    }
+   ]
+  },
+  {
+   "id": 32,
+   "group": "Ranges and units",
+   "rule": "",
+   "text": "இந்த பை 25 kg இருக்கும்.",
+   "focus": "25 kg",
+   "meaning": "This bag weighs about 25 kg.",
+   "say": "இருபத்தைந்து கிலோ",
+   "accept": [
+    "[25]கிலோ"
+   ]
+  },
+  {
+   "id": 33,
+   "group": "Big numbers",
+   "rule": "join",
+   "text": "ஊர்ல 12,345 பேர் இருக்காங்க.",
+   "focus": "12,345",
+   "meaning": "12,345 people live in the town.",
+   "say": "பன்னிரண்டாயிரத்து முந்நூற்று நாற்பத்தைந்து",
+   "accept": [
+    "[12345]பேர்"
+   ]
+  },
+  {
+   "id": 34,
+   "group": "Big numbers",
+   "rule": "digits",
+   "text": "திருக்குறள்ல 1330 குறள் இருக்கு.",
+   "focus": "1330",
+   "meaning": "The Thirukkural has 1330 couplets.",
+   "say": "ஆயிரத்து முந்நூற்று முப்பது",
+   "accept": [
+    "[1330]குறள்"
+   ],
+   "number": 1330
+  },
+  {
+   "id": 35,
+   "group": "Big numbers",
+   "rule": "",
+   "text": "படத்துக்கு 1,00,000 பேர் வந்தாங்க.",
+   "focus": "1,00,000",
+   "meaning": "1,00,000 people came for the film.",
+   "say": "ஒரு லட்சம்",
+   "accept": [
+    "ஒரு லட்சம்"
+   ]
+  },
+  {
+   "id": 36,
+   "group": "Digits or whole number",
+   "rule": "digits",
+   "text": "பின்கோடு 600017, தி. நகர்.",
+   "focus": "600017",
+   "meaning": "The PIN code is 600017, T. Nagar.",
+   "say": "ஆறு பூஜ்ஜியம் பூஜ்ஜியம் பூஜ்ஜியம் ஒன்று ஏழு",
+   "accept": [
+    "{6 0 0 0 1 7}"
+   ]
+  },
+  {
+   "id": 37,
+   "group": "Digits or whole number",
+   "rule": "digits",
+   "text": "உங்க OTP நம்பர் 4 8 2 9 1 6.",
+   "focus": "4 8 2 9 1 6",
+   "meaning": "Your OTP is 4 8 2 9 1 6.",
+   "say": "நாலு எட்டு இரண்டு ஒன்பது ஒன்று ஆறு",
+   "accept": [
+    "{4 8 2 9 1 6}"
+   ]
+  },
+  {
+   "id": 38,
+   "group": "Digits or whole number",
+   "rule": "digits",
+   "text": "ஆம்புலன்ஸுக்கு 108 கூப்பிடுங்க.",
+   "focus": "108",
+   "meaning": "Call 108 for an ambulance.",
+   "say": "நூற்றி எட்டு",
+   "accept": [
+    "[108]",
+    "{1 0 8}"
+   ]
+  }
+ ]
+}

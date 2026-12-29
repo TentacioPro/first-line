@@ -1,0 +1,73 @@
+[
+ {
+  "id": "join",
+  "title": "Number words change when they join",
+  "plain": "ஆயிரம் becomes ஆயிரத்து before another number. மூன்று and அரை become மூன்றரை. ஏழு and ஆம் become ஏழாம். None of this shows in “1987” or “3½”.",
+  "example": {
+   "printed": "3½",
+   "said": "மூன்றரை"
+  },
+  "tested": "code",
+  "proof": [
+   {
+    "title": "S. Agesthialingom, Numeral System in Tamil: Generation",
+    "url": "https://books.openedition.org/ifp/7756",
+    "quote": "with a small number of generating rules it is possible to generate all the numbers in Tamil",
+    "note": "Joining follows fixed rules, such as āyiram becoming āyirattu."
+   },
+   {
+    "title": "Tamil numerals, Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Tamil_numerals",
+    "quote": "formed by adding the suffix -ஆம்",
+    "note": "The ending in 1987-ம் and 10-ம். It also lists ½ as அரை."
+   }
+  ]
+ },
+ {
+  "id": "digits",
+  "title": "Some numbers are said digit by digit, most are not",
+  "plain": "A PIN code or an OTP is read one digit at a time. A year, a price or a count is not. The writing looks the same, so the voice has to know what the number is.",
+  "example": {
+   "printed": "1330 குறள்",
+   "said": "ஆயிரத்து முந்நூற்று முப்பது"
+  },
+  "tested": "code",
+  "proof": []
+ },
+ {
+  "id": "two-sounds",
+  "title": "One letter, two sounds",
+  "plain": "கா is “Gaa” in காந்தி and “Kaa” in காந்தம். The script writes both the same way.",
+  "example": {
+   "printed": "காந்தி, காந்தம்",
+   "said": "Gandhi, Kaandham"
+  },
+  "tested": "ear",
+  "proof": [
+   {
+    "title": "Tamil phonology, Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Tamil_phonology",
+    "quote": "Its script does not distinguish between voiced and unvoiced consonants",
+    "note": "The letters alone don't show which sound to use."
+   }
+  ]
+ },
+ {
+  "id": "zha",
+  "title": "ழ, ள and ல",
+  "plain": "Three letters that are easy to mix up. Speech-to-text often writes the word it expects, so a Tamil ear has to judge.",
+  "example": {
+   "printed": "புலி (tiger), புளி (tamarind)",
+   "said": "ல in one, ள in the other"
+  },
+  "tested": "ear",
+  "proof": [
+   {
+    "title": "PSP: an accent benchmark for Indic text to speech, 2026",
+    "url": "https://arxiv.org/abs/2604.25476",
+    "quote": "",
+    "note": "Related work that measures the ழ sound in AI voices, with a small sample."
+   }
+  ]
+ }
+]
