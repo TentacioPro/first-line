@@ -71,10 +71,10 @@ function answer(mark) {
 function drawScore() {
   const agreed = clips.filter((clip, i) => answers[i] === clip.verdict).length;
   const title = el("p", { className: "outcome", tabIndex: -1 }, `You and the code agreed on ${agreed} of ${clips.length} clips.`);
-  const again = el("button", { type: "button", className: "btn main" }, "Start again");
+  const again = el("button", { type: "button", className: "btn" }, "Start again");
   again.addEventListener("click", () => { at = 0; answers = []; drawClip().focus(); });
   $("clip").replaceChildren(
-    el("div", { className: "result" }, el("div", {}, title, el("p", {}, "Where you differ, your ear may be right. The code only checks words. It can't judge tone or accent.")), again),
+    el("div", { className: "result" }, el("div", {}, title, el("p", {}, "Where you differ, your ear may be right. The code only checks words. It can't judge tone or accent.")), el("div", { className: "row" }, el("a", { className: "btn main", href: "index.html" }, "See every mistake"), again)),
     el("ul", { className: "recap" }, ...clips.map((clip, i) => el("li", {}, playButton(clip.take.audio, "Play", `clip ${i + 1}`, "only"), ta("p", "", ...printed(clip.task)),
       el("p", { className: answers[i] === clip.verdict ? "soft" : "differ" }, `You: ${WORDS[answers[i]]}. Code: ${WORDS[clip.verdict]}.`)))));
   title.focus({ preventScroll: true });

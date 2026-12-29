@@ -12,6 +12,8 @@ export function el(tag, props = {}, ...children) {
 }
 const local = (lang, tag, className, ...children) => el(tag, { className, lang, attrs: { translate: "no" } }, ...children);
 export const ta = (...parts) => local("ta", ...parts);
+/* English text with Tamil words in it: mark those words as Tamil, so a screen reader changes its voice and they get the Tamil font. */
+const mixed = text => (text || "").split(/([\u0B80-\u0BFF]+(?:[\s\u200c\u200d]+[\u0B80-\u0BFF]+)*)/).filter(Boolean).map(part => /[\u0B80-\u0BFF]/.test(part) ? ta("span", "mix", part) : part);
 export const say = text => { $("live").textContent = ""; requestAnimationFrame(() => { $("live").textContent = text; }); };
 
 const SIGNS = { pass: ["M4 13l5 5L20 6", "Right"], fail: ["M5 5l14 14M19 5L5 19", "Wrong"], unclear: ["M8 8.5a4 4 0 1 1 6 3.4c-1.4.8-2 1.5-2 3.1M12 20v.01", "Not clear"] };
@@ -28,7 +30,7 @@ export function sign(verdict) {
 const sound = new Audio();
 let playing = null;
 function paint(button, state) {
-  const { label, about } = button.dataset, text = { idle: label, wait: "Loading", on: "Stop", bad: "Can't play" }[state];
+  const { label, about } = button.dataset, text = { idle: label, wait: "Loading…", on: "Stop", bad: "Can't play" }[state];
   button.dataset.state = state;
   button.querySelector(".label").textContent = text;
   button.setAttribute("aria-label", `${text}: ${about}`);
@@ -161,14 +163,16 @@ function drawLanguages(rows) {
   if (!rows.length) return;
   const cells = rows.flatMap(row => row.cells), tricks = [...new Set(cells.map(cell => cell.trick))], always = cells.every(cell => cell.failed === cell.of);
   $("languagesNote").textContent = always ? `The same mistakes in ${rows.length} languages, every time.` : `${cells.filter(cell => cell.verdict === "fail").length} of ${cells.length} lines failed.`;
-  $("languages").tHead.replaceChildren(el("tr", {}, el("th", { scope: "col" }, "Language"), ...tricks.map(trick => el("th", { scope: "col" }, el("b", {}, trick)))));
-  $("languages").tBodies[0].replaceChildren(...rows.map(({ lang, name, native, cells }) => el("tr", {},
-    el("th", { scope: "row" }, local(lang, "span", "native", native), el("span", { className: "soft" }, name)),
+  // the roles look double, but on a phone the table is drawn as cards, and then browsers forget it is a table
+  const role = (name, more) => ({ attrs: { role: name }, ...more });
+  $("languages").tHead.replaceChildren(el("tr", role("row"), el("th", role("columnheader", { scope: "col" }), "Language"), ...tricks.map(trick => el("th", role("columnheader", { scope: "col" }), el("b", {}, trick)))));
+  $("languages").tBodies[0].replaceChildren(...rows.map(({ lang, name, native, cells }) => el("tr", role("row"),
+    el("th", role("rowheader", { scope: "row" }), local(lang, "span", "native", native), el("span", { className: "soft" }, name)),
     ...tricks.map(trick => {
       const cell = cells.find(c => c.trick === trick);
-      if (!cell) return el("td", {}, "Not tested");
+      if (!cell) return el("td", role("cell"), "Not tested");
       const wrong = cell.verdict !== "pass";
-      return el("td", {}, el("div", { className: "cell" }, el("b", { className: "trick", attrs: { "aria-hidden": "true" } }, trick), playButton(cell.audio, "Hear it", `${name}, ${trick}`, "only"),
+      return el("td", role("cell"), el("div", { className: "cell" }, el("b", { className: "trick", attrs: { "aria-hidden": "true" } }, trick), playButton(cell.audio, "Hear it", `${name}, ${trick}`, "only"),
         el("div", {}, el("div", { className: "answer-line" }, sign(cell.verdict), said(cell, cell, wrong ? "said" : "correct", lang)),
           wrong && el("div", { className: "answer-line" }, sign("pass"), local(lang, "p", "correct", cell.say)),
           cell.failed > 0 && cell.failed < cell.of && el("p", { className: "soft" }, `Wrong ${cell.failed} of ${cell.of} times.`))));
@@ -204,7 +208,7 @@ function drawFeatured() {
   const take = badTake(beta(task));
   $("featured").replaceChildren(ta("p", "big", ...printed(task)), el("p", { className: "meaning" }, task.meaning),
     el("div", { className: "pair" },
-      el("div", { className: "ticket bad" }, cap("The voice said", sign("fail")), said(task, take), beta(task).reason && el("p", { className: "note" }, beta(task).reason), playButton(take.audio, "Hear what it said", about(task), "main")),
+      el("div", { className: "ticket bad" }, cap("The voice said", sign("fail")), said(task, take), beta(task).reason && el("p", { className: "note" }, ...mixed(beta(task).reason)), playButton(take.audio, "Hear what it said", about(task), "main")),
       el("div", { className: "ticket good" }, cap("A Tamil speaker says", sign("pass")), ta("p", "correct", task.say), fixed(task) && playButton(task.fix.audio, "Hear it fixed", about(task), "main"))));
 }
 
@@ -259,7 +263,7 @@ function drawDetails(task) {
         ...(fix ? [ta("p", "", fix.text), el("p", { className: "soft" }, { pass: "The voice then said it right.", fail: "The voice still got it wrong." }[fix.verdict] || "Code could not judge the new clip. Please listen."), playButton(fix.audio, "Hear the new line", about(task))]
           : [el("p", { className: "soft" }, "This line was not rewritten.")])),
       flash?.takes?.length > 0 && el("div", {}, el("h4", {}, voice("flash")), ta("p", "", badTake(flash).heard),
-        el("p", { className: "soft" }, flash.verdict === "pass" ? "It got this line right." : flash.verdict === "fail" ? `It got this wrong ${times(flash)}. ${flash.reason || ""}` : "Its clips were not clear."),
+        el("p", { className: "soft" }, ...mixed(flash.verdict === "pass" ? "It got this line right." : flash.verdict === "fail" ? `It got this wrong ${times(flash)}. ${flash.reason || ""}` : "Its clips were not clear.")),
         playButton(badTake(flash).audio, "Hear this voice", about(task)))),
     button];
 }
@@ -277,7 +281,7 @@ function drawBug(task) {
     el("div", { className: "cells" },
       el("div", { className: "line" }, ta("h4", "", ...printed(task)), el("p", { className: "soft" }, task.meaning)),
       el("div", { className: "heard" }, cap("What it said"), playButton(take.audio, "Hear it", `what it said, ${about(task)}`, "only"), said(task, take)),
-      el("div", { className: "why" }, cap("What happened"), el("p", {}, result.reason || "It did not match a correct way to say it."),
+      el("div", { className: "why" }, cap("What happened"), el("p", {}, ...mixed(result.reason || "It did not match a correct way to say it.")),
         result.failed_takes < result.takes.length && el("p", { className: "soft" }, `${times(result)}.`)),
       el("div", { className: "right" }, cap("What's correct"), fix?.verdict === "pass" && playButton(fix.audio, "Hear the fix", about(task), "only"),
         ta("p", "correct", task.say), fix?.verdict !== "pass" && el("p", { className: "soft" }, !fix ? "Not rewritten." : fix.verdict === "fail" ? "Rewriting did not fix this one." : "Code could not judge the rewrite.")),
@@ -297,7 +301,7 @@ function drawLines() {
   let now = "";
   const kinds = [...Object.entries(data.severities || {}), ["", "Other"]].map(([id, name]) => {
     const tasks = bugs.filter(task => (data.severities?.[beta(task).severity] ? beta(task).severity : "") === id);
-    const rows = tasks.map(drawBug), all = el("button", { type: "button", className: "btn", hidden: true }, `Show all ${tasks.length}`), count = el("span", { className: "soft" });
+    const rows = tasks.map(drawBug), all = el("button", { type: "button", className: "btn", hidden: true, attrs: { "aria-label": `Show all ${tasks.length}: ${name}` } }, `Show all ${tasks.length}`), count = el("span", { className: "soft" });
     const kind = { all: tasks.length <= FIRST, rows, count, button: all, box: el("section", { className: "kind" },
       el("h3", {}, el("span", { className: `sev ${id || "wrong"}` }, name), count),
       el("ol", {}, ...rows), all) };
@@ -309,7 +313,7 @@ function drawLines() {
   $("unclear").append(...unclear.map(drawSmall));
   const chips = ["", ...(data.groups || []).filter(group => inGroup(bugs, group).length)].map(group => {
     const chip = el("button", { type: "button", className: "chip" }, group || "All", el("b", {}, String(inGroup(bugs, group).length)));
-    chip.addEventListener("click", () => show(group));
+    chip.addEventListener("click", () => { show(group); say(`${group || "All"}: ${plural(inGroup(bugs, group).length, "line")} wrong, ${inGroup(passed, group).length} right.`); });
     return chip;
   });
   $("filter").replaceChildren(...chips);
@@ -353,7 +357,7 @@ function drawRules() {
     fit();
   };
   rules.forEach((rule, i) => {
-    const button = el("button", { type: "button", className: "rule", attrs: { "aria-controls": `rule-${rule.id}` } }, el("b", {}, rule.title), el("span", {}, rule.plain));
+    const button = el("button", { type: "button", className: "rule", attrs: { "aria-controls": `rule-${rule.id}` } }, el("b", {}, ...mixed(rule.title)), el("span", {}, ...mixed(rule.plain)));
     button.addEventListener("click", () => { open(i); button.scrollIntoView({ block: "nearest" }); });
     const lines = data.tasks.filter(task => task.rule === rule.id && beta(task)), right = lines.filter(task => beta(task).verdict === "pass").length;
     box.append(button, el("div", { className: "proof", id: `rule-${rule.id}` },
@@ -361,8 +365,8 @@ function drawRules() {
       el("p", {}, rule.tested === "ear" ? "This one needs a Tamil ear. " : lines.length ? `The latest voice got ${right} of ${plural(lines.length, "line")} right on this rule.` : "No line in this run tests this rule.",
         data.sounds?.some(item => rule.example?.printed.includes(item.word)) && el("a", { href: "try.html#soundsPart" }, "Listen for yourself")),
       rule.proof?.length ? el("h3", {}, "Where it comes from") : null,
-      ...(rule.proof || []).map(proof => el("figure", {}, proof.quote && el("blockquote", {}, proof.quote),
-        el("figcaption", {}, el("a", { href: /^https?:/.test(proof.url) ? proof.url : "#", rel: "noopener" }, proof.title), proof.note && el("p", { className: "soft" }, proof.note))))));
+      ...(rule.proof || []).map(proof => el("figure", {}, proof.quote && el("blockquote", {}, ...mixed(proof.quote)),
+        el("figcaption", {}, el("a", { href: /^https?:/.test(proof.url) ? proof.url : "#", rel: "noopener" }, ...mixed(proof.title)), proof.note && el("p", { className: "soft" }, ...mixed(proof.note)))))));
   });
   box.style.gridTemplateRows = `repeat(${rules.length}, auto) 1fr`;  // the spare last row takes the extra height of a tall proof
   open(0);
@@ -374,7 +378,7 @@ function drawSources() {
   $("sourcesPart").hidden = $("toSources").hidden = !sources.length;
   $("sources").replaceChildren(...sources.map(({ title, by, kind, about, url }) => el("li", {},
     el("p", { className: "soft" }, `${kind} · ${by}`),
-    el("a", { href: /^https:/.test(url) ? url : "#", rel: "noopener", target: "_blank" }, title), el("p", {}, about))));
+    el("a", { href: /^https:/.test(url) ? url : "#", rel: "noopener" }, ...mixed(title)), el("p", {}, ...mixed(about)))));
 }
 
 function drawTags() {
@@ -389,12 +393,13 @@ function drawTags() {
 }
 
 function drawHow() {
-  const { confirmed: sure, hidden } = data.summary || {}, takes = data.takes || 3;
+  const { confirmed: sure, hidden, second_ear: ear } = data.summary || {}, takes = data.takes || 3;
   if (hidden?.passed) $("hidden").textContent = `The usual check would have let ${hidden.passed} of the ${hidden.fail} mistakes through.`;
   $("stepSpeak").textContent = `The voice says each line ${takes} times.`;
   $("limitList").replaceChildren(...[
     "The lines are hard on purpose, so the score is about these lines and not about everyday use.",
     `Code judged every clip.${sure?.clips ? ` A native Tamil speaker then confirmed the mistake in ${sure.yes} of ${sure.clips} clips by ear.` : ""}`,
+    ear && `A second Tamil listener marked all ${ear.lines} lines without being shown the code's answers, and agreed on ${ear.agree}. On the other ${ear.lines - ear.agree}, the code heard a mistake and the listener did not.`,
     data.languages?.length && `${listed(data.languages.map(row => row.name))} had ${data.languages[0].lines.length} lines each. Next, native speakers join in.`].filter(Boolean).map(text => el("li", {}, text)));
   for (const task of bugs) {  // show a real case, if this run has one
     const take = beta(task).takes.find(t => t.verdict === "fail" && t.tidy_same && t.tidy);

@@ -8,7 +8,7 @@ These are our findings in Tamil. We believe every Indian language has its own hi
 
 We gave Sarvam's voices hard Tamil lines with prices, dates, times, fractions and years. The report plays what they said and shows how a Tamil speaker says it.
 
-**See the report:** https://tentaciopro.github.io/first-line/ (after GitHub Pages is on), or [run it on your computer](#see-it-on-your-computer).
+**See the report:** https://tentaciopro.github.io/first-line/, or [run it on your computer](#see-it-on-your-computer).
 
 **Bug list for Sarvam's speech team:** [FEEDBACK.md](FEEDBACK.md)
 
@@ -96,6 +96,7 @@ checker/
   rules.json       the hidden rules shown in the report
   sources.json     the references shown in the report
   ear_marks.json   what a native Tamil speaker heard, used to check the code
+  second_ear.json  what a second Tamil listener marked, one clip per line
   run.py  fix.py  languages.py  tags.py  report.py    the five steps above
   judge.py         decides right, wrong or unclear for one recording
   verdicts.py      turns 3 recordings of a line into one result
@@ -148,10 +149,17 @@ Copy one language in `checker/languages.json` and change it. One line of it look
 ## Good to know
 
 - The lines are hard on purpose, so the score is about these lines and not about everyday use.
-- Code judged every clip. A native Tamil speaker then confirmed the mistake in 14 of 14 clips by ear, from 12 lines.
+- Code judged every clip. My teammate, a native Tamil speaker, then listened to 14 clips from 12 lines, knowing which mistake to listen for, and heard it in all 14.
+- I then marked all 38 lines by ear, one recording each, on a page that did not show what the code decided. I agreed with the code on 34. On the other 4 (lines 15, 16, 17 and 28: three clock times and one dropped ending) it sounded right to me. My marks are in `checker/second_ear.json`.
+- 6 of the 29 lines change the meaning, 15 sound wrong, and 8 only use an English word such as "percent". Those 8 are the least serious.
 - The other five languages have 3 lines each. Next, native speakers join in.
-- A rewrite gets up to 3 tries.
+- A rewrite gets up to 3 tries. Code judged one recording of each rewritten line.
+
+## Who made it
+
+- **Abishek** ([TentacioPro](https://github.com/TentacioPro)): I started the project: the first Tamil Ear Test with 30 lines, the listening pages and the code that calls Sarvam. 11 of those lines are in this test word for word.
+- **My teammate** turned it into this report: the checker, the comparison of two voices, the rewrites, the five other languages and the bug list.
 
 ## Earlier work
 
-The Sarvam calling code builds on a small test script from 24 December, before the event. This project first started as a reading app called First Line, which is why the repo has that name. The first version of this test was a listening quiz. A Tamil listener's marks from that quiz now check the code.
+The Sarvam calling code builds on a small test script from 24 December, before the event. This project first started as a reading app called First Line, which is why the repo has that name. The first version of this test was a listening quiz. My teammate's marks from that quiz now check the code.

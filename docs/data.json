@@ -11,7 +11,7 @@
    "name": "Bulbul v4 Flash"
   }
  ],
- "summary": {
+ "summary": {"second_ear":{"lines":38,"agree":34},
   "beta": {
    "pass": 9,
    "fail": 29,
